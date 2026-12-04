@@ -3,6 +3,17 @@
 (function () {
   'use strict';
   var f = document.querySelector('[data-dl]'); if (!f) return;
+  // 04/12 (1er client Whop : « le bouton télécharger fonctionne pas ») : le bouton Download de l'app Software de Whop ouvre la page
+  // dans un cadre. Un téléchargement depuis un cadre peut y être bloqué : on propose d'ouvrir la page dans un vrai onglet.
+  var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (framed) {
+    var bx = document.createElement('div');
+    bx.style.cssText = 'margin:0 0 18px;padding:16px 18px;border-radius:12px;background:#1d2340;border:1px solid #6c7cff;color:#eef1ff;font-size:16px;line-height:1.5';
+    bx.innerHTML = '<b>Tu es dans Whop.</b> Pour que le téléchargement marche, ouvre cette page dans ton navigateur : '
+      + '<a href="https://omegga.app/telecharger.html" target="_blank" rel="noopener" style="color:#9fb0ff;font-weight:700">ouvrir la page de téléchargement</a>, '
+      + 'puis colle ta clé (elle est juste au-dessus, dans « Your license keys »).';
+    f.parentNode.insertBefore(bx, f);
+  }
   var inp = f.querySelector('input'), btn = f.querySelector('button'), msg = f.querySelector('.dl-msg'), next = document.querySelector('[data-next]');
   var T = {
     cle_inconnue: "Cette clé n'existe pas. Recopie-la depuis Whop, sans espace avant ou après.",
