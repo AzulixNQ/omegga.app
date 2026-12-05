@@ -370,3 +370,10 @@ a:hover { text-decoration-color: var(--acc); }
 .hero .punch + .lede { margin-top: 14px; }
 .page .punch + .lede { margin-top: 12px; }
 .foot .sig { color: var(--ink); font-weight: 620; font-size: 15.5px; letter-spacing: -.01em; margin-bottom: 14px; }
+/* 05/12 : page Omegga sur Mac */
+.os-switch { margin: 14px 0 0; color: var(--dim); font-size: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.mac-orders { margin-top: 48px; padding: 28px 30px; border-radius: 22px; max-width: 54rem; border-color: rgba(244, 166, 200, .35); }
+.mac-orders h2 { margin: 0 0 10px; font-size: clamp(1.3rem, 2.4vw, 1.75rem); letter-spacing: -.03em; line-height: 1.1; }
+.mac-orders p { margin: 0; color: var(--dim); line-height: 1.6; }
+.mac-orders p b { color: var(--ink); font-weight: 650; }
+.mac-orders .fine { margin-top: 12px; }
