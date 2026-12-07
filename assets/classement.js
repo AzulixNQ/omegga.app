@@ -21,13 +21,28 @@
     if (x.fondateur === undefined || x.fondateur === null || (x.banniere !== 'fondateur' && x.cadre !== 'fondateur')) return null;
     return el('span', 'pod-tag', x.fondateur === 0 ? 'Créateur d’Omegga' : 'Fondateur n° ' + x.fondateur);
   }
+  // 07/12 : l'avatar (la photo du membre, sinon ses initiales) dans son cadre d'Omegga, et sa bannière en fond (images dans assets/deco)
+  var CADRES = 'simple cuivre chaine orbite griffes viseur laurier engrenage lierre flammes sakura bigben artdeco diamant etoiles trois couronne supernova laser mille emeraude foudre ailes fondateur'.split(' ');
+  function initiales(p) { var w = String(p).trim().split(/[\s._-]+/).filter(Boolean), s = w.length > 1 ? w[0][0] + w[1][0] : String(p).trim().slice(0, 2); return (s || '?').toUpperCase(); }
+  function teinte(p) { var h = 2166136261, s = String(p).toLowerCase(); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 200 + (h >>> 0) % 140; }
+  function avatar(x, px) {
+    var a = el('span', 'av'); a.style.setProperty('--av', px + 'px'); a.setAttribute('aria-hidden', 'true');
+    var ok = /^https:\/\/[a-z0-9.-]+\/v1\/photo\/[0-9a-f]{16}\.\d+$/.test(x.photo || '');
+    if (ok) { var im = el('img', 'av-ph'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = x.photo; a.appendChild(im); }
+    else { var i = el('span', 'av-in'); i.setAttribute('data-i', initiales(x.pseudo)); i.style.setProperty('--h', teinte(x.pseudo)); a.appendChild(i); }
+    var c = CADRES.indexOf(x.cadre) >= 0 ? x.cadre : 'simple', f = el('img', 'av-fr'); f.alt = ''; f.loading = 'lazy'; f.src = 'assets/deco/c-' + c + '.webp'; a.appendChild(f);
+    return a;
+  }
+  function fond(x) { if (!x.banniere || !/^[a-z0-9-]{2,30}$/.test(x.banniere)) return null; var im = el('img', 'bn-bg'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = 'assets/deco/b-' + x.banniere + '.webp'; im.onerror = function () { im.remove(); }; return im; }
   function stat(dl, k, v) { var d = el('div'); d.appendChild(el('dt', '', k)); d.appendChild(el('dd', '', v)); dl.appendChild(d); }
 
   function card(x) {
-    var li = el('li', 'pod-c glass glow p' + x.rang);
+    var li = el('li', 'pod-c glass glow p' + x.rang), bg = fond(x);
+    if (bg) { li.classList.add('a-bn'); li.appendChild(bg); }
     li.appendChild(rank(x.rang));
-    var ps = el('b', 'pod-ps', x.pseudo); ps.title = x.pseudo; li.appendChild(ps);
-    var t = fdr(x); if (t) li.appendChild(t);
+    var who = el('div', 'pod-who'), nm = el('div', 'pod-nm'), ps = el('b', 'pod-ps', x.pseudo); ps.title = x.pseudo; nm.appendChild(ps);
+    var t = fdr(x); if (t) nm.appendChild(t);
+    who.appendChild(avatar(x, x.rang === 1 ? 58 : 48)); who.appendChild(nm); li.appendChild(who);
     var p = el('p', 'pod-pc ' + (x.pct >= 0 ? 'up' : 'dn')), n = el('span', '', pct(x.pct));
     n.setAttribute('aria-hidden', 'true'); n.setAttribute('data-n', String(x.pct)); p.appendChild(n); p.appendChild(el('span', 'vh', pct(x.pct) + ' de gain'));
     li.appendChild(p);
@@ -88,7 +103,7 @@
       L.slice(3, 3 + nMore).forEach(function (x) {
         var li = el('li', 'pod-row');
         li.appendChild(el('span', 'rk', String(x.rang)));
-        li.appendChild(el('b', 'ps', x.pseudo));
+        li.appendChild(avatar(x, 30)); li.appendChild(el('b', 'ps', x.pseudo));
         li.appendChild(el('span', 'pc ' + (x.pct >= 0 ? 'up' : 'dn'), pct(x.pct)));
         li.appendChild(el('span', 'tr', x.trades + ' trades'));
         more.appendChild(li);
@@ -104,7 +119,7 @@
       L.slice(0, 200).forEach(function (x) {
         var r = el('tr', x.rang <= 3 ? 't' + x.rang : '');
         r.appendChild(el('td', 'rk', String(x.rang)));
-        r.appendChild(el('td', 'ps', x.pseudo));
+        var tdp = el('td', 'ps'), sp = el('span', 'ps-in'); sp.appendChild(avatar(x, 28)); sp.appendChild(el('span', 'ps-nm', x.pseudo)); tdp.appendChild(sp); r.appendChild(tdp);
         r.appendChild(el('td', 'hide-s', x.taille));
         r.appendChild(el('td', 'pc ' + (x.pct >= 0 ? 'up' : 'dn'), pct(x.pct)));
         r.appendChild(el('td', 'hide-s ' + (x.pnl >= 0 ? 'up' : 'dn'), usd(x.pnl)));

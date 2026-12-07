@@ -1,0 +1,328 @@
+/* Omegga : « Mon compte » sur omegga.app (07/12). Connexion par mail + mot de passe ; création depuis le lien du mail (#creer=…) ou avec sa clé ;
+   mot de passe oublié (#mdp=…) ; tableau de bord : clés, pseudo du classement, changer de PC, stats. Français et anglais (?lang=en).
+   Tout passe par le serveur d'Omegga (/v1/compte/*). La session est gardée dans ce navigateur ; rien de ce que renvoie le serveur n'est inséré comme HTML. */
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-compte]'); if (!root) return;
+  var API = root.getAttribute('data-api') + '/v1/compte/';
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } } };
+  var q = new URLSearchParams(location.search);
+  var L = q.get('lang') === 'en' || q.get('lang') === 'fr' ? q.get('lang') : (store.get('omegga-lang') || 'fr');
+  var session = store.get('omegga-session'), compte = null, vue = null, jeton = null;
+
+  var TX = {
+    fr: {
+      titre: 'Mon compte', connexion: 'Se connecter', email: 'Adresse mail', mdp: 'Mot de passe', mdp8: 'Au moins 8 caractères', voir: 'Voir', cacher: 'Cacher',
+      oublie: 'Mot de passe oublié ?', pasDeCompte: 'Pas encore de compte ?', pasDeCompteTxt: 'Colle ta clé de licence : on t’envoie par mail le lien pour créer ton compte.',
+      cle: 'Ta clé de licence', clePh: 'Colle ta clé ici', envoyerLien: 'Recevoir le lien', emailSiBeso: 'Ton adresse mail', emailSiBesoTxt: 'Ta clé n’est pas liée à une adresse : dis-nous où envoyer le lien.',
+      lienParti: function (a) { return 'C’est parti : regarde ta boîte mail (' + a + '). Le lien marche 30 jours.'; },
+      creerTitre: 'Crée ton compte.', creerTxt: 'Choisis ton pseudo et ton mot de passe. Tu te connecteras avec cette adresse :', pseudo: 'Ton pseudo', pseudoAide: 'Le même partout : dans Omegga et au classement. 3 à 20 caractères.',
+      pseudoActuel: function (p) { return 'Ton pseudo actuel au classement : ' + p + '.'; }, creer: 'Créer mon compte',
+      existeTxt: 'Tu as déjà un compte avec cette adresse : connecte-toi, et ta nouvelle clé y sera ajoutée.',
+      oublieTitre: 'Mot de passe oublié.', oublieTxt: 'Indique ton adresse : si un compte existe, on t’envoie un lien pour en choisir un nouveau. Il marche 1 heure.', recevoir: 'Recevoir le lien', oublieOk: 'Si un compte existe avec cette adresse, le mail est parti. Regarde aussi tes spams.',
+      nouveauTitre: 'Nouveau mot de passe.', nouveau: 'Nouveau mot de passe', valider: 'Valider', retour: 'Retour à la connexion',
+      salut: function (p) { return p ? 'Salut, ' + p + '.' : 'Ton compte.'; }, deconnexion: 'Se déconnecter',
+      cles: 'Mes clés', aucuneCle: 'Aucune clé dans ton compte pour l’instant.', ajouterCle: 'Ajouter une clé', ajouter: 'Ajouter',
+      afficher: 'Afficher', masquer: 'Masquer', copier: 'Copier', copie: 'Copiée', telecharger: 'Télécharger Omegga', gerer: 'Gérer mon abonnement', retirer: 'Retirer du compte',
+      pcs: function (n, m) { return n === null || n === undefined ? '' : 'PC reliés : ' + n + ' sur ' + m; }, fin: function (d) { return 'Jusqu’au ' + d; },
+      changerPc: 'Changer de PC', changerPcTxt: 'Tous les PC reliés à cette clé seront libérés : tu actives ensuite Omegga sur le nouveau. Possible 3 fois par 30 jours.', confirmer: 'Oui, libérer mes PC', annuler: 'Annuler', pcLibres: 'C’est fait : lance Omegga sur ton nouveau PC.',
+      retirerTxt: 'La clé reste valable : elle n’est simplement plus dans ce compte.', retiree: 'Clé retirée du compte.',
+      monPseudo: 'Mon pseudo', enregistrer: 'Enregistrer', pseudoOk: 'Pseudo enregistré : Omegga le reprend tout seul au prochain envoi.',
+      stats: 'Mes stats', semaine: 'Cette semaine', mois: 'Ce mois-ci', tout: 'Depuis le début', rang: function (r, n) { return (r === 1 ? '1er' : r + 'e') + ' sur ' + n; },
+      pasClasse: function (n) { return n > 0 ? 'Pas encore classé : encore ' + n + ' trade' + (n > 1 ? 's' : '') : 'Pas encore classé'; }, gagnants: 'Gagnants', trades: 'Trades', voirClassement: 'Voir le classement',
+      statsVide: 'Tes chiffres arrivent depuis Omegga dès que tu trades avec un compte réel.',
+      photoAjouter: 'Ajouter une photo', photoChanger: 'Changer ma photo', photoRetirer: 'Retirer ma photo', photoEnvoi: 'Envoi de la photo…', photoOk: 'Photo enregistrée : elle apparaît au classement.', photoRetiree: 'Photo retirée.',
+      decoNote: 'Ta bannière et ton cadre se choisissent dans Omegga : Profil → Mes bannières, puis Mes cadres d’avatar.', fondateur: function (n) { return n === 0 ? 'Créateur d’Omegga' : 'Fondateur n°\u00A0' + n; },
+      monCompte: 'Mon compte', langue: 'Langue', changerMdp: 'Changer de mot de passe', ancien: 'Mot de passe actuel', mdpOk: 'Mot de passe changé.',
+      supprimer: 'Supprimer mon compte', supprimerTxt: 'Ton compte est effacé (adresse, mot de passe, pseudo réservé). Tes clés et ton abonnement Whop ne changent pas.', supprimerOk: 'Ton compte est supprimé.',
+      formules: { basic: 'Basic', pro: 'Pro', max: 'Max', beta: 'Bêta' },
+      statuts: { active: 'Actif', trialing: 'Essai en cours', past_due: 'Paiement en attente', completed: 'Payé', canceled: 'Annulé', expired: 'Terminé', invalide: 'Clé invalide', inconnu: 'État inconnu pour l’instant' },
+      err: {
+        identifiants: 'Adresse mail ou mot de passe incorrect.', trop_d_essais: 'Trop d’essais : réessaie dans 15 minutes.', trop_de_demandes: 'Trop de demandes d’affilée : réessaie dans un moment.',
+        mdp_court: 'Le mot de passe doit faire au moins 8 caractères.', pseudo: 'Ce pseudo n’est pas possible : 3 à 20 caractères (lettres, chiffres, espace, point, tiret, _), sans « Omegga », « admin »…',
+        pseudo_pris: 'Ce pseudo est déjà pris : choisis-en un autre.', lien_perime: 'Ce lien ne marche plus : il a expiré ou a déjà servi.', compte_existe: 'Un compte existe déjà avec cette adresse : connecte-toi.',
+        cle_inconnue: 'Cette clé n’existe pas. Recopie-la depuis Whop, sans espace avant ou après.', autre_produit: 'Cette clé ne correspond pas à Omegga.',
+        deja_relie: 'Cette clé est déjà reliée à un compte. Connecte-toi, ou fais « Mot de passe oublié ».', email_requis: 'Indique ton adresse mail : on t’y envoie le lien.',
+        mail_indisponible: 'L’envoi du mail ne marche pas pour l’instant. Réessaie dans quelques minutes, ou écris-nous sur le Discord.', whop_indisponible: 'Whop ne répond pas : réessaie dans quelques minutes.',
+        image: 'Ce fichier n’est pas une image (JPEG, PNG ou WebP).', image_lourde: 'Cette image est trop lourde.', photo_bloquee: 'Ta photo a été retirée par l’équipe d’Omegga : tu ne peux plus en mettre. Écris-nous sur le Discord si c’est une erreur.',
+        trop_de_liberations: 'Tu as déjà changé de PC 3 fois ces 30 derniers jours.', session: 'Ta session a expiré : reconnecte-toi.', reseau: 'Le serveur ne répond pas. Réessaie dans un moment.', erreur: 'Une erreur est survenue. Réessaie dans un moment.'
+      },
+      prochaine: function (d) { return ' Prochain changement possible le ' + d + '.'; }
+    },
+    en: {
+      titre: 'My account', connexion: 'Log in', email: 'Email address', mdp: 'Password', mdp8: 'At least 8 characters', voir: 'Show', cacher: 'Hide',
+      oublie: 'Forgot your password?', pasDeCompte: 'No account yet?', pasDeCompteTxt: 'Paste your licence key: we email you the link to create your account.',
+      cle: 'Your licence key', clePh: 'Paste your key here', envoyerLien: 'Get the link', emailSiBeso: 'Your email address', emailSiBesoTxt: 'Your key is not tied to an address: tell us where to send the link.',
+      lienParti: function (a) { return 'Done: check your inbox (' + a + '). The link works for 30 days.'; },
+      creerTitre: 'Create your account.', creerTxt: 'Pick your nickname and your password. You will log in with this address:', pseudo: 'Your nickname', pseudoAide: 'The same everywhere: in Omegga and on the leaderboard. 3 to 20 characters.',
+      pseudoActuel: function (p) { return 'Your current leaderboard nickname: ' + p + '.'; }, creer: 'Create my account',
+      existeTxt: 'You already have an account with this address: log in, and your new key will be added to it.',
+      oublieTitre: 'Forgot your password.', oublieTxt: 'Enter your address: if an account exists, we email you a link to choose a new one. It works for 1 hour.', recevoir: 'Get the link', oublieOk: 'If an account exists with this address, the email is on its way. Check your spam folder too.',
+      nouveauTitre: 'New password.', nouveau: 'New password', valider: 'Confirm', retour: 'Back to login',
+      salut: function (p) { return p ? 'Hi, ' + p + '.' : 'Your account.'; }, deconnexion: 'Log out',
+      cles: 'My keys', aucuneCle: 'No key in your account yet.', ajouterCle: 'Add a key', ajouter: 'Add',
+      afficher: 'Show', masquer: 'Hide', copier: 'Copy', copie: 'Copied', telecharger: 'Download Omegga', gerer: 'Manage my subscription', retirer: 'Remove from account',
+      pcs: function (n, m) { return n === null || n === undefined ? '' : 'Linked computers: ' + n + ' of ' + m; }, fin: function (d) { return 'Until ' + d; },
+      changerPc: 'Switch computers', changerPcTxt: 'Every computer linked to this key will be released: then activate Omegga on the new one. Possible 3 times per 30 days.', confirmer: 'Yes, release my computers', annuler: 'Cancel', pcLibres: 'Done: open Omegga on your new computer.',
+      retirerTxt: 'The key stays valid: it is simply no longer in this account.', retiree: 'Key removed from your account.',
+      monPseudo: 'My nickname', enregistrer: 'Save', pseudoOk: 'Nickname saved: Omegga picks it up by itself next time it sends your numbers.',
+      stats: 'My stats', semaine: 'This week', mois: 'This month', tout: 'All time', rang: function (r, n) { return '#' + r + ' of ' + n; },
+      pasClasse: function (n) { return n > 0 ? 'Not ranked yet: ' + n + ' more trade' + (n > 1 ? 's' : '') : 'Not ranked yet'; }, gagnants: 'Winners', trades: 'Trades', voirClassement: 'See the leaderboard',
+      statsVide: 'Your numbers come from Omegga as soon as you trade on a real account.',
+      photoAjouter: 'Add a photo', photoChanger: 'Change my photo', photoRetirer: 'Remove my photo', photoEnvoi: 'Uploading the photo…', photoOk: 'Photo saved: it shows on the leaderboard.', photoRetiree: 'Photo removed.',
+      decoNote: 'Your banner and frame are chosen in Omegga: Profile → My banners, then My avatar frames.', fondateur: function (n) { return n === 0 ? 'Omegga’s creator' : 'Founder #' + n; },
+      monCompte: 'My account', langue: 'Language', changerMdp: 'Change password', ancien: 'Current password', mdpOk: 'Password changed.',
+      supprimer: 'Delete my account', supprimerTxt: 'Your account is erased (address, password, reserved nickname). Your keys and your Whop subscription do not change.', supprimerOk: 'Your account is deleted.',
+      formules: { basic: 'Basic', pro: 'Pro', max: 'Max', beta: 'Beta' },
+      statuts: { active: 'Active', trialing: 'Trial', past_due: 'Payment pending', completed: 'Paid', canceled: 'Canceled', expired: 'Ended', invalide: 'Invalid key', inconnu: 'Status unknown for now' },
+      err: {
+        identifiants: 'Wrong email address or password.', trop_d_essais: 'Too many attempts: try again in 15 minutes.', trop_de_demandes: 'Too many requests in a row: try again in a moment.',
+        mdp_court: 'The password must be at least 8 characters.', pseudo: 'This nickname is not possible: 3 to 20 characters (letters, digits, space, dot, dash, _), without “Omegga”, “admin”…',
+        pseudo_pris: 'This nickname is taken: pick another one.', lien_perime: 'This link no longer works: it expired or was already used.', compte_existe: 'An account already exists with this address: log in.',
+        cle_inconnue: 'This key does not exist. Copy it again from Whop, without spaces.', autre_produit: 'This key is not an Omegga key.',
+        deja_relie: 'This key is already linked to an account. Log in, or use “Forgot your password”.', email_requis: 'Enter your email address: we send the link there.',
+        mail_indisponible: 'Sending emails does not work right now. Try again in a few minutes, or write to us on Discord.', whop_indisponible: 'Whop is not responding: try again in a few minutes.',
+        image: 'This file is not an image (JPEG, PNG or WebP).', image_lourde: 'This image is too heavy.', photo_bloquee: 'Your photo was removed by the Omegga team: you can no longer add one. Write to us on Discord if this is a mistake.',
+        trop_de_liberations: 'You already switched computers 3 times in the last 30 days.', session: 'Your session expired: log in again.', reseau: 'The server is not responding. Try again in a moment.', erreur: 'Something went wrong. Try again in a moment.'
+      },
+      prochaine: function (d) { return ' Next switch possible on ' + d + '.'; }
+    }
+  };
+  var t = TX[L];
+  document.documentElement.lang = L;
+
+  // ---------- petits outils ----------
+  function h(tag, a) {
+    var e = document.createElement(tag), i, k;
+    if (a) for (k in a) {
+      if (k === 'class') e.className = a[k]; else if (k === 'text') e.textContent = a[k]; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), a[k]);
+      else if (a[k] === true) e.setAttribute(k, ''); else if (a[k] !== false && a[k] != null) e.setAttribute(k, a[k]);
+    }
+    for (i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c == null || c === false) continue; if (Array.isArray(c)) c.forEach(function (x) { if (x) e.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); }); else e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }
+    return e;
+  }
+  function msg() { return h('p', { class: 'cpt-msg', role: 'status', 'aria-live': 'polite' }); }
+  function dire(m, txt, ok) { m.textContent = txt || ''; m.className = 'cpt-msg' + (txt ? (ok ? ' ok' : ' ko') : ''); }
+  function erreur(r) { var e = t.err[r && r.raison] || t.err.erreur; if (r && r.raison === 'trop_de_liberations' && r.prochaine) e += t.prochaine(date(r.prochaine)); return e; }
+  function date(v) { var d = new Date(typeof v === 'number' ? v : Date.parse(v)); return isNaN(d) ? '' : d.toLocaleDateString(L === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function champ(id, lab, type, o) {
+    o = o || {};
+    var inp = h('input', { id: id, name: id, type: type, autocomplete: o.ac || 'off', spellcheck: 'false', autocapitalize: 'off', placeholder: o.ph || '', required: true, value: o.val || null, readonly: o.ro || false, minlength: o.min || null, maxlength: o.max || null });
+    var row = h('div', { class: 'cpt-in' }, inp);
+    if (type === 'password') row.appendChild(h('button', { type: 'button', class: 'cpt-eye', 'aria-controls': id, text: t.voir, onclick: function (ev) { var b = ev.currentTarget, v = inp.type === 'password'; inp.type = v ? 'text' : 'password'; b.textContent = v ? t.cacher : t.voir; } }));
+    return h('div', { class: 'cpt-f' }, h('label', { for: id, text: lab }), row, o.aide ? h('p', { class: 'cpt-aide', text: o.aide }) : null);
+  }
+  function bouton(txt, o) { return h('button', { class: 'btn ' + ((o && o.cls) || 'btn-buy'), type: (o && o.type) || 'submit', text: txt, onclick: o && o.onclick }); }
+  function occupe(form, oui) { form.querySelectorAll('button, input').forEach(function (e) { if (e.type !== 'button' || e.className.indexOf('cpt-eye') < 0) e.disabled = oui; }); form.setAttribute('aria-busy', oui ? 'true' : 'false'); }
+  function api(route, corps) {
+    var o = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps || {}) };
+    if (session) o.headers.Authorization = 'Bearer ' + session;
+    return fetch(API + route, o).then(function (r) { return r.json().catch(function () { return { ok: false, raison: 'erreur' }; }); }, function () { return { ok: false, raison: 'reseau' }; })
+      .then(function (j) { if (j && j.raison === 'session') { garderSession(null); } return j || { ok: false, raison: 'erreur' }; });
+  }
+  function garderSession(s) { session = s; store.set('omegga-session', s); }
+  function lienLang(l) { var u = new URL(location.href); u.searchParams.set('lang', l); u.hash = ''; return u.pathname + u.search; }
+  function carte(titre, contenu, cls) { return h('section', { class: 'cpt-c glass ' + (cls || '') }, titre ? h('h2', { text: titre }) : null, contenu); }
+  function afficher(noeuds, foc) {
+    root.textContent = '';
+    root.appendChild(h('div', { class: 'cpt-lang' }, h('a', { href: lienLang('fr'), 'aria-current': L === 'fr' ? 'true' : null, text: 'FR', onclick: function () { store.set('omegga-lang', 'fr'); } }), h('a', { href: lienLang('en'), 'aria-current': L === 'en' ? 'true' : null, text: 'EN', onclick: function () { store.set('omegga-lang', 'en'); } })));
+    noeuds.forEach(function (n) { if (n) root.appendChild(n); });
+    var f = foc && root.querySelector(foc); if (f) f.focus({ preventScroll: true });
+    document.title = t.titre + ' · Omegga';
+  }
+
+  // ---------- connexion ----------
+  function vueConnexion(info, avecJeton, emailFixe) {
+    vue = 'connexion';
+    var m = msg(), f = h('form', { class: 'cpt-form', novalidate: true },
+      champ('c-email', t.email, 'email', { ac: 'email', val: emailFixe, ro: !!emailFixe, max: 254 }), champ('c-mdp', t.mdp, 'password', { ac: 'current-password', max: 200 }),
+      h('div', { class: 'cpt-act' }, bouton(t.connexion), h('a', { href: '#', class: 'cpt-lien', text: t.oublie, onclick: function (ev) { ev.preventDefault(); vueOublie(); } })), m);
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault(); occupe(f, true); dire(m, '');
+      api('connexion', { email: f['c-email'].value, mdp: f['c-mdp'].value, jeton: avecJeton || undefined }).then(function (r) {
+        occupe(f, false); if (!r.ok) { dire(m, erreur(r)); return; }
+        garderSession(r.session); compte = r.compte; vueMoi();
+      });
+    });
+    var demande = vueDemandeBloc();
+    afficher([h('h1', { class: 'cpt-h1', text: t.titre + '.' }), info ? h('p', { class: 'cpt-info', text: info }) : null, carte(null, f, 'cpt-login'), avecJeton ? null : carte(t.pasDeCompte, demande, 'cpt-demande')], emailFixe ? '#c-mdp' : '#c-email');
+  }
+  function vueDemandeBloc() {
+    var m = msg(), mail = champ('d-email', t.emailSiBeso, 'email', { ac: 'email', aide: t.emailSiBesoTxt, max: 254 }); mail.hidden = true;
+    var f = h('form', { class: 'cpt-form', novalidate: true }, h('p', { class: 'cpt-txt', text: t.pasDeCompteTxt }), champ('d-cle', t.cle, 'text', { ph: t.clePh, max: 120 }), mail, h('div', { class: 'cpt-act' }, bouton(t.envoyerLien, { cls: 'btn-ghost' })), m);
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault(); occupe(f, true); dire(m, '');
+      api('demande', { cle: f['d-cle'].value.trim(), email: mail.hidden ? undefined : f['d-email'].value.trim(), lang: L }).then(function (r) {
+        occupe(f, false);
+        if (r.ok) { dire(m, t.lienParti(r.envoye), true); return; }
+        if (r.raison === 'email_requis') { if (mail.hidden) { mail.hidden = false; f['d-email'].focus(); dire(m, ''); return; } }
+        dire(m, erreur(r));
+      });
+    });
+    return f;
+  }
+
+  // ---------- créer son compte depuis le lien du mail ----------
+  function vueCreer(j) {
+    vue = 'creer'; afficher([h('p', { class: 'cpt-info', text: '…' })]);
+    api('jeton', { jeton: j }).then(function (r) {
+      if (!r.ok) { vueConnexion(erreur(r)); return; }
+      if (r.existe) { vueConnexion(t.existeTxt, j, r.email); return; }
+      var m = msg(), f = h('form', { class: 'cpt-form', novalidate: true },
+        h('p', { class: 'cpt-txt' }, t.creerTxt, ' ', h('b', { text: r.email })),
+        champ('n-pseudo', t.pseudo, 'text', { val: r.pseudo || '', aide: (r.pseudo ? t.pseudoActuel(r.pseudo) + ' ' : '') + t.pseudoAide, min: 3, max: 20, ac: 'nickname' }),
+        champ('n-mdp', t.mdp, 'password', { ac: 'new-password', aide: t.mdp8, min: 8, max: 200 }),
+        h('input', { type: 'email', name: 'username', autocomplete: 'username', value: r.email, hidden: true, tabindex: '-1', 'aria-hidden': 'true' }),
+        h('div', { class: 'cpt-act' }, bouton(t.creer)), m);
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault(); occupe(f, true); dire(m, '');
+        api('creer', { jeton: j, pseudo: f['n-pseudo'].value.trim(), mdp: f['n-mdp'].value, lang: L }).then(function (x) {
+          occupe(f, false); if (!x.ok) { dire(m, erreur(x)); return; }
+          garderSession(x.session); compte = x.compte; vueMoi();
+        });
+      });
+      afficher([h('h1', { class: 'cpt-h1', text: t.creerTitre }), carte(null, f)], '#n-pseudo');
+    });
+  }
+
+  // ---------- mot de passe oublié / nouveau ----------
+  function vueOublie() {
+    vue = 'oublie';
+    var m = msg(), f = h('form', { class: 'cpt-form', novalidate: true }, h('p', { class: 'cpt-txt', text: t.oublieTxt }), champ('o-email', t.email, 'email', { ac: 'email', max: 254 }),
+      h('div', { class: 'cpt-act' }, bouton(t.recevoir), h('a', { href: '#', class: 'cpt-lien', text: t.retour, onclick: function (ev) { ev.preventDefault(); vueConnexion(); } })), m);
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault(); occupe(f, true);
+      api('mdp-oublie', { email: f['o-email'].value, lang: L }).then(function (r) { occupe(f, false); dire(m, r.ok ? t.oublieOk : erreur(r), r.ok); });
+    });
+    afficher([h('h1', { class: 'cpt-h1', text: t.oublieTitre }), carte(null, f)], '#o-email');
+  }
+  function vueNouveau(j) {
+    vue = 'nouveau';
+    var m = msg(), f = h('form', { class: 'cpt-form', novalidate: true }, champ('p-mdp', t.nouveau, 'password', { ac: 'new-password', aide: t.mdp8, min: 8, max: 200 }), h('div', { class: 'cpt-act' }, bouton(t.valider)), m);
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault(); occupe(f, true);
+      api('mdp-nouveau', { jeton: j, mdp: f['p-mdp'].value }).then(function (r) { occupe(f, false); if (!r.ok) { dire(m, erreur(r)); return; } garderSession(r.session); compte = r.compte; vueMoi(t.mdpOk); });
+    });
+    afficher([h('h1', { class: 'cpt-h1', text: t.nouveauTitre }), carte(null, f)], '#p-mdp');
+  }
+
+  // ---------- l'avatar (photo ou initiales) dans son cadre, la bannière en fond : comme au classement ----------
+  var CADRES = 'simple cuivre chaine orbite griffes viseur laurier engrenage lierre flammes sakura bigben artdeco diamant etoiles trois couronne supernova laser mille emeraude foudre ailes fondateur'.split(' ');
+  function initiales(p) { var w = String(p || '?').trim().split(/[\s._-]+/).filter(Boolean), s = w.length > 1 ? w[0][0] + w[1][0] : String(p || '?').trim().slice(0, 2); return (s || '?').toUpperCase(); }
+  function teinte(p) { var x = 2166136261, s = String(p || '').toLowerCase(); for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return 200 + (x >>> 0) % 140; }
+  function avatar(c, px) {
+    var a = h('span', { class: 'av', 'aria-hidden': 'true' }); a.style.setProperty('--av', px + 'px');
+    if (/^https:\/\/[a-z0-9.-]+\/v1\/photo\/[0-9a-f]{16}\.\d+$/.test(c.photo || '')) a.appendChild(h('img', { class: 'av-ph', alt: '', src: c.photo }));
+    else { var i = h('span', { class: 'av-in', 'data-i': initiales(c.pseudo) }); i.style.setProperty('--h', teinte(c.pseudo)); a.appendChild(i); }
+    a.appendChild(h('img', { class: 'av-fr', alt: '', src: 'assets/deco/c-' + (CADRES.indexOf(c.cadre) >= 0 ? c.cadre : 'simple') + '.webp' }));
+    return a;
+  }
+  // la photo choisie : recadrée au carré, 256 × 256, en JPEG (20 à 40 Ko), puis envoyée
+  function preparer(file) {
+    return new Promise(function (ok, ko) {
+      if (!file || !/^image\//.test(file.type)) { ko('image'); return; }
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var s = Math.min(im.naturalWidth, im.naturalHeight), cv = document.createElement('canvas'); cv.width = cv.height = 256;
+        var g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.fillStyle = '#15121A'; g.fillRect(0, 0, 256, 256);
+        g.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 256, 256); URL.revokeObjectURL(url);
+        var d = cv.toDataURL('image/jpeg', .86); if (d.length > 150000) d = cv.toDataURL('image/jpeg', .7); ok(d);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); ko('image'); };
+      im.src = url;
+    });
+  }
+  function profil(c, info) {
+    var mph = msg(), inp = h('input', { type: 'file', accept: 'image/*', class: 'vh', id: 'f-photo', tabindex: '-1' });
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0]; if (!f) return; dire(mph, t.photoEnvoi, true);
+      preparer(f).then(function (d) { return api('photo', { image: d }); }, function (e) { return { ok: false, raison: e }; })
+        .then(function (r) { inp.value = ''; if (!r.ok) { dire(mph, erreur(r)); return; } compte = r.compte; vueMoi(t.photoOk); });
+    });
+    var actions = h('div', { class: 'cpt-act cpt-pf-act' },
+      c.photoBloquee ? null : h('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: c.photo ? t.photoChanger : t.photoAjouter, onclick: function () { inp.click(); } }),
+      c.photo ? h('button', { type: 'button', class: 'cpt-lien', text: t.photoRetirer, onclick: function () { api('photo', { supprimer: true }).then(function (r) { if (!r.ok) { dire(mph, erreur(r)); return; } compte = r.compte; vueMoi(t.photoRetiree); }); } }) : null,
+      h('button', { type: 'button', class: 'cpt-lien cpt-deco', text: t.deconnexion, onclick: function () { api('deconnexion').then(function () { garderSession(null); compte = null; vueConnexion(); }); } }));
+    var bn = c.banniere && /^[a-z0-9-]{2,30}$/.test(c.banniere) ? h('img', { class: 'bn-bg', alt: '', src: 'assets/deco/b-' + c.banniere + '.webp' }) : null;
+    return h('section', { class: 'cpt-profil glass' + (bn ? ' a-bn' : '') }, bn,
+      h('div', { class: 'cpt-pf-in' }, avatar(c, 92),
+        h('div', { class: 'cpt-pf-txt' }, h('h1', { class: 'cpt-h1', text: t.salut(c.pseudo) }),
+          c.fondateur !== null && c.fondateur !== undefined ? h('span', { class: 'pod-tag', text: t.fondateur(c.fondateur) }) : null,
+          h('p', { class: 'cpt-mail', text: c.email }))),
+      actions, inp, c.photoBloquee ? h('p', { class: 'cpt-msg ko', text: t.err.photo_bloquee }) : mph,
+      info ? h('p', { class: 'cpt-info ok', text: info }) : null,
+      h('p', { class: 'cpt-pf-note', text: t.decoNote }));
+  }
+
+  // ---------- le tableau de bord ----------
+  var nf2 = new Intl.NumberFormat(L === 'en' ? 'en-US' : 'fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), nf0 = new Intl.NumberFormat(L === 'en' ? 'en-US' : 'fr-FR', { maximumFractionDigits: 0 });
+  function signe(v) { return v > 0 ? '+' : v < 0 ? '−' : ''; }
+  function pct(v) { return v === null || v === undefined ? '—' : signe(v) + nf2.format(Math.abs(v)) + ' %'; }
+  function usd(v) { return v === null || v === undefined ? '—' : signe(v) + nf0.format(Math.abs(v)) + ' $'; }
+  function masque(c) { return c.length > 10 ? c.slice(0, 4) + '••••••••' + c.slice(-4) : '••••••••'; }
+
+  function blocCle(k) {
+    var m = msg(), vis = false, val = h('code', { class: 'cpt-cle', text: masque(k.cle) });
+    var bVoir = h('button', { type: 'button', class: 'cpt-mini', text: t.afficher, onclick: function () { vis = !vis; val.textContent = vis ? k.cle : masque(k.cle); bVoir.textContent = vis ? t.masquer : t.afficher; } });
+    var bCop = h('button', { type: 'button', class: 'cpt-mini', text: t.copier, onclick: function () { try { navigator.clipboard.writeText(k.cle).then(function () { bCop.textContent = t.copie; setTimeout(function () { bCop.textContent = t.copier; }, 1600); }); } catch (e) { } } });
+    var etat = t.statuts[k.statut] || k.statut || '';
+    var tete = h('div', { class: 'cpt-k-tete' }, h('span', { class: 'cpt-badge', text: (t.formules[k.formule] || k.formule || '?') }), h('span', { class: 'cpt-etat ' + (k.actif ? 'on' : 'off'), text: etat }));
+    var infos = h('p', { class: 'cpt-k-info' }, [t.pcs(k.pcs, k.postes), k.fin ? t.fin(date(k.fin)) : ''].filter(Boolean).join(' · '));
+    var confirm = h('div', { class: 'cpt-confirm', hidden: true }, h('p', { text: t.changerPcTxt }),
+      h('div', { class: 'cpt-act' }, bouton(t.confirmer, { type: 'button', onclick: function (ev) { var b = ev.currentTarget; b.disabled = true; api('liberer', { cle: k.cle }).then(function (r) { b.disabled = false; confirm.hidden = true; if (!r.ok) { dire(m, erreur(r)); return; } compte = r.compte; dire(m, t.pcLibres, true); infos.textContent = [t.pcs(0, k.postes), k.fin ? t.fin(date(k.fin)) : ''].filter(Boolean).join(' · '); }); } }),
+        bouton(t.annuler, { type: 'button', cls: 'btn-ghost', onclick: function () { confirm.hidden = true; } })));
+    var actions = h('div', { class: 'cpt-act cpt-k-act' },
+      k.actif ? h('a', { class: 'btn btn-buy', href: 'telecharger.html' + (L === 'en' ? '?lang=en' : '') + '#cle=' + encodeURIComponent(k.cle), text: t.telecharger }) : null,
+      k.actif && k.pcs !== null ? bouton(t.changerPc, { type: 'button', cls: 'btn-ghost', onclick: function () { confirm.hidden = false; } }) : null,
+      k.gerer ? h('a', { class: 'cpt-lien', href: k.gerer, target: '_blank', rel: 'noopener', text: t.gerer }) : null,
+      h('button', { type: 'button', class: 'cpt-lien cpt-retirer', text: t.retirer, onclick: function () { if (!window.confirm(t.retirerTxt)) return; api('cle-retirer', { cle: k.cle }).then(function (r) { if (!r.ok) { dire(m, erreur(r)); return; } compte = r.compte; vueMoi(t.retiree); }); } }));
+    return h('li', { class: 'cpt-k' }, tete, h('div', { class: 'cpt-k-cle' }, val, bVoir, bCop), infos, actions, confirm, m);
+  }
+  function blocStats(s) {
+    var per = [['semaine', t.semaine], ['mois', t.mois], ['tout', t.tout]];
+    var vide = per.every(function (p) { var x = s && s[p[0]]; return !x || (!x.classe && !x.trades); });
+    if (vide) return h('div', null, h('p', { class: 'cpt-txt', text: t.statsVide }), h('a', { class: 'more', href: 'classement.html', text: t.voirClassement }));
+    return h('div', null, h('div', { class: 'cpt-stats' }, per.map(function (p) {
+      var x = s[p[0]] || {};
+      return h('div', { class: 'cpt-s' }, h('p', { class: 'cpt-s-per', text: p[1] }),
+        h('p', { class: 'cpt-s-rang' + (x.classe ? ' on' : ''), text: x.classe ? t.rang(x.rang, x.sur) : t.pasClasse(x.manque) }),
+        h('p', { class: 'cpt-s-pc ' + (x.pct > 0 ? 'up' : x.pct < 0 ? 'dn' : ''), text: x.trades ? pct(x.pct) : '—' }),
+        h('dl', { class: 'cpt-s-dl' }, h('div', null, h('dt', { text: 'P&L' }), h('dd', { text: x.trades ? usd(x.pnl) : '—' })), h('div', null, h('dt', { text: t.gagnants }), h('dd', { text: x.trades && x.win !== null && x.win !== undefined ? Math.round(x.win * 100) + ' %' : '—' })), h('div', null, h('dt', { text: t.trades }), h('dd', { text: String(x.trades || 0) }))));
+    })), h('a', { class: 'more', href: 'classement.html', text: t.voirClassement }));
+  }
+  function vueMoi(info) {
+    vue = 'moi'; var c = compte;
+    if (!c) { vueConnexion(); return; }
+    if (c.lang && c.lang !== L && !q.get('lang')) { /* la langue choisie dans le compte gagne, sauf ?lang= */ L = c.lang; t = TX[L]; document.documentElement.lang = L; }
+    // les clés
+    var mk = msg(), fk = h('form', { class: 'cpt-form cpt-add', novalidate: true }, champ('k-cle', t.ajouterCle, 'text', { ph: t.clePh, max: 120 }), h('div', { class: 'cpt-act' }, bouton(t.ajouter, { cls: 'btn-ghost' })), mk);
+    fk.addEventListener('submit', function (ev) { ev.preventDefault(); occupe(fk, true); api('cle-ajouter', { cle: fk['k-cle'].value.trim() }).then(function (r) { occupe(fk, false); if (!r.ok) { dire(mk, erreur(r)); return; } compte = r.compte; vueMoi(); }); });
+    var cles = c.cles.length ? h('ul', { class: 'cpt-ks' }, c.cles.map(blocCle)) : h('p', { class: 'cpt-txt', text: t.aucuneCle });
+    // le pseudo
+    var mp = msg(), fp = h('form', { class: 'cpt-form', novalidate: true }, champ('m-pseudo', t.pseudo, 'text', { val: c.pseudo || '', aide: t.pseudoAide, min: 3, max: 20, ac: 'nickname' }), h('div', { class: 'cpt-act' }, bouton(t.enregistrer, { cls: 'btn-ghost' })), mp);
+    fp.addEventListener('submit', function (ev) { ev.preventDefault(); occupe(fp, true); api('pseudo', { pseudo: fp['m-pseudo'].value.trim() }).then(function (r) { occupe(fp, false); if (!r.ok) { dire(mp, erreur(r)); return; } compte = r.compte; vueMoi(t.pseudoOk); }); });
+    // le compte : mot de passe, langue, suppression
+    var mm = msg(), fm = h('form', { class: 'cpt-form', novalidate: true }, h('input', { type: 'email', name: 'username', autocomplete: 'username', value: c.email, hidden: true, tabindex: '-1', 'aria-hidden': 'true' }),
+      champ('a-ancien', t.ancien, 'password', { ac: 'current-password', max: 200 }), champ('a-nouveau', t.nouveau, 'password', { ac: 'new-password', aide: t.mdp8, min: 8, max: 200 }), h('div', { class: 'cpt-act' }, bouton(t.changerMdp, { cls: 'btn-ghost' })), mm);
+    fm.addEventListener('submit', function (ev) { ev.preventDefault(); occupe(fm, true); api('mdp-changer', { ancien: fm['a-ancien'].value, nouveau: fm['a-nouveau'].value }).then(function (r) { occupe(fm, false); if (!r.ok) { dire(mm, erreur(r)); return; } garderSession(r.session); fm.reset(); dire(mm, t.mdpOk, true); }); });
+    var ms = msg(), fs = h('form', { class: 'cpt-form', novalidate: true }, h('p', { class: 'cpt-txt', text: t.supprimerTxt }), champ('s-mdp', t.mdp, 'password', { ac: 'current-password', max: 200 }), h('div', { class: 'cpt-act' }, bouton(t.supprimer, { cls: 'btn-danger' })), ms);
+    fs.addEventListener('submit', function (ev) { ev.preventDefault(); occupe(fs, true); api('supprimer', { mdp: fs['s-mdp'].value }).then(function (r) { occupe(fs, false); if (!r.ok) { dire(ms, erreur(r)); return; } garderSession(null); compte = null; vueConnexion(t.supprimerOk); }); });
+    var choixLangue = h('p', { class: 'cpt-txt' }, t.langue + ' : ', h('a', { href: lienLang('fr'), text: 'Français', onclick: function () { store.set('omegga-lang', 'fr'); api('langue', { lang: 'fr' }); } }), ' · ', h('a', { href: lienLang('en'), text: 'English', onclick: function () { store.set('omegga-lang', 'en'); api('langue', { lang: 'en' }); } }));
+    afficher([profil(c, info),
+      carte(t.cles, h('div', null, cles, fk), 'cpt-wide'),
+      h('div', { class: 'cpt-deux' }, carte(t.monPseudo, fp), carte(t.stats, blocStats(c.stats))),
+      h('details', { class: 'cpt-c glass cpt-reglages' }, h('summary', null, h('h2', { text: t.monCompte })), h('div', { class: 'cpt-reglages-in' }, choixLangue, h('h3', { text: t.changerMdp }), fm, h('h3', { text: t.supprimer }), fs)) ]);
+  }
+
+  // ---------- au chargement ----------
+  function depart() {
+    var hs = location.hash, mC = /#creer=([A-Za-z0-9_\-.]{20,2000})/.exec(hs), mM = /#mdp=([A-Za-z0-9_\-.]{20,2000})/.exec(hs);
+    if (mC || mM) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
+    if (mC) { jeton = mC[1]; vueCreer(jeton); }
+    else if (mM) vueNouveau(mM[1]);
+    else if (session) { afficher([h('p', { class: 'cpt-info', text: '…' })]); api('moi').then(function (r) { if (r.ok) { compte = r.compte; vueMoi(); } else vueConnexion(r.raison === 'session' ? t.err.session : (r.raison === 'reseau' ? t.err.reseau : null)); }); }
+    else vueConnexion();
+  }
+  window.addEventListener('hashchange', function () { if (/#(creer|mdp)=/.test(location.hash)) depart(); });   // un 2e lien ouvert dans le même onglet
+  depart();
+})();
