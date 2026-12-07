@@ -214,7 +214,8 @@
     var a = h('span', { class: 'av', 'aria-hidden': 'true' }); a.style.setProperty('--av', px + 'px');
     if (/^https:\/\/[a-z0-9.-]+\/v1\/photo\/[0-9a-f]{16}\.\d+$/.test(c.photo || '')) a.appendChild(h('img', { class: 'av-ph', alt: '', src: c.photo }));
     else { var i = h('span', { class: 'av-in', 'data-i': initiales(c.pseudo) }); i.style.setProperty('--h', teinte(c.pseudo)); a.appendChild(i); }
-    a.appendChild(h('img', { class: 'av-fr', alt: '', src: 'assets/deco/c-' + (CADRES.indexOf(c.cadre) >= 0 ? c.cadre : 'simple') + '.webp' }));
+    var cid = CADRES.indexOf(c.cadre) >= 0 ? c.cadre : 'simple';
+    a.appendChild(window.OmDeco ? OmDeco.cadre(cid, px) : h('img', { class: 'av-fr', alt: '', src: 'assets/deco/c-' + cid + '.webp' }));
     return a;
   }
   // la photo choisie : recadrée au carré, 256 × 256, en JPEG (20 à 40 Ko), puis envoyée
@@ -244,6 +245,7 @@
       c.photo ? h('button', { type: 'button', class: 'cpt-lien', text: t.photoRetirer, onclick: function () { api('photo', { supprimer: true }).then(function (r) { if (!r.ok) { dire(mph, erreur(r)); return; } compte = r.compte; vueMoi(t.photoRetiree); }); } }) : null,
       h('button', { type: 'button', class: 'cpt-lien cpt-deco', text: t.deconnexion, onclick: function () { api('deconnexion').then(function () { garderSession(null); compte = null; vueConnexion(); }); } }));
     var bn = c.banniere && /^[a-z0-9-]{2,30}$/.test(c.banniere) ? h('img', { class: 'bn-bg', alt: '', src: 'assets/deco/b-' + c.banniere + '.webp' }) : null;
+    if (bn && window.OmDeco) OmDeco.animer(bn, c.banniere);
     return h('section', { class: 'cpt-profil glass' + (bn ? ' a-bn' : '') }, bn,
       h('div', { class: 'cpt-pf-in' }, avatar(c, 92),
         h('div', { class: 'cpt-pf-txt' }, h('h1', { class: 'cpt-h1', text: t.salut(c.pseudo) }),

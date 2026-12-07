@@ -30,10 +30,11 @@
     var ok = /^https:\/\/[a-z0-9.-]+\/v1\/photo\/[0-9a-f]{16}\.\d+$/.test(x.photo || '');
     if (ok) { var im = el('img', 'av-ph'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = x.photo; a.appendChild(im); }
     else { var i = el('span', 'av-in'); i.setAttribute('data-i', initiales(x.pseudo)); i.style.setProperty('--h', teinte(x.pseudo)); a.appendChild(i); }
-    var c = CADRES.indexOf(x.cadre) >= 0 ? x.cadre : 'simple', f = el('img', 'av-fr'); f.alt = ''; f.loading = 'lazy'; f.src = 'assets/deco/c-' + c + '.webp'; a.appendChild(f);
+    var c = CADRES.indexOf(x.cadre) >= 0 ? x.cadre : 'simple';
+    if (window.OmDeco) a.appendChild(OmDeco.cadre(c, px)); else { var f = el('img', 'av-fr'); f.alt = ''; f.loading = 'lazy'; f.src = 'assets/deco/c-' + c + '.webp'; a.appendChild(f); }
     return a;
   }
-  function fond(x) { if (!x.banniere || !/^[a-z0-9-]{2,30}$/.test(x.banniere)) return null; var im = el('img', 'bn-bg'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = 'assets/deco/b-' + x.banniere + '.webp'; im.onerror = function () { im.remove(); }; return im; }
+  function fond(x) { if (!x.banniere || !/^[a-z0-9-]{2,30}$/.test(x.banniere)) return null; var im = el('img', 'bn-bg'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = 'assets/deco/b-' + x.banniere + '.webp'; im.onerror = function () { im.remove(); }; if (window.OmDeco) OmDeco.animer(im, x.banniere); return im; }
   function stat(dl, k, v) { var d = el('div'); d.appendChild(el('dt', '', k)); d.appendChild(el('dd', '', v)); dl.appendChild(d); }
 
   function card(x) {

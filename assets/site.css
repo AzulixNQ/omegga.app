@@ -558,3 +558,7 @@ a:hover { text-decoration-color: var(--acc); }
   .cpt-pf-in > .av { --av: 76px !important; }
   .cpt-pf-act .cpt-deco { margin-left: 0; }
 }
+/* 07/12 : la bannière vivante (WebGL, assets/deco.js) apparaît en fondu sur l'image */
+canvas.bn-gl { opacity: 0; transition: opacity .9s var(--out); }
+canvas.bn-gl.on { opacity: 1; }
+canvas.av-fr { width: 220%; height: 220%; }
