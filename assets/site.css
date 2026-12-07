@@ -562,3 +562,5 @@ a:hover { text-decoration-color: var(--acc); }
 canvas.bn-gl { opacity: 0; transition: opacity .9s var(--out); }
 canvas.bn-gl.on { opacity: 1; }
 canvas.av-fr { width: 220%; height: 220%; }
+canvas.cv-carte { opacity: 0; transition: opacity .9s var(--out); }
+canvas.cv-carte.on { opacity: 1; }

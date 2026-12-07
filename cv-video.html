@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1280px;height:720px;background:#050407;font-family:Inter,system-ui,sans-serif;color:#F2ECF5;overflow:hidden}
+.r{display:flex;gap:22px;justify-content:center;padding-top:92px}.c{text-align:center}.c div{position:relative;width:286px;height:358px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+canvas{position:absolute;inset:0;width:100%;height:100%}h1{position:absolute;top:26px;left:0;right:0;text-align:center;margin:0;font-size:30px;letter-spacing:-.5px}p{margin:14px 0 0;font-size:17px;color:#B1A6BC}
+</style></head><body><h1>Cartes vivantes : essai</h1><div class="r">
+<div class="c"><div id="fondateur"></div><p>Fondateur</p></div><div class="c"><div id="intouchable"></div><p>Intouchable (foudre)</p></div>
+<div class="c"><div id="supernova"></div><p>Supernova</p></div><div class="c"><div id="or"></div><p>Or</p></div></div>
+<script>window.CV_FORCE = true;</script><script src="assets/cartes-vivantes.js"></script>
+<script>for (const id of ['fondateur','intouchable','supernova','or']) document.getElementById(id).appendChild(CartesVivantes.creer(id, [0,0,1080,1350]));</script></body></html>

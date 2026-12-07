@@ -77,8 +77,16 @@
   }
   function sh(gl, type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
   // img : l'image de la bannière déjà dans la carte ; id : la bannière
+  // toutes les cartes ont maintenant leur version vivante : celles refaites à partir de leur image prennent celle de la page
+  if (window.CartesVivantes) window.CartesVivantes.avecImage = true;
   function animer(img, id) {
     if (still || !img || !id) return;
+    // 07/12 : une carte refaite en version vivante (assets/cartes-vivantes.js) remplace la lumière commune
+    if (window.CartesVivantes && CartesVivantes.a(id)) {
+      // (les cartes refaites à partir de leur image : c'est l'image déjà chargée de la page qui sert)
+      var vive = function () { if (!img.isConnected) return; var cv = CartesVivantes.creer(id, undefined, img); if (!cv) { lance(); return; } cv.classList.add('bn-bg'); img.insertAdjacentElement('afterend', cv); };
+      if (img.complete) setTimeout(vive, 0); else img.addEventListener('load', vive, { once: true });
+    }
     var lance = function () {
       if (!img.isConnected || !img.naturalWidth) return;
       var cv = document.createElement('canvas'); cv.className = 'bn-bg bn-gl'; cv.setAttribute('aria-hidden', 'true');
@@ -99,6 +107,7 @@
       var v = { cv: cv, gl: gl, u: u, iw: img.naturalWidth, ih: img.naturalHeight, ph: Math.random() * 20, vu: !io };
       cv.__bn = v; VIVES.add(v); if (io) io.observe(cv); go();
     };
+    if (window.CartesVivantes && CartesVivantes.a(id)) return;
     if (img.complete && img.naturalWidth) setTimeout(lance, 0); else img.addEventListener('load', lance, { once: true });
   }
   window.OmDeco = { cadre: cadre, animer: animer };
