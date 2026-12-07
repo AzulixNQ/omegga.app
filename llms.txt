@@ -1,0 +1,54 @@
+# Omegga
+
+> Omegga est un terminal d'analyse order flow pour les futures du CME : Nasdaq (NQ, MNQ), S&P 500 (ES, MES) et or (GC, MGC). Il se branche sur Quantower (Windows) ou MotiveWave (Mac) et lit les données Rithmic du compte du trader ou de sa prop firm (par exemple Lucid Trading). Site : https://omegga.app/
+
+Omegga s'adresse aux traders de futures, en particulier en prop firm, qui veulent lire qui achète et qui vend à chaque prix. Ce n'est pas un service de signaux ni un conseil en investissement : c'est un outil d'analyse et d'exécution.
+
+## Ce que fait Omegga
+- Footprint, delta, CVD, gros trades et Heavy Prints
+- VWAP, profils de volume, TPO et single prints
+- Carnet d'ordres et DOM
+- Trading démo et réel, garde-fou, copieur de trades
+- Delta Clash et absorption
+- Heatmap du carnet et icebergs
+- Page Macro : Fed, taux, COT
+- Gamma Zones et volatilité implicite des options (QQQ, SPY)
+- Swing Flow
+- Replay et statistiques de trading
+- Cartes de partage de trades en image ou en GIF animé
+- Jusqu'à 6 mois d'historique
+
+## Ce qu'il faut
+- Windows 10 ou 11 avec Quantower, ou un Mac (macOS 12 ou plus récent) avec MotiveWave (édition gratuite Community).
+- Un compte connecté par Rithmic avec les données du CME (compte de prop firm ou de courtier).
+- Google Chrome : Omegga s'ouvre dans sa propre fenêtre.
+
+## Formules et prix
+- **Basic** : 19,99 € par mois ou 199 € par an (2 mois offerts), essai gratuit de 48 h sur la formule au mois.
+- **Pro** : 39,99 € par mois ou 399 € par an (2 mois offerts), essai gratuit de 48 h sur la formule au mois.
+- **Max** : 59,99 € par mois ou 599 € par an (2 mois offerts), essai gratuit de 48 h sur la formule au mois.
+
+Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abonnements se gèrent et s'annulent depuis le compte Whop.
+
+## Questions fréquentes
+- **Comment marche l'essai gratuit ?** Il existe sur les formules au mois. Tu mets ta carte, mais rien n'est prélevé pendant 48 h : tu as Omegga en entier, avec ta clé. Pour ne pas continuer, annule depuis ton compte Whop avant la fin des 48 h.
+- **Ça marche avec ma prop firm ?** Omegga marche avec tout compte connecté par Rithmic qui a les données du CME, comme les comptes de Lucid Trading. Avant de trader avec, vérifie les règles de ta prop firm sur les logiciels tiers.
+- **Quels marchés ?** Les futures du CME les plus tradés en order flow : le Nasdaq (NQ, MNQ), le S&P 500 (ES, MES) et l'or (GC, MGC), en graphique comme en trading. Le ticket propose toujours les deux contrats du marché du graphique actif. Les options et le gamma, eux, sont calculés pour le Nasdaq (QQQ ramené sur le NQ).
+- **Et sur Mac ?** Oui, avec MotiveWave (l'édition gratuite suffit) à la place de Quantower. Sur Mac, Omegga sert à analyser : tes ordres, tu les passes dans Tradesea, connecté au même compte Rithmic. Le trading réel, les TP partiels et le copieur d'Omegga restent réservés à Windows. Tout est montré sur la page Omegga sur Mac.
+- **D'où vient l'historique, et jusqu'où ?** De ton propre compte Rithmic, par Quantower : 30 jours en Basic, 2 mois en Pro, et en Max 2 mois trade par trade puis jusqu'à 6 mois à la minute. Chaque séance complète est gardée sur ton PC, et Omegga vérifie qu'il ne manque rien : une séance incomplète est retéléchargée, et signalée sur le graphique si le trou reste.
+- **Où vont mes données ?** Tes données de marché et de compte restent sur ton PC : Omegga les lit dans ton Quantower et ne les envoie nulle part. Seule ta clé est vérifiée de temps en temps, avec une empreinte de ton PC, et Omegga marche aussi quelques jours sans internet.
+- **Je peux l'installer sur plusieurs PC ?** Une clé marche sur 1 PC. Pour changer de PC, libère l'ancien dans Paramètres, puis Licence, et entre ta clé sur le nouveau.
+- **Comment j'arrête mon abonnement ?** Depuis ton compte Whop, quand tu veux. Il ne se renouvelle plus, et Omegga marche jusqu'à la fin de la période déjà payée.
+
+## Pages
+- [Accueil](https://omegga.app/) : présentation, vidéo de 80 secondes, formules
+- [Comparer les formules](https://omegga.app/formules.html) : Basic, Pro, Max fonction par fonction
+- [Installation sur Windows](https://omegga.app/installation.html) : vidéo de 14 minutes et 6 étapes
+- [Installation sur Mac](https://omegga.app/installation-mac.html) : avec MotiveWave et Tradesea
+- [Questions fréquentes](https://omegga.app/questions.html)
+- [Classement des membres](https://omegga.app/classement.html) : comptes réels, sous pseudo, en % de gain
+- [Conditions de vente](https://omegga.app/conditions.html) et [mentions légales](https://omegga.app/mentions.html)
+
+## Contact
+- E-mail : support@omegga.app
+- Discord (Noweiz HUB) : https://discord.gg/zVJuSdCjSG
