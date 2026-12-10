@@ -25,11 +25,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
 <link rel="apple-touch-icon" href="assets/omegga-180.png">
 <link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=23">
+<link rel="stylesheet" href="assets/site.css?v=24">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/zVJuSdCjSG"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","inLanguage":"fr-FR","publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://omegga.app/"},{"@type":"ListItem","position":2,"name":"Mentions légales","item":"https://omegga.app/mentions.html"}]}]}</script>
 <script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
-<script src="assets/flux.js?v=23" defer></script>
-<script src="assets/fx.js?v=23" defer></script>
+<script src="assets/flux.js?v=24" defer></script>
+<script src="assets/fx.js?v=24" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -58,14 +58,15 @@
 
   <h2>Ce qu'Omegga fait de tes données</h2>
   <ul>
-    <li><b>Tes données de marché et de compte</b> (prix, carnet, ordres, positions, journal) restent sur ton PC. Omegga les lit dans ton Quantower et ne les envoie nulle part, sauf les chiffres du classement ci-dessous.</li>
+    <li><b>Tes données de marché et de compte</b> (prix, carnet, ordres, positions) restent sur ton PC. Omegga les lit dans ton Quantower et ne les envoie nulle part, sauf les chiffres du classement et ton journal, ci-dessous.</li>
+    <li><b>Ton journal de trading</b> : Omegga envoie à ton compte omegga.app tes trades (heures, marché, sens, quantité, prix, résultat, frais, max en gain et contre), les bougies autour de chaque trade, tes notes et l'empreinte et le nom masqué de chaque compte (jamais son numéro), ceux du compte démo à part. Ils sont sur notre serveur (Cloudflare), visibles par toi seul, pour ton dashboard, ton calendrier et le récap du dimanche par e-mail. Tu les montres à d'autres seulement si tu ouvres un lien de partage, avec ce que tu choisis (les montants en dollars peuvent être masqués). Nous le faisons pour t'apporter le service que tu utilises ; tu peux couper l'envoi dans Omegga (Paramètres → Licence), le récap dans « Mon compte », et tout est effacé avec ton compte.</li>
     <li><b>Ta licence</b> : de temps en temps, Omegga envoie à notre serveur de licence ta clé, une empreinte de ton PC (calculée à sens unique : elle ne révèle pas l'identifiant de ton PC) et la version installée. C'est ce qui limite une clé à un PC.</li>
     <li><b>Le classement des membres</b> : si tu as un compte réel, Omegga envoie à notre serveur, sous un pseudo, ton P&amp;L, ton winrate, ton nombre de trades et de jours tradés, et la taille de ton compte (déduite de ton solde), pour la semaine, le mois et depuis le début. Jamais ton numéro de compte, tes trades ni ton nom. Ces chiffres sont publics : dans Omegga et sur ce site. Nous le faisons au titre de notre intérêt légitime à animer la communauté des membres, et tu peux t'y opposer à tout moment : « Me masquer » dans Omegga (menu Trading, puis « Classement des membres ») efface tes chiffres de notre serveur, et plus rien ne part.</li>
     <li><b>Ton achat</b> : ton nom, ton e-mail et ton paiement sont traités par Whop. Nous voyons ton abonnement et ton e-mail pour le gérer et te répondre.</li>
-    <li><b>Nos e-mails</b> : après ton achat, nous t'envoyons ta clé et le lien pour créer ton compte ; ensuite, seulement les e-mails que tu demandes (mot de passe oublié). Ils partent par Resend (Resend, Inc., États-Unis), qui ne reçoit que ton adresse et le contenu de l'e-mail. Pas de publicité.</li>
+    <li><b>Nos e-mails</b> : après ton achat, nous t'envoyons ta clé et le lien pour créer ton compte ; ensuite, seulement les e-mails que tu demandes (mot de passe oublié) et, si ton Omegga envoie ton journal, le récap du dimanche (à couper dans « Mon compte »). Ils partent par Resend (Resend, Inc., États-Unis), qui ne reçoit que ton adresse et le contenu de l'e-mail. Pas de publicité.</li>
     <li><b>Ton compte Omegga</b> (si tu en crées un) : ton e-mail, ton pseudo, tes clés et ton mot de passe, gardé seulement sous forme d'empreinte (PBKDF2) : personne, nous compris, ne peut le relire. Ils sont sur notre serveur (Cloudflare) et servent seulement à te connecter et à te montrer tes clés et tes stats. Tu supprimes ton compte quand tu veux, dans « Mon compte » : tout est effacé, sans toucher à ta clé ni à ton abonnement.</li>
   </ul>
-  <p>Nous gardons ces données le temps de ton abonnement, puis le temps exigé par la loi (comptabilité) ; les chiffres du classement, tant que tu ne t'es pas masqué ; ton compte, jusqu'à ce que tu le supprimes. Tu peux demander à y accéder, à les corriger ou à les effacer en écrivant à <a href="mailto:support@omegga.app">support@omegga.app</a>, et saisir la CNIL si tu estimes que tes droits ne sont pas respectés.</p>
+  <p>Nous gardons ces données le temps de ton abonnement, puis le temps exigé par la loi (comptabilité) ; les chiffres du classement, tant que tu ne t'es pas masqué ; ton compte et ton journal, jusqu'à ce que tu supprimes ton compte. Tu peux demander à y accéder, à les corriger ou à les effacer en écrivant à <a href="mailto:support@omegga.app">support@omegga.app</a>, et saisir la CNIL si tu estimes que tes droits ne sont pas respectés.</p>
 
   <h2>Marques</h2>
   <p>Quantower, Rithmic, CME, Lucid Trading, Whop et Google Chrome sont les marques de leurs propriétaires. Omegga n'est lié à aucun d'eux.</p>

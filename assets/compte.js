@@ -243,7 +243,7 @@
     var actions = h('div', { class: 'cpt-act cpt-pf-act' },
       c.photoBloquee ? null : h('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: c.photo ? t.photoChanger : t.photoAjouter, onclick: function () { inp.click(); } }),
       c.photo ? h('button', { type: 'button', class: 'cpt-lien', text: t.photoRetirer, onclick: function () { api('photo', { supprimer: true }).then(function (r) { if (!r.ok) { dire(mph, erreur(r)); return; } compte = r.compte; vueMoi(t.photoRetiree); }); } }) : null,
-      h('button', { type: 'button', class: 'cpt-lien cpt-deco', text: t.deconnexion, onclick: function () { api('deconnexion').then(function () { garderSession(null); compte = null; vueConnexion(); }); } }));
+      h('button', { type: 'button', class: 'cpt-lien cpt-deco', text: t.deconnexion, onclick: function () { api('deconnexion').then(function () { garderSession(null); compte = null; if (window.OmeggaJournal) OmeggaJournal.oublier(); vueConnexion(); }); } }));
     var bn = c.banniere && /^[a-z0-9-]{2,30}$/.test(c.banniere) ? h('img', { class: 'bn-bg', alt: '', src: 'assets/deco/b-' + c.banniere + '.webp' }) : null;
     if (bn && window.OmDeco) OmDeco.animer(bn, c.banniere);
     return h('section', { class: 'cpt-profil glass' + (bn ? ' a-bn' : '') }, bn,
@@ -310,10 +310,21 @@
     var ms = msg(), fs = h('form', { class: 'cpt-form', novalidate: true }, h('p', { class: 'cpt-txt', text: t.supprimerTxt }), champ('s-mdp', t.mdp, 'password', { ac: 'current-password', max: 200 }), h('div', { class: 'cpt-act' }, bouton(t.supprimer, { cls: 'btn-danger' })), ms);
     fs.addEventListener('submit', function (ev) { ev.preventDefault(); occupe(fs, true); api('supprimer', { mdp: fs['s-mdp'].value }).then(function (r) { occupe(fs, false); if (!r.ok) { dire(ms, erreur(r)); return; } garderSession(null); compte = null; vueConnexion(t.supprimerOk); }); });
     var choixLangue = h('p', { class: 'cpt-txt' }, t.langue + ' : ', h('a', { href: lienLang('fr'), text: 'Français', onclick: function () { store.set('omegga-lang', 'fr'); api('langue', { lang: 'fr' }); } }), ' · ', h('a', { href: lienLang('en'), text: 'English', onclick: function () { store.set('omegga-lang', 'en'); api('langue', { lang: 'en' }); } }));
-    afficher([profil(c, info),
-      carte(t.cles, h('div', null, cles, fk), 'cpt-wide'),
-      h('div', { class: 'cpt-deux' }, carte(t.monPseudo, fp), carte(t.stats, blocStats(c.stats))),
-      h('details', { class: 'cpt-c glass cpt-reglages' }, h('summary', null, h('h2', { text: t.monCompte })), h('div', { class: 'cpt-reglages-in' }, choixLangue, h('h3', { text: t.changerMdp }), fm, h('h3', { text: t.supprimer }), fs)) ]);
+    // 10/12 : quatre onglets (maquette validée par Louis) : Dashboard (le journal de trading), Journal, Clés, Profil
+    var J = window.OmeggaJournal, rt = route(); if (J) J.init({ api: api, L: L });
+    var noms = J ? J.nav() : { dashboard: 'Dashboard', journal: 'Journal', cles: t.cles, profil: t.monCompte }, actif = rt.k === 'jour' || rt.k === 'partager' ? 'dashboard' : rt.k;
+    var nav = h('nav', { class: 'jr-onglets', 'aria-label': t.titre }, ['dashboard', 'journal', 'cles', 'profil'].map(function (k) { return h('a', { href: '#' + k, 'aria-current': actif === k ? 'page' : null, text: noms[k] }); }));
+    var tete = h('div', { class: 'jr-moi' }, h('a', { class: 'jr-moi-id', href: '#profil' }, avatar(c, 40), h('span', { class: 'jr-moi-p', text: c.pseudo || c.email })), nav);
+    var reglages = h('details', { class: 'cpt-c glass cpt-reglages' }, h('summary', null, h('h2', { text: t.monCompte })), h('div', { class: 'cpt-reglages-in' }, choixLangue, h('h3', { text: t.changerMdp }), fm, h('h3', { text: t.supprimer }), fs));
+    if (rt.k === 'cles') afficher([tete, carte(t.cles, h('div', null, cles, fk), 'cpt-wide')]);
+    else if (rt.k === 'profil') { var rg = h('div', { class: 'jr-rg' }); if (J) J.vue('reglages', rg); afficher([tete, profil(c, info), h('div', { class: 'cpt-deux' }, carte(t.monPseudo, fp), carte(t.stats, blocStats(c.stats))), rg, reglages]); }
+    else { var zone = h('div', { class: 'jr-zone' }); afficher([tete, zone]); if (J) J.vue(rt.k, zone, rt.arg); else zone.appendChild(profil(c, info)); }
+  }
+
+  // 10/12 : l'onglet ouvert (#dashboard, #journal, #cles, #profil, #jour=AAAA-MM-JJ, #partager)
+  function route() {
+    var m = /^#(dashboard|journal|cles|profil|partager)$/.exec(location.hash), j = /^#jour=(\d{4}-\d{2}-\d{2})$/.exec(location.hash);
+    return j ? { k: 'jour', arg: j[1] } : m ? { k: m[1] } : { k: 'dashboard' };
   }
 
   // ---------- au chargement ----------
@@ -325,6 +336,6 @@
     else if (session) { afficher([h('p', { class: 'cpt-info', text: '…' })]); api('moi').then(function (r) { if (r.ok) { compte = r.compte; vueMoi(); } else vueConnexion(r.raison === 'session' ? t.err.session : (r.raison === 'reseau' ? t.err.reseau : null)); }); }
     else vueConnexion();
   }
-  window.addEventListener('hashchange', function () { if (/#(creer|mdp)=/.test(location.hash)) depart(); });   // un 2e lien ouvert dans le même onglet
+  window.addEventListener('hashchange', function () { if (/#(creer|mdp)=/.test(location.hash)) depart(); else if (compte && vue === 'moi') { vueMoi(); window.scrollTo(0, 0); } });   // 10/12 : les onglets   // un 2e lien ouvert dans le même onglet
   depart();
 })();
