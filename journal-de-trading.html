@@ -24,15 +24,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
 <link rel="apple-touch-icon" href="assets/omegga-180.png">
 <link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=30">
-<link rel="stylesheet" href="assets/verre.css?v=30">
-<link rel="stylesheet" href="assets/fonction.css?v=30">
+<link rel="stylesheet" href="assets/site.css?v=31">
+<link rel="stylesheet" href="assets/verre.css?v=31">
+<link rel="stylesheet" href="assets/fonction.css?v=31">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/65SrXuRffw"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/"},{"@type":"ListItem","position":2,"name":"Fonctions","item":"https://omegga.app/fonctions.html"},{"@type":"ListItem","position":3,"name":"Journal de trading","item":"https://omegga.app/journal-de-trading.html"}]},{"@type":"WebPage","@id":"https://omegga.app/journal-de-trading.html","url":"https://omegga.app/journal-de-trading.html","name":"Journal de trading automatique pour futures · Omegga Terminal","description":"Omegga note chaque trade tout seul : prix, durée, résultat et capture du graphique. Tu ajoutes le setup, l'émotion et la note. Calendrier et statistiques compris.","inLanguage":"fr","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Je dois importer un fichier ?","acceptedAnswer":{"@type":"Answer","text":"Non. Omegga lit tes exécutions dans Quantower pendant que tu trades."}},{"@type":"Question","name":"Il marche avec un compte de prop firm ?","acceptedAnswer":{"@type":"Answer","text":"Oui, avec tout compte connecté par Rithmic, comme ceux de Lucid Trading."}},{"@type":"Question","name":"Quelqu’un voit mes trades ?","acceptedAnswer":{"@type":"Answer","text":"Non. Ils sont dans ton compte, visibles par toi seul. Tu peux couper l'envoi vers le site dans les paramètres et tout garder sur ton PC."}},{"@type":"Question","name":"Et si je copie sur plusieurs comptes ?","acceptedAnswer":{"@type":"Answer","text":"Un trade copié ne compte qu'une fois : ton nombre de trades reste juste."}}]}]}</script>
 <script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
-<script src="assets/flux.js?v=30" defer></script>
-<script src="assets/fx.js?v=30" defer></script>
-<script src="assets/fonction.js?v=30" defer></script>
-<script src="assets/verre.js?v=30" defer></script>
+<script src="assets/flux.js?v=31" defer></script>
+<script src="assets/fx.js?v=31" defer></script>
+<script src="assets/fonction.js?v=31" defer></script>
+<script src="assets/verre.js?v=31" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -64,7 +64,7 @@
   <section class="blk" aria-labelledby="t-dans">
     <div class="wrap">
       <div class="head"><h2 id="t-dans" data-split>Ton mois,<br>en une page.</h2></div>
-      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="assets/f-journal-fr-m.webp?v=30" width="1138" height="1038"><img src="assets/f-journal-fr.webp?v=30" width="2240" height="1260" loading="lazy" alt="Omegga : tableau de bord du journal, courbe du mois, calendrier et statistiques"></picture><figcaption>Une vraie capture d'Omegga, avec des trades inventés.</figcaption></figure>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="assets/f-journal-fr-m.webp?v=31" width="1138" height="1038"><img src="assets/f-journal-fr.webp?v=31" width="2240" height="1260" loading="lazy" alt="Omegga : tableau de bord du journal, courbe du mois, calendrier et statistiques"></picture><figcaption>Une vraie capture d'Omegga, avec des trades inventés.</figcaption></figure>
       <ul class="fo-liste"><li><h3>Le calendrier</h3><p>Chaque jour avec son résultat. Un clic l'ouvre, trade par trade.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Les vraies statistiques</h3><p>Taux de réussite, profit factor, gain moyen, perte moyenne, séries, durée, frais.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Tes erreurs, comptées</h3><p>Entrée trop tôt, stop déplacé, trade de trop : tu coches, et le journal te montre ce qui te coûte le plus.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Sur le site aussi</h3><p>Ton journal te suit dans <a href="compte.html">ton compte omegga.app</a>, sur ton téléphone. Toi seul le vois, sauf si tu partages un lien.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Tes données, exportables</h3><p>En CSV pour un tableur, ou en Markdown avec les captures pour tes notes.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Aucun numéro de compte</h3><p>Il n'est jamais envoyé, ni montré sur ce que tu partages.</p><p class="tags"><span>Toutes les formules</span></p></li></ul>
     </div>
   </section>
