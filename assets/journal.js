@@ -8,7 +8,7 @@
   var OJ = window.OmeggaJournal = {};
   var TX = {
     fr: {
-      nav: { dashboard: 'Dashboard', journal: 'Journal', cles: 'Clés', profil: 'Profil' },
+      nav: { dashboard: 'Dashboard', journal: 'Journal', playbook: 'Playbook', cles: 'Clés', profil: 'Profil' },
       mois: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
       jours: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'], jc: ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'],
       sem: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'], semaine: 'Semaine', tous: 'Tous les comptes', reel: 'Réel', demo: 'Démo', partager: 'Partager',
@@ -42,10 +42,24 @@
       mesComptesAide: 'Renomme tes comptes et donne leur statut : ils apparaissent ainsi dans le filtre et sur le dashboard.', statut: { '': 'Statut', eval: 'Évaluation', funded: 'Funded', perdu: 'Perdu', perso: 'Perso', autre: 'Autre' },
       objTitre: 'Mes objectifs', objAide: 'Vérifiés chaque jour sur le détail du jour.', objTrades: 'Trades par jour au plus', objPerte: 'Perte du jour au plus ($)', enregistrer: 'Enregistrer', aucunCompte: 'Tes comptes apparaissent ici dès qu’Omegga a envoyé tes trades.',
       demoNom: 'Compte démo d’Omegga', aujourdhui: 'aujourd’hui',
+      // 20/12 : erreurs, revue du jour, semaine, ce qui coûte, playbook
+      erreurs: 'Erreurs', revue: 'Revue du jour', revBien: 'Ce qui a bien marché', revBienPh: 'Un trade propre, une règle tenue, une bonne lecture…', revMal: 'Ce qui a coûté', revMalPh: 'Une entrée trop tôt, un stop déplacé, un trade de trop…',
+      revDemain: 'Demain', revDemainPh: 'Une seule règle à tenir demain.', errJour: function (s) { return 'Erreurs taguées ce jour : ' + s; },
+      semTitre: function (d) { return 'La semaine du ' + d; }, semPh: 'Le bilan de la semaine : ce que tu gardes, ce que tu arrêtes.', semVide: 'Aucun trade cette semaine-là.', semBilan: 'Bilan de la semaine', esperance: 'Espérance', pireJour: 'Pire jour',
+      errFreq: function (e, n) { return 'Erreur la plus fréquente : ' + e + ' (' + n + ')'; },
+      coutTitre: 'Ce qui te coûte le plus', coutVide: 'Rien ne ressort pour l’instant. Tague tes erreurs et tes émotions sur chaque trade : c’est ici que tu verras ce qu’elles te coûtent.',
+      coutErr: function (v) { return 'Erreur « ' + v + ' »'; }, coutEmo: function (v) { return 'Quand tu notes « ' + v + ' »'; }, coutSetup: function (v) { return 'Le setup « ' + v + ' »'; }, coutHeure: function (v) { return 'Les trades de ' + v + ' h'; },
+      coutPlan: 'Plan non respecté', surN: function (n) { return 'sur ' + n + ' trades'; },
+      pbIntro: 'Tes setups, leurs règles, et les erreurs que tu tagues. C’est le même playbook que dans Omegga.', pbSetups: 'Mes setups', pbSetupsAide: 'Un setup = une situation que tu trades, avec ses règles. Ses chiffres viennent des trades que tu lui as attribués.',
+      pbRegles: 'Ses règles, une par ligne : le contexte, le déclencheur, où est le stop, quand tu ne le prends pas.', pbReglesDe: function (n) { return 'Règles de ' + n; }, pbNouveau: 'Nouveau setup', ajouter: 'Ajouter',
+      pbRetirer: 'Retirer ce setup', pbConfirmer: function (n) { return 'Confirmer : retirer « ' + n + ' »'; }, pbRetirerAide: 'Le setup sort de la liste. Les trades qui le portent gardent leur note.',
+      pbErreurs: 'Mes erreurs', pbErreursAide: 'Tague une erreur sur un trade : ici, combien de fois ce mois-ci, et ce qu’elle t’a coûté.', pbNouvelle: 'Nouvelle erreur', pbRetirerErr: function (n) { return 'Retirer « ' + n + ' »'; },
+      pbPasTrade: 'pas encore de trade', pbFois: function (n) { return n + ' fois'; }, pbTropLong: 'Ton playbook est trop long pour être enregistré : raccourcis quelques règles.', pbPasGarde: 'Pas enregistré. Réessaie dans un moment.',
+      pbPro: 'Les chiffres de chaque setup sont dans Pro.', pbBientot: 'Le playbook arrive ici dans un instant. Recharge la page un peu plus tard.',
       pub: { titre: function (p) { return 'Le journal de ' + p; }, ferme: 'Ce lien n’est plus ouvert.', inconnu: 'Ce lien n’existe pas.', classement: 'Voir le classement', omegga: 'Découvrir Omegga' }
     },
     en: {
-      nav: { dashboard: 'Dashboard', journal: 'Journal', cles: 'Keys', profil: 'Profile' },
+      nav: { dashboard: 'Dashboard', journal: 'Journal', playbook: 'Playbook', cles: 'Keys', profil: 'Profile' },
       mois: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
       jours: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], jc: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
       sem: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], semaine: 'Week', tous: 'All accounts', reel: 'Live', demo: 'Demo', partager: 'Share',
@@ -77,6 +91,19 @@
       mesComptesAide: 'Rename your accounts and set their status: that’s how they show in the filter and on the dashboard.', statut: { '': 'Status', eval: 'Evaluation', funded: 'Funded', perdu: 'Lost', perso: 'Personal', autre: 'Other' },
       objTitre: 'My goals', objAide: 'Checked every day on the day page.', objTrades: 'Trades per day at most', objPerte: 'Daily loss at most ($)', enregistrer: 'Save', aucunCompte: 'Your accounts show here once Omegga has sent your trades.',
       demoNom: 'Omegga demo account', aujourdhui: 'today',
+      erreurs: 'Mistakes', revue: 'Daily review', revBien: 'What went well', revBienPh: 'A clean trade, a rule kept, a good read…', revMal: 'What cost you', revMalPh: 'An early entry, a moved stop, one trade too many…',
+      revDemain: 'Tomorrow', revDemainPh: 'One single rule to keep tomorrow.', errJour: function (s) { return 'Mistakes tagged that day: ' + s; },
+      semTitre: function (d) { return 'Week of ' + d; }, semPh: 'The week in review: what you keep, what you stop.', semVide: 'No trade that week.', semBilan: 'Week in review', esperance: 'Expectancy', pireJour: 'Worst day',
+      errFreq: function (e, n) { return 'Most frequent mistake: ' + e + ' (' + n + ')'; },
+      coutTitre: 'What costs you the most', coutVide: 'Nothing stands out yet. Tag your mistakes and emotions on each trade: this is where you’ll see what they cost you.',
+      coutErr: function (v) { return 'Mistake “' + v + '”'; }, coutEmo: function (v) { return 'When you note “' + v + '”'; }, coutSetup: function (v) { return 'The “' + v + '” setup'; }, coutHeure: function (v) { return 'Trades taken at ' + v + ':00'; },
+      coutPlan: 'Plan not followed', surN: function (n) { return 'over ' + n + ' trades'; },
+      pbIntro: 'Your setups, their rules, and the mistakes you tag. It’s the same playbook as in Omegga.', pbSetups: 'My setups', pbSetupsAide: 'A setup = a situation you trade, with its rules. Its figures come from the trades you assigned to it.',
+      pbRegles: 'Its rules, one per line: the context, the trigger, where the stop goes, when you skip it.', pbReglesDe: function (n) { return 'Rules for ' + n; }, pbNouveau: 'New setup', ajouter: 'Add',
+      pbRetirer: 'Remove this setup', pbConfirmer: function (n) { return 'Confirm: remove “' + n + '”'; }, pbRetirerAide: 'The setup leaves the list. Trades that carry it keep their note.',
+      pbErreurs: 'My mistakes', pbErreursAide: 'Tag a mistake on a trade: here, how many times this month, and what it cost you.', pbNouvelle: 'New mistake', pbRetirerErr: function (n) { return 'Remove “' + n + '”'; },
+      pbPasTrade: 'no trade yet', pbFois: function (n) { return n + (n > 1 ? ' times' : ' time'); }, pbTropLong: 'Your playbook is too long to be saved: shorten a few rules.', pbPasGarde: 'Not saved. Try again in a moment.',
+      pbPro: 'The figures of each setup are in Pro.', pbBientot: 'The playbook will be here in a moment. Reload the page a little later.',
       pub: { titre: function (p) { return p + '’s journal'; }, ferme: 'This link is no longer open.', inconnu: 'This link doesn’t exist.', classement: 'See the leaderboard', omegga: 'Discover Omegga' }
     }
   };
@@ -84,6 +111,8 @@
   var SETUPS_EN = { 'Delta Clash': 'Delta Clash', 'Absorption': 'Absorption', 'Rejet bande VWAP': 'VWAP band rejection', 'Niveau gamma': 'Gamma level', 'Niveau de la veille': 'Prior day level', 'Cassure': 'Breakout', 'Retest': 'Retest', 'Autre': 'Other' };
   var EMOTIONS = ['Calme', 'Confiant', 'Stress', 'FOMO', 'Revanche', 'Ennui', 'Impatience'];
   var EMOTIONS_EN = { Calme: 'Calm', Confiant: 'Confident', Stress: 'Stress', FOMO: 'FOMO', Revanche: 'Revenge', Ennui: 'Boredom', Impatience: 'Impatience' };
+  var ERREURS = ['Entrée trop tôt', 'Stop déplacé', 'Taille trop grosse', 'Hors plan', 'Sortie trop tôt', 'Trade de trop'];   // les mêmes qu'au départ dans Omegga (le playbook les remplace)
+  var ERREURS_EN = { 'Entrée trop tôt': 'Entered too early', 'Stop déplacé': 'Stop moved', 'Taille trop grosse': 'Size too big', 'Hors plan': 'Off plan', 'Sortie trop tôt': 'Exited too early', 'Trade de trop': 'One trade too many' };
   var L = 'fr', t = TX.fr;
   var G = '#F4A6C8', V = '#B3A4E6';
 
@@ -119,6 +148,7 @@
   function aujourdhui() { return paris(Date.now() + 3600000); }
   function trSetup(v) { return L === 'en' ? SETUPS_EN[v] || v : v; }
   function trEmo(v) { return L === 'en' ? EMOTIONS_EN[v] || v : v; }
+  function trErr(v) { return L === 'en' ? ERREURS_EN[v] || v : v; }
   function session(ms) { var x = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms)).split(':'), m = +x[0] * 60 + +x[1]; return m >= 18 * 60 || m < 3 * 60 ? 'asie' : m < 9 * 60 + 30 ? 'londres' : 'ny'; }
 
   // ---------- les données : les trades choisis (filtre de compte, réel / démo) ----------
@@ -145,7 +175,11 @@
   function taille(D, F) { if (F.compte !== 'tous' && D.comptes[F.compte] && D.comptes[F.compte].tl) return D.comptes[F.compte].tl; return D.taille || null; }
   function noteDe(D, tr) {   // la note la plus récente : Omegga (tr.nt) ou le site (notes.t)
     var a = tr.nt || null, b = D.notes && D.notes.t && D.notes.t[tr.i] || null;
-    if (a && b) return (b.u || 0) >= (a.u || 0) ? b : a; return b || a || {};
+    if (!a || !b) return b || a || {};
+    var g = (b.u || 0) >= (a.u || 0) ? b : a, p = g === b ? a : b;
+    // 20/12 : ce que la plus récente ne connaît pas (les erreurs pour un Omegga d'avant, le stop) vient de l'autre
+    if ((g.er === undefined && p.er) || (g.st === undefined && p.st)) { var x = {}, k; for (k in g) x[k] = g[k]; if (x.er === undefined && p.er) x.er = p.er; if (x.st === undefined && p.st) x.st = p.st; return x; }
+    return g;
   }
   function nomCompte(D, a) {
     if (a === 'cdemo') return t.demoNom;
@@ -154,12 +188,13 @@
   }
 
   // ---------- l'état ----------
-  var S = { mois: null, cache: {}, F: { compte: 'tous', demo: false }, onglet: 'courbe', sel: {}, ctx: null };
+  var S = { mois: null, cache: {}, F: { compte: 'tous', demo: false }, onglet: 'courbe', sel: {}, ctx: null, pb: null, v13: false, file: null };
   function charger(mois, force) {
     if (S.cache[mois] && !force) return Promise.resolve(S.cache[mois]);
     return S.ctx.api('journal', { mois: mois }).then(function (r) {
       if (!r || !r.ok) return null;
-      r.notes = r.notes || { j: {}, t: {} }; r.notes.j = r.notes.j || {}; r.notes.t = r.notes.t || {}; r.comptes = r.comptes || {}; r.reglages = r.reglages || { comptes: {}, obj: {} };
+      r.notes = r.notes || { j: {}, t: {} }; r.notes.j = r.notes.j || {}; r.notes.t = r.notes.t || {}; r.notes.w = r.notes.w || {};
+      if (r.v >= 13) S.v13 = true; if (r.pb && Array.isArray(r.pb.s) && (!S.pb || (r.pb.u || 0) >= (S.pb.u || 0))) S.pb = r.pb;   // 20/12 : serveur v13 (playbook, revue, erreurs) r.comptes = r.comptes || {}; r.reglages = r.reglages || { comptes: {}, obj: {} };
       S.cache[mois] = r; return r;
     });
   }
@@ -218,6 +253,7 @@
     if (!Lx.length) el.appendChild(h('section', { class: 'jr-vide glass' }, h('h2', { text: t.vide }), h('p', { text: t.videTxt })));
     var stats = statsPanneau(D, Lx);
     el.appendChild(D.pro ? stats : verrou(stats));
+    if (S.v13 && Lx.length) el.appendChild(coutCarte(D, Lx));
   }
   function calendrier(D, Lx, tl) {
     var mois = D.mois, p = mois.split('-').map(Number), premier = new Date(Date.UTC(p[0], p[1] - 1, 1)), dernier = new Date(Date.UTC(p[0], p[1], 0)).getUTCDate();
@@ -365,7 +401,7 @@
         h('span', { class: 'jr-lab', text: C.n ? [t.trade(C.n), t.gagnant(C.w), Math.round(C.win * 100) + ' %', tl ? pc(C.tot / tl * 100) + ' ' + t.duCompte : ''].filter(Boolean).join(' · ') : '' }))));
     var gauche = h('div', { class: 'jr-j-g' }), droite = h('aside', { class: 'jr-j-d glass glow', 'aria-label': t.jrTitre });
     el.appendChild(h('div', { class: 'jr-j' }, gauche, droite));
-    if (!Lx.length) { gauche.appendChild(h('section', { class: 'jr-vide glass' }, h('p', { text: t.vide }))); journalJour(droite, D, iso, null, Lx); return; }
+    if (!Lx.length) { gauche.appendChild(h('section', { class: 'jr-vide glass' }, h('p', { text: t.vide }))); journalJour(droite, D, iso, null, Lx); if (S.v13) semaineCarte(gauche, iso); return; }
     var selId = S.sel[iso] && Lx.some(function (x) { return x.tr.i === S.sel[iso]; }) ? S.sel[iso] : Lx[Lx.length - 1].tr.i;
     var listeEl = h('section', { class: 'jr-trades glass glow', 'aria-label': 'Trades' });
     Lx.forEach(function (x) {
@@ -380,6 +416,7 @@
     var X = Lx.filter(function (x) { return x.tr.i === selId; })[0];
     gauche.appendChild(detailTrade(D, X));
     journalJour(droite, D, iso, X, Lx);
+    if (S.v13) semaineCarte(gauche, iso);
   }
   function detailTrade(D, X) {
     var tr = X.tr, n = noteDe(D, tr), R = rDe(D, tr), pts = Math.round((tr.x - tr.e) * tr.d * 100) / 100;
@@ -431,7 +468,7 @@
   function journalJour(box, D, iso, X, Lx) {
     var nj = D.notes.j[iso] || {};
     var msg = h('span', { class: 'jr-fine jr-ok', role: 'status', 'aria-live': 'polite' });
-    var garder = function (corps) { corps.jour = iso; return S.ctx.api('journal-note', corps).then(function (r) { if (r && r.ok) { D.notes = r.notes; D.notes.j = D.notes.j || {}; D.notes.t = D.notes.t || {}; msg.textContent = t.enregistre; setTimeout(function () { msg.textContent = ''; }, 1600); } return r; }); };
+    var garder = function (corps) { corps.jour = iso; return enFile(function () { return S.ctx.api('journal-note', corps); }).then(function (r) { if (r && r.ok) { D.notes = r.notes; D.notes.j = D.notes.j || {}; D.notes.t = D.notes.t || {}; D.notes.w = D.notes.w || {}; msg.textContent = t.enregistre; setTimeout(function () { msg.textContent = ''; }, 1600); } return r; }); };
     box.appendChild(h('div', { class: 'jr-jh' }, h('h2', { text: t.jrTitre }), h('span', { class: 'jr-fine', text: t.sync })));
     // discipline
     var disc = h('div', { class: 'jr-disc5', role: 'radiogroup', 'aria-label': t.discipline }), aide = h('span', { class: 'jr-fine', text: t.disciplineAide[nj.d || 0] });
@@ -443,6 +480,17 @@
     var hum = h('div', { class: 'jr-chips' }), H = (nj.h || []).slice();
     EMOTIONS.forEach(function (e) { var b = h('button', { type: 'button', class: H.indexOf(e) >= 0 ? 'on' : '', 'aria-pressed': H.indexOf(e) >= 0 ? 'true' : 'false', onclick: function () { var i = H.indexOf(e); if (i >= 0) H.splice(i, 1); else H.push(e); b.className = H.indexOf(e) >= 0 ? 'on' : ''; b.setAttribute('aria-pressed', H.indexOf(e) >= 0 ? 'true' : 'false'); garder({ h: H }); } }, trEmo(e)); hum.appendChild(b); });
     box.appendChild(h('div', { class: 'jr-blk' }, h('span', { class: 'jr-k', text: t.humeur }), hum));
+    // 20/12 : la revue du jour (la même que dans Omegga) : ce qui a bien marché, ce qui a coûté, la règle de demain
+    if (S.v13) {
+      var rv = h('div', { class: 'jr-blk jr-rev' }, h('span', { class: 'jr-kt', text: t.revue })), errsJ = {}, errsO = [];
+      Lx.forEach(function (x) { (noteDe(D, x.tr).er || []).forEach(function (e) { if (!errsJ[e]) { errsJ[e] = 0; errsO.push(e); } errsJ[e]++; }); });
+      [['bi', t.revBien, t.revBienPh], ['ma', t.revMal, t.revMalPh], ['de', t.revDemain, t.revDemainPh]].forEach(function (c) {
+        var k = c[0], ta = zoneTexte(c[1], c[2], nj[k], 2000, 2, function () { return (D.notes.j[iso] || {})[k]; }, function (v) { var o = {}; o[k] = v; garder(o); });
+        rv.appendChild(h('label', { class: 'jr-blk' }, h('span', { class: 'jr-k', text: c[1] }), ta));
+        if (k === 'ma' && errsO.length) rv.appendChild(h('span', { class: 'jr-fine', text: t.errJour(errsO.map(function (e) { return trErr(e) + (errsJ[e] > 1 ? ' × ' + errsJ[e] : ''); }).join(', ')) }));
+      });
+      box.appendChild(rv);
+    }
     // note du jour
     var ta = h('textarea', { class: 'jr-ta', rows: 4, placeholder: t.noteJourPh, 'aria-label': t.noteJour, maxlength: 5000 }); ta.value = nj.tx || '';
     var tmr; ta.addEventListener('input', function () { clearTimeout(tmr); tmr = setTimeout(function () { garder({ tx: ta.value }); }, 1200); });
@@ -453,13 +501,21 @@
       var tr = X.tr, n = noteDe(D, tr), sec = h('div', { class: 'jr-blk jr-trn' }), garderT = function (o) { o.trade = tr.i; return garder(o); };
       sec.appendChild(h('span', { class: 'jr-kt', text: t.ceTrade(hm(tr.t0)) }));
       var su = h('div', { class: 'jr-chips' }), cur = n.se || '';
-      SETUPS.forEach(function (v) { su.appendChild(h('button', { type: 'button', class: cur === v ? 'on' : '', disabled: !D.pro, 'aria-pressed': cur === v ? 'true' : 'false', onclick: function () { garderT({ se: cur === v ? null : v }).then(function () { S.sel[iso] = tr.i; dessinerJourBox(); }); } }, trSetup(v))); });
+      setupsPour(cur).forEach(function (v) { su.appendChild(h('button', { type: 'button', class: cur === v ? 'on' : '', disabled: !D.pro, 'aria-pressed': cur === v ? 'true' : 'false', onclick: function () { garderT({ se: cur === v ? null : v }).then(function () { S.sel[iso] = tr.i; dessinerJourBox(); }); } }, trSetup(v))); });
       sec.appendChild(h('span', { class: 'jr-k', text: t.setup + (D.pro ? '' : ' · Pro') })); sec.appendChild(su);
       var em = h('div', { class: 'jr-chips' }), ce = n.em || '';
       EMOTIONS.forEach(function (v) { em.appendChild(h('button', { type: 'button', class: ce === v ? 'on' : '', 'aria-pressed': ce === v ? 'true' : 'false', onclick: function () { garderT({ em: ce === v ? null : v }).then(function () { dessinerJourBox(); }); } }, trEmo(v))); });
       sec.appendChild(h('span', { class: 'jr-k', text: t.emotion })); sec.appendChild(em);
       var pl = h('button', { type: 'button', role: 'switch', class: 'jr-sw' + (n.pl ? ' on' : ''), 'aria-checked': n.pl ? 'true' : 'false', 'aria-label': t.plan, onclick: function () { garderT({ pl: !n.pl }).then(function () { dessinerJourBox(); }); } }, h('span'));
       sec.appendChild(h('div', { class: 'jr-line' }, h('span', { class: 'jr-k', text: t.plan }), pl));
+      if (S.v13) {   // 20/12 : les erreurs taguées (celles du playbook, et celles déjà sur ce trade)
+        var er = (n.er || []).slice(), ec = h('div', { class: 'jr-chips' }), Le = pbErreurs(); er.forEach(function (e) { if (Le.indexOf(e) < 0) Le.push(e); });
+        Le.forEach(function (e) {
+          var on = er.indexOf(e) >= 0;
+          ec.appendChild(h('button', { type: 'button', class: on ? 'on' : '', 'aria-pressed': on ? 'true' : 'false', onclick: function () { var L2 = er.slice(), i = L2.indexOf(e); if (i >= 0) L2.splice(i, 1); else L2.push(e); garderT({ er: L2 }).then(function () { dessinerJourBox(); }); } }, trErr(e)));
+        });
+        sec.appendChild(h('span', { class: 'jr-k', text: t.erreurs })); sec.appendChild(ec);
+      }
       if (D.pro) {
         var si = h('input', { class: 'jr-in', type: 'number', step: 'any', inputmode: 'decimal', placeholder: px(tr.e), 'aria-label': t.stop }); si.value = n.st || tr.st || '';
         si.addEventListener('change', function () { var v = parseFloat(String(si.value).replace(',', '.')); garderT({ st: isFinite(v) && v > 0 ? v : null }).then(function () { dessinerJourBox(); }); });
@@ -484,6 +540,122 @@
     function dessinerJourBox() { var el = box.closest('[data-jr]'); if (el) dessinerJour(el, D, iso); }
   }
 
+  // ====================== 20/12 (V25) : ce qui coûte, la semaine, le playbook (serveur v13) ======================
+  function setupsPour(cur) { var Ls = S.pb && Array.isArray(S.pb.s) ? S.pb.s.map(function (x) { return x.n; }) : SETUPS.slice(); if (cur && Ls.indexOf(cur) < 0) Ls.push(cur); return Ls; }
+  function pbErreurs() { return S.pb && Array.isArray(S.pb.e) ? S.pb.e.slice() : ERREURS.slice(); }
+  function heureParis(ms) { return +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', hourCycle: 'h23' }).format(new Date(ms)); }
+  function jourMois(iso) { var d = dj(iso); return L === 'en' ? t.mois[d.m] + ' ' + d.n : d.n + ' ' + t.mois[d.m].toLowerCase(); }
+  function lundiDe(iso) { var d = new Date(iso + 'T12:00:00Z'); return new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10); }
+  // une zone de texte qui s'enregistre toute seule (1,2 s après la dernière frappe, et en la quittant)
+  function zoneTexte(label, ph, val, max, rows, lire, garderFn) {
+    var ta = h('textarea', { class: 'jr-ta', rows: rows, placeholder: ph, 'aria-label': label, maxlength: max }); ta.value = val || '';
+    var tm; ta.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { garderFn(ta.value); }, 1200); });
+    ta.addEventListener('blur', function () { clearTimeout(tm); if ((lire() || '') !== ta.value.trim()) garderFn(ta.value); });
+    return ta;
+  }
+  // les envois partent l'un après l'autre : deux notes écrites coup sur coup ne s'écrasent pas
+  function enFile(fn) { var p = (S.file || Promise.resolve()).then(fn, fn); S.file = p.then(function () { }, function () { }); return p; }
+
+  // ---------- ce qui te coûte le plus : les groupes d'au moins 2 trades qui perdent (erreur, émotion, setup, heure, plan) ----------
+  function coutCarte(D, Lx) {
+    var G = [];
+    function add(lab, X) { if (X.length < 2) return; var s = 0; X.forEach(function (x) { s += x.v; }); if (s < 0) G.push([lab, s, X.length]); }
+    function grp(fn, lab) { var M = {}, O = []; Lx.forEach(function (x) { [].concat(fn(x) || []).forEach(function (v) { if (v === '' || v == null) return; if (!M[v]) { M[v] = []; O.push(v); } M[v].push(x); }); }); O.forEach(function (v) { add(lab(v), M[v]); }); }
+    grp(function (x) { return noteDe(D, x.tr).er; }, function (v) { return t.coutErr(trErr(v)); });
+    grp(function (x) { return noteDe(D, x.tr).em; }, function (v) { return t.coutEmo(trEmo(v)); });
+    grp(function (x) { return noteDe(D, x.tr).se; }, function (v) { return t.coutSetup(trSetup(v)); });
+    grp(function (x) { return String(heureParis(x.tr.t0)); }, function (v) { return t.coutHeure(v); });
+    add(t.coutPlan, Lx.filter(function (x) { return noteDe(D, x.tr).pl === false; }));
+    G.sort(function (a, b) { return a[1] - b[1]; });
+    var sec = h('section', { class: 'jr-cout glass glow', 'aria-label': t.coutTitre }, h('h2', { class: 'jr-h2', text: t.coutTitre }));
+    if (!G.length) sec.appendChild(h('p', { class: 'jr-fine', text: t.coutVide }));
+    G.slice(0, 3).forEach(function (g) { sec.appendChild(h('div', { class: 'jr-cout-l' }, h('span', { text: g[0] }), h('b', { class: 'dn', text: usd(g[1]) }), h('span', { class: 'jr-fine', text: t.surN(g[2]) }))); });
+    return sec;
+  }
+
+  // ---------- la semaine (lundi → dimanche) : ses chiffres et son bilan, sous le détail du jour ----------
+  function semaineCarte(box, iso) {
+    var lun = lundiDe(iso), dim = new Date(Date.parse(lun + 'T12:00:00Z') + 6 * 864e5).toISOString().slice(0, 10), m1 = lun.slice(0, 7), m2 = dim.slice(0, 7);
+    var titre = t.semTitre(jourMois(lun)), sec = h('section', { class: 'jr-sem glass glow', 'aria-label': titre }, h('h2', { class: 'jr-h2', text: titre }));
+    box.appendChild(sec);
+    Promise.all([charger(m1), m2 !== m1 ? charger(m2) : null]).then(function (R) {
+      var D1 = R[0]; if (!D1) return;
+      var X = []; R.forEach(function (D) { if (D) liste(D, S.F).forEach(function (x) { if (x.j >= lun && x.j <= dim) X.push({ v: x.v, j: x.j, tr: x.tr, D: D }); }); });
+      if (!X.length) sec.appendChild(h('p', { class: 'jr-fine', text: t.semVide }));
+      else {
+        var C = chiffres(X), jours = {}, errs = {};
+        X.forEach(function (x) { jours[x.j] = (jours[x.j] || 0) + x.v; (noteDe(x.D, x.tr).er || []).forEach(function (e) { errs[e] = (errs[e] || 0) + 1; }); });
+        var ds = Object.keys(jours).sort(function (a, b) { return jours[b] - jours[a]; }), e1 = Object.keys(errs).sort(function (a, b) { return errs[b] - errs[a]; })[0];
+        var f = function (k, v, cls) { return h('div', { class: 'jr-f' }, h('span', { text: k }), h('b', { class: cls || '', text: v })); };
+        sec.appendChild(h('div', { class: 'jr-fs' }, f(t.resultat, usd(C.tot), C.tot >= 0 ? 'up' : 'dn'), f('Trades', C.n + ' · ' + Math.round(C.win * 100) + (L === 'en' ? '%' : ' %')), f(t.esperance, usd(C.avg, true), C.avg >= 0 ? 'up' : 'dn')));
+        sec.appendChild(h('p', { class: 'jr-fine', text: [t.meilleur + ' : ' + t.jours[dj(ds[0]).j].toLowerCase() + ' ' + usd(jours[ds[0]], true), ds.length > 1 ? t.pireJour + ' : ' + t.jours[dj(ds[ds.length - 1]).j].toLowerCase() + ' ' + usd(jours[ds[ds.length - 1]], true) : '', e1 ? t.errFreq(trErr(e1), errs[e1]) : ''].filter(Boolean).join(' · ') }));
+      }
+      var msg = h('span', { class: 'jr-fine jr-ok', role: 'status', 'aria-live': 'polite' });
+      var ta = zoneTexte(t.semBilan, t.semPh, (D1.notes.w[lun] || {}).tx, 3000, 3, function () { return ((S.cache[m1] || D1).notes.w[lun] || {}).tx; }, function (v) {
+        enFile(function () { return S.ctx.api('journal-note', { semaine: lun, tx: v }); }).then(function (r) {
+          if (!r || !r.ok) return; var Cc = S.cache[r.mois || m1]; if (Cc) { Cc.notes = r.notes; Cc.notes.j = Cc.notes.j || {}; Cc.notes.t = Cc.notes.t || {}; Cc.notes.w = Cc.notes.w || {}; }
+          msg.textContent = t.enregistre; setTimeout(function () { msg.textContent = ''; }, 1600);
+        });
+      });
+      sec.appendChild(ta); sec.appendChild(msg);
+    });
+  }
+
+  // ---------- le playbook : les setups et leurs règles, les erreurs qu'on tague et ce qu'elles coûtent ----------
+  function playbookVue(el) {
+    var mois = S.mois || aujourdhui().slice(0, 7); S.mois = mois; attendre(el);
+    charger(mois).then(function (D) { if (!D) { rate(el); return; } dessinerPlaybook(el, D); });
+  }
+  function dessinerPlaybook(el, D) {
+    el.textContent = '';
+    var mois = D.mois, re = function () { dessinerPlaybook(el, D); }, Lx = liste(D, S.F);
+    var PB = { s: (S.pb && Array.isArray(S.pb.s) ? S.pb.s : SETUPS.map(function (n) { return { n: n, r: [] }; })).map(function (x) { return { n: x.n, r: (x.r || []).slice() }; }), e: pbErreurs() };
+    var msg = h('p', { class: 'jr-fine jr-ok', role: 'status', 'aria-live': 'polite' });
+    var garder = function (puis) {
+      return enFile(function () { return S.ctx.api('journal-playbook', { s: PB.s, e: PB.e }); }).then(function (r) {
+        if (r && r.ok && r.pb) { S.pb = r.pb; msg.textContent = t.enregistre; setTimeout(function () { msg.textContent = ''; }, 1600); if (puis) puis(); }
+        else msg.textContent = r && r.raison === 'trop_long' ? t.pbTropLong : t.pbPasGarde;
+        return r;
+      });
+    };
+    el.appendChild(h('section', { class: 'jr-tete' }, h('div', { class: 'jr-tete-g' },
+      h('div', { class: 'jr-mois' }, h('button', { type: 'button', class: 'jr-fl', 'aria-label': t.moisPrec, onclick: function () { S.mois = moisDec(mois, -1); playbookVue(el); } }, '‹'), h('h1', { class: 'jr-h1', text: t.nav.playbook + ' · ' + moisNom(mois) }), h('button', { type: 'button', class: 'jr-fl', 'aria-label': t.moisSuiv, onclick: function () { S.mois = moisDec(mois, 1); playbookVue(el); } }, '›')),
+      filtres(D, re))));
+    if (!S.v13) { el.appendChild(h('section', { class: 'jr-vide glass' }, h('p', { text: t.pbBientot }))); return; }
+    el.appendChild(h('p', { class: 'jr-pb-i', text: t.pbIntro }));
+    // les setups
+    var c1 = h('section', { class: 'jr-pb glass glow', 'aria-label': t.pbSetups }, h('h2', { class: 'jr-h2', text: t.pbSetups }), h('p', { class: 'jr-fine', text: t.pbSetupsAide }));
+    if (!D.pro) c1.appendChild(h('p', { class: 'jr-fine' }, h('a', { href: 'formules.html' + (L === 'en' ? '?lang=en' : ''), text: t.pbPro })));
+    PB.s.forEach(function (su) {
+      var X = Lx.filter(function (x) { return noteDe(D, x.tr).se === su.n; }), C = chiffres(X);
+      var sm = h('summary', null, h('b', { text: trSetup(su.n) }),
+        h('span', { class: 'jr-fine', text: !X.length ? t.pbPasTrade : D.pro ? [t.trade(C.n), Math.round(C.win * 100) + (L === 'en' ? '%' : ' %'), t.esperance.toLowerCase() + ' ' + usd(C.avg, true)].join(' · ') : t.trade(C.n) }),
+        X.length && D.pro ? h('b', { class: 'jr-pb-p ' + (C.tot >= 0 ? 'up' : 'dn'), text: usd(C.tot) }) : null);
+      var ta = h('textarea', { class: 'jr-ta', rows: 3, placeholder: t.pbRegles, 'aria-label': t.pbReglesDe(su.n), maxlength: 2400 }); ta.value = su.r.join('\n');
+      var lire = function () { return ta.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 12); }, tm;
+      ta.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { tm = null; su.r = lire(); garder(); }, 1500); });
+      ta.addEventListener('blur', function () { clearTimeout(tm); var r = lire(); if (r.join('\n') !== su.r.join('\n') || tm) { su.r = r; garder(); } tm = null; });
+      var arme = false, del = h('button', { type: 'button', class: 'btn btn-ghost btn-sm', title: t.pbRetirerAide, text: t.pbRetirer, onclick: function () {
+        if (!arme) { arme = true; del.textContent = t.pbConfirmer(su.n); setTimeout(function () { arme = false; del.textContent = t.pbRetirer; }, 4000); return; }
+        PB.s.splice(PB.s.indexOf(su), 1); garder(re);
+      } });
+      c1.appendChild(h('details', { class: 'jr-pb-s' }, sm, ta, h('div', { class: 'jr-pb-a' }, del)));
+    });
+    var in1 = h('input', { class: 'jr-in', type: 'text', maxlength: 40, placeholder: t.pbNouveau, 'aria-label': t.pbNouveau });
+    c1.appendChild(h('form', { class: 'jr-pb-f', onsubmit: function (ev) { ev.preventDefault(); var v = in1.value.replace(/\s+/g, ' ').trim(); if (!v || PB.s.length >= 24 || PB.s.some(function (x) { return x.n.toLowerCase() === v.toLowerCase(); })) { in1.focus(); return; } PB.s.push({ n: v, r: [] }); garder(re); } }, in1, h('button', { type: 'submit', class: 'btn btn-ghost btn-sm', text: t.ajouter })));
+    el.appendChild(c1);
+    // les erreurs
+    var c2 = h('section', { class: 'jr-pb glass glow', 'aria-label': t.pbErreurs }, h('h2', { class: 'jr-h2', text: t.pbErreurs }), h('p', { class: 'jr-fine', text: t.pbErreursAide }));
+    PB.e.forEach(function (e) {
+      var X = Lx.filter(function (x) { return (noteDe(D, x.tr).er || []).indexOf(e) >= 0; }), s = 0; X.forEach(function (x) { s += x.v; });
+      c2.appendChild(h('div', { class: 'jr-pb-e' }, h('span', { text: trErr(e) }), h('span', { class: 'jr-fine', text: X.length ? t.pbFois(X.length) : '' }), h('b', { class: X.length ? (s >= 0 ? 'up' : 'dn') : '', text: X.length ? usd(s) : '' }),
+        h('button', { type: 'button', class: 'jr-pb-x', 'aria-label': t.pbRetirerErr(e), title: t.pbRetirerErr(e), onclick: function () { PB.e.splice(PB.e.indexOf(e), 1); garder(re); } }, '×')));
+    });
+    var in2 = h('input', { class: 'jr-in', type: 'text', maxlength: 40, placeholder: t.pbNouvelle, 'aria-label': t.pbNouvelle });
+    c2.appendChild(h('form', { class: 'jr-pb-f', onsubmit: function (ev) { ev.preventDefault(); var v = in2.value.replace(/\s+/g, ' ').trim(); if (!v || PB.e.length >= 30 || PB.e.some(function (x) { return x.toLowerCase() === v.toLowerCase(); })) { in2.focus(); return; } PB.e.push(v); garder(re); } }, in2, h('button', { type: 'submit', class: 'btn btn-ghost btn-sm', text: t.ajouter })));
+    el.appendChild(c2); el.appendChild(msg);
+  }
+
   // ---------- la liste du journal ----------
   function journalListe(el) {
     var mois = S.mois || aujourdhui().slice(0, 7); S.mois = mois; attendre(el);
@@ -503,7 +675,7 @@
         ul.appendChild(h('li', null, h('a', { class: 'jr-li glass', href: '#jour=' + j },
           h('span', { class: 'jr-li-j', text: jourLong(j) }), h('b', { class: 'jr-li-p ' + (c.tot >= 0 ? 'up' : 'dn'), text: usd(c.tot) }),
           h('span', { class: 'jr-fine', text: [t.trade(c.n), Math.round(c.win * 100) + ' %', nj.d ? t.discipline + ' ' + nj.d + '/5' : '', (nj.h || []).map(trEmo).join(', ')].filter(Boolean).join(' · ') }),
-          nj.tx ? h('span', { class: 'jr-li-n', text: nj.tx }) : null)));
+          (nj.tx || nj.bi || nj.ma || nj.de) ? h('span', { class: 'jr-li-n', text: nj.tx || nj.bi || nj.ma || nj.de }) : null)));
       });
       el.appendChild(ul);
     });
@@ -672,9 +844,9 @@
   OJ.nav = function () { return t.nav; };
   OJ.vue = function (quoi, el, arg) {
     el.setAttribute('data-jr', '');
-    if (quoi === 'jour') jourVue(el, arg); else if (quoi === 'journal') journalListe(el); else if (quoi === 'partager') partagerVue(el); else if (quoi === 'reglages') reglages(el); else dashboard(el);
+    if (quoi === 'jour') jourVue(el, arg); else if (quoi === 'journal') journalListe(el); else if (quoi === 'playbook') playbookVue(el); else if (quoi === 'partager') partagerVue(el); else if (quoi === 'reglages') reglages(el); else dashboard(el);
   };
-  OJ.oublier = function () { S.cache = {}; S.sel = {}; };
+  OJ.oublier = function () { S.cache = {}; S.sel = {}; S.pb = null; S.v13 = false; };
 
   // ---------- la page publique (omegga.app/p/?<lien>) ----------
   OJ.publique = function (root, api, lang) {

@@ -312,8 +312,8 @@
     var choixLangue = h('p', { class: 'cpt-txt' }, t.langue + ' : ', h('a', { href: lienLang('fr'), text: 'Français', onclick: function () { store.set('omegga-lang', 'fr'); api('langue', { lang: 'fr' }); } }), ' · ', h('a', { href: lienLang('en'), text: 'English', onclick: function () { store.set('omegga-lang', 'en'); api('langue', { lang: 'en' }); } }));
     // 10/12 : quatre onglets (maquette validée par Louis) : Dashboard (le journal de trading), Journal, Clés, Profil
     var J = window.OmeggaJournal, rt = route(); if (J) J.init({ api: api, L: L });
-    var noms = J ? J.nav() : { dashboard: 'Dashboard', journal: 'Journal', cles: t.cles, profil: t.monCompte }, actif = rt.k === 'jour' || rt.k === 'partager' ? 'dashboard' : rt.k;
-    var nav = h('nav', { class: 'jr-onglets', 'aria-label': t.titre }, ['dashboard', 'journal', 'cles', 'profil'].map(function (k) { return h('a', { href: '#' + k, 'aria-current': actif === k ? 'page' : null, text: noms[k] }); }));
+    var noms = J ? J.nav() : { dashboard: 'Dashboard', journal: 'Journal', playbook: 'Playbook', cles: t.cles, profil: t.monCompte }, actif = rt.k === 'jour' || rt.k === 'partager' ? 'dashboard' : rt.k;
+    var nav = h('nav', { class: 'jr-onglets', 'aria-label': t.titre }, ['dashboard', 'journal', 'playbook', 'cles', 'profil'].map(function (k) { return h('a', { href: '#' + k, 'aria-current': actif === k ? 'page' : null, text: noms[k] }); }));
     var tete = h('div', { class: 'jr-moi' }, h('a', { class: 'jr-moi-id', href: '#profil' }, avatar(c, 40), h('span', { class: 'jr-moi-p', text: c.pseudo || c.email })), nav);
     var reglages = h('details', { class: 'cpt-c glass cpt-reglages' }, h('summary', null, h('h2', { text: t.monCompte })), h('div', { class: 'cpt-reglages-in' }, choixLangue, h('h3', { text: t.changerMdp }), fm, h('h3', { text: t.supprimer }), fs));
     if (rt.k === 'cles') afficher([tete, carte(t.cles, h('div', null, cles, fk), 'cpt-wide')]);
@@ -323,7 +323,7 @@
 
   // 10/12 : l'onglet ouvert (#dashboard, #journal, #cles, #profil, #jour=AAAA-MM-JJ, #partager)
   function route() {
-    var m = /^#(dashboard|journal|cles|profil|partager)$/.exec(location.hash), j = /^#jour=(\d{4}-\d{2}-\d{2})$/.exec(location.hash);
+    var m = /^#(dashboard|journal|playbook|cles|profil|partager)$/.exec(location.hash), j = /^#jour=(\d{4}-\d{2}-\d{2})$/.exec(location.hash);
     return j ? { k: 'jour', arg: j[1] } : m ? { k: m[1] } : { k: 'dashboard' };
   }
 

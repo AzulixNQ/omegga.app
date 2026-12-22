@@ -791,6 +791,39 @@ canvas.cv-carte.on { opacity: 1; }
   .jr-onglets a { padding: 0 10px; font-size: 14px; }
 }
 
+/* 20/12 (V25) : revue du jour, erreurs taguées, la semaine, « ce qui te coûte le plus », le playbook */
+.jr-h2 { margin: 0; font-size: 1.15rem; }
+.jr-cout, .jr-sem, .jr-pb { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border-radius: 22px; }
+.jr-cout-l { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08); font-size: 15px; }
+.jr-cout-l b { font-weight: 650; font-variant-numeric: tabular-nums; }
+.jr-rev { gap: 14px; }
+.jr-rev .jr-ta, .jr-sem .jr-ta { min-height: 68px; }
+.jr-pb-i { margin: 0; color: var(--dim); max-width: 46rem; }
+.jr-pb-s { border-top: 1px solid rgba(255,255,255,.08); padding-top: 12px; }
+.jr-pb-s summary { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; align-items: baseline; gap: 12px; cursor: pointer; list-style: none; min-height: 32px; border-radius: 8px; }
+.jr-pb-s summary::-webkit-details-marker { display: none; }
+.jr-pb-s summary::before { content: "›"; color: var(--faint); grid-row: 1; grid-column: 3; justify-self: end; transition: transform .15s; }
+.jr-pb-s[open] summary::before { transform: rotate(90deg); }
+.jr-pb-s summary b:first-child { font-size: 15px; font-weight: 650; }
+.jr-pb-s summary .jr-pb-p { grid-column: 3; grid-row: 1; padding-right: 22px; font-variant-numeric: tabular-nums; }
+.jr-pb-s summary:focus-visible, .jr-pb-x:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.jr-pb-s .jr-ta { margin-top: 12px; min-height: 84px; }
+.jr-pb-a { display: flex; justify-content: flex-end; margin-top: 10px; }
+.jr-pb-f { display: flex; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); }
+.jr-pb-f .jr-in { flex: 1 1 auto; }
+.jr-pb-e { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 32px; align-items: center; gap: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); font-size: 15px; }
+.jr-pb-e b { font-weight: 650; font-variant-numeric: tabular-nums; }
+.jr-pb-x { width: 32px; height: 32px; border-radius: 10px; border: 0; background: transparent; color: var(--faint); font-size: 18px; line-height: 1; cursor: pointer; }
+.jr-pb-x:hover { color: var(--ink); background: rgba(255,255,255,.08); }
+@media (max-width: 640px) {
+  .jr-cout, .jr-sem, .jr-pb { padding: 18px 16px; }
+  .jr-cout-l { grid-template-columns: minmax(0, 1fr) auto; } .jr-cout-l .jr-fine { grid-column: 1 / -1; }
+  .jr-pb-s summary { grid-template-columns: minmax(0, 1fr) auto; } .jr-pb-s summary .jr-fine { grid-column: 1 / -1; grid-row: 2; }
+  .jr-pb-s summary::before, .jr-pb-s summary .jr-pb-p { grid-column: 2; }
+  .jr-pb-e { grid-template-columns: minmax(0, 1fr) auto 32px; } .jr-pb-e .jr-fine { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .jr-pb-s summary::before { transition: none; } }
+
 /* 22/12 : le menu du téléphone (avant, rien sous 860 px : les pages n'étaient accessibles que par le pied de page) */
 .menu { display: none; position: relative; }
 .menu summary { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; list-style: none; cursor: pointer; } .menu summary::-webkit-details-marker { display: none; }
