@@ -46,6 +46,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 - [Installation sur Windows](https://omegga.app/installation.html) : vidéo de 14 minutes et 6 étapes
 - [Installation sur Mac](https://omegga.app/installation-mac.html) : avec MotiveWave et Tradesea
 - [Questions fréquentes](https://omegga.app/questions.html)
+- [La Boutique, bientôt](https://omegga.app/boutique.html) : indicateurs, alertes et templates faits par la communauté ; appel aux créateurs
 - [Classement des membres](https://omegga.app/classement.html) : comptes réels, sous pseudo, en % de gain
 - [Conditions de vente](https://omegga.app/conditions.html) et [mentions légales](https://omegga.app/mentions.html)
 

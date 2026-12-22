@@ -8,6 +8,13 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); }, ease = function (x) { return 1 - Math.pow(1 - x, 3); };
 
+  /* le menu du téléphone : il se referme au clic sur un lien, à côté, ou avec Échap */
+  var mn = $('.menu');
+  if (mn) {
+    document.addEventListener('click', function (e) { if (mn.open && (!mn.contains(e.target) || e.target.closest('a'))) mn.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mn.open) { mn.open = false; $('summary', mn).focus(); } });
+  }
+
   /* les titres : chaque ligne monte derrière un cache */
   $$('[data-split]').forEach(function (h) {
     h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map(function (p, i) { return '<span class="ln"><span style="--i:' + i + '">' + p + '</span></span>'; }).join(' ');

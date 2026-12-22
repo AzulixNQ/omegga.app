@@ -790,3 +790,13 @@ canvas.cv-carte.on { opacity: 1; }
   .jr-stats, .jr-det, .jr-j-d, .jr-pg { padding: 18px 16px; }
   .jr-onglets a { padding: 0 10px; font-size: 14px; }
 }
+
+/* 22/12 : le menu du téléphone (avant, rien sous 860 px : les pages n'étaient accessibles que par le pied de page) */
+.menu { display: none; position: relative; }
+.menu summary { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; list-style: none; cursor: pointer; } .menu summary::-webkit-details-marker { display: none; }
+.menu summary svg { width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; } .menu summary path { transition: d .2s; } .menu[open] summary { background: rgba(255, 255, 255, .08); }
+.menu[open] summary path { d: path("M6 6L18 18M6 18L18 6"); }
+.menu nav { position: absolute; right: 0; top: 56px; width: min(280px, calc(100vw - 48px)); display: grid; padding: 8px; border-radius: 18px; background: #121016; border: 1px solid var(--hair2); box-shadow: 0 24px 70px rgba(0, 0, 0, .7); }
+.menu nav a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 17px; font-weight: 570; } .menu nav a[aria-current="page"] { background: rgba(244, 166, 200, .14); color: var(--acc); }
+@media (max-width: 860px) { .menu { display: block; } .top-in { padding-right: 7px; } }
+@media (max-width: 1000px) and (min-width: 861px) { .nav a { padding: 8px 7px; font-size: 14.5px; } }

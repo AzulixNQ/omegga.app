@@ -1,0 +1,27 @@
+/* La page « bientôt » de la Boutique (boutique.html). Le graphique sans / avec et le calcul viennent de la vraie vitrine. */
+.bq .cmp { height: clamp(290px, 42vw, 500px); margin-top: 48px; }
+.bq-choix { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: 14px; } .bq-choix::-webkit-scrollbar { display: none; }
+.bq-choix button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid transparent; background: rgba(255,255,255,.05); color: var(--dim); font: 600 14.5px var(--font); cursor: pointer; }
+.bq-choix button[aria-pressed=true] { color: var(--ink); border-color: rgba(244,166,200,.7); background: rgba(244,166,200,.1); }
+.bq-ven { padding: clamp(26px, 4.4vw, 54px); border-radius: 28px; background: linear-gradient(120deg, #2A2147, #55304A 62%, #7A4460); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px 60px; align-items: center; }
+.bq-ven h2 { margin: 0; font-size: clamp(1.9rem, 3.7vw, 3rem); letter-spacing: -.045em; line-height: 1.04; font-weight: 730; } .bq-ven > div > p { margin: 18px 0 0; color: #E3D3E2; max-width: 33rem; line-height: 1.55; } .bq-ven .cta { margin-top: 26px; } .bq-ven .btn { font-size: 15.5px; padding: 0 20px; }
+.bq-ven > div > .bq-tk { font-size: 14.5px; margin-top: 16px; } .bq-pr { margin: 14px 0 0; font-size: 13.5px; line-height: 1.45; color: #D9CBDD; }
+@media (max-width: 860px) { .bq-ven { grid-template-columns: minmax(0, 1fr); border-radius: 22px; margin-left: -8px; margin-right: -8px; } .bq-ven .btn { width: 100%; padding: 0 12px; } }
+.cmp { position: relative; border-radius: 22px; overflow: hidden; background: #08070B; border: 1px solid var(--hair2); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.cmp canvas { display: block; width: 100%; height: 100%; }
+.cmp-l { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(180deg, #9C88D6, #F4A6C8 50%, #FBE6F0); pointer-events: none; }
+.cmp-l::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; translate: -50% -50%; border-radius: 50%; background: #F4A6C8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A0E14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M9 7l-5 5 5 5M15 7l5 5-5 5'/></svg>") center / 22px no-repeat; box-shadow: 0 8px 26px rgba(0,0,0,.55); }
+.cmp-t { position: absolute; bottom: 14px; padding: 6px 12px; border-radius: 9px; background: rgba(0,0,0,.72); font-size: 13.5px; font-weight: 600; pointer-events: none; }
+.cmp-t.a { left: 14px; } .cmp-t.b { right: 90px; } .cmp-t.a, [data-gauche] .cmp-t.b { color: var(--dim); } .cmp-t.b, [data-gauche] .cmp-t.a { color: var(--ink); }
+.cmp-t.a::before, [data-gauche] .cmp-t.b::before { content: "Sans"; } .cmp-t.b::before, [data-gauche] .cmp-t.a::before { content: "Avec"; }
+@media (max-width: 620px) { .cmp-t.b { right: 14px; } }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.cmp input:focus-visible ~ .cmp-l::after { outline: 3px solid #fff; outline-offset: 3px; }
+.sim { padding: 24px; border-radius: 20px; background: rgba(8,5,12,.62); }
+.sim label { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #D9CBDD; } .sim label b { color: #fff; }
+.sim input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--acc); cursor: pointer; }
+.sim-r { margin-top: 8px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.16); }
+.sim-r strong { display: block; font-size: clamp(2.1rem, 4.4vw, 3rem); letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.sim-r span { display: block; margin-top: 8px; color: #D9CBDD; font-size: 14.5px; line-height: 1.45; }
+.taux { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.taux div { padding: 11px 12px; border-radius: 12px; background: rgba(255,255,255,.07); font-size: 13px; line-height: 1.35; color: #D9CBDD; } .taux b { display: block; font-size: 19px; color: #fff; } .taux .on { background: var(--acc); color: #3A1D2C; } .taux .on b { color: #1A0E14; }
