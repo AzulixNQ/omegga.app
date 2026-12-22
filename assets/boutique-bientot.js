@@ -1,9 +1,9 @@
-/* La page « bientôt » de la Boutique : le graphique sans / avec, à tirer, et le calcul de la commission. */
+/* La page « bientôt » de la Boutique : le graphique sans / avec, à tirer. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var b = $('#cmp'), cv = $('canvas', b), l = $('.cmp-l', b), r = $('input', b), raf = 0, tient = false, K = .3;
-  var ORB = { debut: .46, fin: .56, alerte: true, nom: 'Range 9 h 30 – 9 h 45' }, o = { outil: 'range', graine: 44, opts: ORB, marche: 'NQ', sobre: true, grand: true, n: 130, ech: true, haut: .06, bas: .02, part: 1 - K };
+  var b = $('#cmp'), EN = window.BTQ && window.BTQ.EN; if (!b) return; var cv = $('canvas', b), l = $('.cmp-l', b), r = $('input', b), raf = 0, tient = false, K = .3;
+  var ORB = { debut: .46, fin: .56, alerte: true, nom: EN ? 'Range 9:30 – 9:45' : 'Range 9 h 30 – 9 h 45' }, o = { outil: 'range', graine: 44, opts: ORB, marche: 'NQ', sobre: true, grand: true, n: 130, ech: true, haut: .06, bas: .02, part: 1 - K };
   function pose(k) { k = Math.max(.02, Math.min(.98, k)); o.part = 1 - k; l.style.left = k * 100 + '%'; l.classList.toggle('g', k < .08); l.classList.toggle('d', k > .92); r.value = k * 100; window.Apercu.dessine(cv, o); }
   function glisse() {
     cancelAnimationFrame(raf); if (still) return pose(K);
@@ -18,15 +18,7 @@
   var L = [].slice.call(document.querySelectorAll('.v-choix button'));
   L.forEach(function (x) { x.addEventListener('click', function () {
     L.forEach(function (y) { y.setAttribute('aria-pressed', y === x ? 'true' : 'false'); });
-    o.outil = x.dataset.o; o.graine = +x.dataset.g; o.opts = x.dataset.o === 'range' ? ORB : {}; cv.setAttribute('aria-label', 'Le même graphique sans puis avec : ' + x.textContent); glisse();
+    o.outil = x.dataset.o; o.graine = +x.dataset.g; o.opts = x.dataset.o === 'range' ? ORB : {}; cv.setAttribute('aria-label', (EN ? 'The same chart without, then with: ' : 'Le même graphique sans puis avec : ') + x.textContent); glisse();
   }); });
   glisse();
-  function eur(v) { return v.toLocaleString('fr-FR') + '\u00a0€'; }
-  function calcul() {
-    var p = +$('#sim-p').value, a = +$('#sim-a').value, m = p * a, t = m * 6 < 500 ? 10 : m * 6 < 2000 ? 8 : 5, g = $('#sim-g');
-    $('#sim-pv').textContent = eur(p); $('#sim-av').textContent = a; g.textContent = eur(Math.round(m * (1 - t / 100))) + ' '; var s = document.createElement('small'); s.textContent = 'par mois'; g.append(s);
-    $('#sim-t').textContent = 'pour toi sur ' + eur(m) + ' de ventes, une fois 6 mois passés à ce rythme. Commission : ' + t + ' %, avant les frais de paiement et tes impôts.';
-    [].forEach.call(document.querySelectorAll('#sim-taux > div'), function (d) { d.classList.toggle('on', +d.dataset.t === t); });
-  }
-  $('#sim-p').addEventListener('input', calcul); $('#sim-a').addEventListener('input', calcul); calcul();
 })();

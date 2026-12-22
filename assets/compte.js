@@ -9,6 +9,7 @@
   var q = new URLSearchParams(location.search);
   var L = q.get('lang') === 'en' || q.get('lang') === 'fr' ? q.get('lang') : (store.get('omegga-lang') || 'fr');
   var session = store.get('omegga-session'), compte = null, vue = null, jeton = null;
+  var retour = q.get('retour'); if (!/^(boutique|vendeur)\.html(#[a-z0-9._%-]{1,80})?$/i.test(retour || '')) retour = null;
 
   var TX = {
     fr: {
@@ -293,6 +294,7 @@
     })), h('a', { class: 'more', href: 'classement.html', text: t.voirClassement }));
   }
   function vueMoi(info) {
+    if (retour) { var ou = retour; retour = null; location.replace(ou); return; }   // 22/12 : venu de la Boutique pour se connecter
     vue = 'moi'; var c = compte;
     if (!c) { vueConnexion(); return; }
     if (c.lang && c.lang !== L && !q.get('lang')) { /* la langue choisie dans le compte gagne, sauf ?lang= */ L = c.lang; t = TX[L]; document.documentElement.lang = L; }
