@@ -41,6 +41,22 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 - **Comment j'arrête mon abonnement ?** Depuis ton compte Whop, quand tu veux. Il ne se renouvelle plus, et Omegga marche jusqu'à la fin de la période déjà payée.
 
 ## Pages
+- [Toutes les fonctions](https://omegga.app/fonctions.html)
+- [Footprint](https://omegga.app/footprint.html) : Qui achète et qui vend, à chaque prix de la bougie.
+- [DOM](https://omegga.app/dom.html) : Les ordres en attente et ce qui vient de s’échanger.
+- [Delta et CVD](https://omegga.app/delta-cvd.html) : Le bilan achats contre ventes, et ses contradictions avec le prix.
+- [Absorption](https://omegga.app/absorption.html) : Un prix qui encaisse sans céder, marqué une fois confirmé.
+- [Gros trades et sweeps](https://omegga.app/gros-trades.html) : Les gros ordres au marché, à leur prix et à leur taille.
+- [Heatmap et icebergs](https://omegga.app/heatmap.html) : Les ordres en attente, gardés dans le temps.
+- [Volume profile et TPO](https://omegga.app/volume-profile.html) : Où le marché a passé du temps, et du volume.
+- [VWAP](https://omegga.app/vwap.html) : Le prix moyen payé, avec ses écarts-types.
+- [Copieur de trades](https://omegga.app/copieur-de-trades.html) : Un compte que tu trades, les autres qui suivent.
+- [Journal de trading](https://omegga.app/journal-de-trading.html) : Tes trades notés tout seuls, avec la capture.
+- [Replay](https://omegga.app/replay.html) : Une séance passée, rejouée trade par trade.
+- [Order flow sur Mac](https://omegga.app/order-flow-mac.html) : Footprint, DOM et CVD sur macOS, avec MotiveWave.
+- [Order flow avec Quantower](https://omegga.app/order-flow-quantower.html) : Un terminal complet sur la version gratuite.
+- [Omegga en prop firm](https://omegga.app/order-flow-prop-firm.html) : Limite du jour, verrou, copieur, stop obligatoire.
+- [Choisir son logiciel](https://omegga.app/logiciel-order-flow.html) : Huit questions avant de payer.
 - [Accueil](https://omegga.app/) : présentation, vidéo de 80 secondes, formules
 - [Comparer les formules](https://omegga.app/formules.html) : Basic, Pro, Max fonction par fonction
 - [Installation sur Windows](https://omegga.app/installation.html) : vidéo de 14 minutes et 6 étapes
@@ -50,6 +66,25 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 - [Proposer un outil](https://omegga.app/vendeur.html) et [conditions vendeurs](https://omegga.app/conditions-vendeur.html)
 - [Classement des membres](https://omegga.app/classement.html) : comptes réels, sous pseudo, en % de gain
 - [Conditions de vente](https://omegga.app/conditions.html) et [mentions légales](https://omegga.app/mentions.html)
+
+## In English
+Omegga (also written Omegga Terminal or Omegga Order Flow) is an order flow terminal for CME futures: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) and gold (GC, MGC). It runs on Windows with free Quantower and on Mac with free MotiveWave, on the trader's own Rithmic data. Plans: Basic €19.99, Pro €39.99, Max €59.99 a month, with a free 48-hour trial. It is not a signal service.
+- [Home](https://omegga.app/en/), [Features](https://omegga.app/en/features.html), [Pricing](https://omegga.app/en/pricing.html), [Install on Windows](https://omegga.app/en/install.html), [Install on Mac](https://omegga.app/en/install-mac.html), [FAQ](https://omegga.app/en/faq.html)
+- [Footprint charts](https://omegga.app/en/footprint-charts.html): Who buys and who sells, at every price of the candle.
+- [DOM](https://omegga.app/en/dom.html): Waiting orders, and what just traded.
+- [Delta and CVD](https://omegga.app/en/cumulative-delta.html): Buying against selling, and when it disagrees with price.
+- [Absorption](https://omegga.app/en/absorption.html): A price that takes the hits, marked once confirmed.
+- [Big trades and sweeps](https://omegga.app/en/big-trades.html): Large market orders, at their price and size.
+- [Heatmap and icebergs](https://omegga.app/en/order-book-heatmap.html): Waiting orders, kept over time.
+- [Volume profile and TPO](https://omegga.app/en/volume-profile.html): Where the market spent time, and volume.
+- [VWAP](https://omegga.app/en/vwap.html): The average price paid, with its deviation bands.
+- [Trade copier](https://omegga.app/en/trade-copier.html): One account you trade, the others follow.
+- [Trading journal](https://omegga.app/en/trading-journal.html): Your trades logged for you, screenshot included.
+- [Market replay](https://omegga.app/en/market-replay.html): A past session, replayed trade by trade.
+- [Order flow on Mac](https://omegga.app/en/order-flow-mac.html): Footprint, DOM and CVD on macOS, with MotiveWave.
+- [Order flow with Quantower](https://omegga.app/en/quantower-order-flow.html): A full terminal on top of the free version.
+- [Omegga for prop firms](https://omegga.app/en/order-flow-prop-firm.html): Daily limit, lock, copier, required stop.
+- [Choosing your software](https://omegga.app/en/order-flow-software.html): Eight questions before you pay.
 
 ## Contact
 - E-mail : support@omegga.app

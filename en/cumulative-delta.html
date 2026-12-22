@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cumulative Delta Indicator (CVD) for Futures · Omegga Order Flow</title>
+<meta name="description" content="Delta for each candle, CVD under price, and Delta Clash marked for you: the gap between what price does and what NQ buyers and sellers do.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omegga">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cumulative Delta Indicator (CVD) for Futures · Omegga Order Flow">
+<meta property="og:description" content="Delta for each candle, CVD under price, and Delta Clash marked for you: the gap between what price does and what NQ buyers and sellers do.">
+<meta property="og:image" content="https://omegga.app/assets/apercu-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omegga.app/en/cumulative-delta.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://omegga.app/en/cumulative-delta.html">
+<link rel="alternate" hreflang="fr" href="https://omegga.app/delta-cvd.html">
+<link rel="alternate" hreflang="en" href="https://omegga.app/en/cumulative-delta.html">
+<link rel="alternate" hreflang="x-default" href="https://omegga.app/en/cumulative-delta.html">
+<link rel="icon" type="image/svg+xml" href="../assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/omegga-32.png">
+<link rel="apple-touch-icon" href="../assets/omegga-180.png">
+<link rel="preload" href="../assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=29">
+<link rel="stylesheet" href="../assets/verre.css?v=29">
+<link rel="stylesheet" href="../assets/fonction.css?v=29">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/zVJuSdCjSG"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/en/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://omegga.app/en/features.html"},{"@type":"ListItem","position":3,"name":"Delta and CVD","item":"https://omegga.app/en/cumulative-delta.html"}]},{"@type":"WebPage","@id":"https://omegga.app/en/cumulative-delta.html","url":"https://omegga.app/en/cumulative-delta.html","name":"Cumulative Delta Indicator (CVD) for Futures · Omegga Order Flow","description":"Delta for each candle, CVD under price, and Delta Clash marked for you: the gap between what price does and what NQ buyers and sellers do.","inLanguage":"en","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does CVD stand for?","acceptedAnswer":{"@type":"Answer","text":"Cumulative Volume Delta. It is the running total, trade after trade, of market buys minus market sells."}},{"@type":"Question","name":"When does CVD reset?","acceptedAnswer":{"@type":"Answer","text":"At each new CME session."}},{"@type":"Question","name":"Can a Delta Clash vanish?","acceptedAnswer":{"@type":"Answer","text":"Omegga only records it once price has confirmed the high or the low. So it comes slightly after the exact point, and it stays."}},{"@type":"Question","name":"Which plan do I need?","acceptedAnswer":{"@type":"Answer","text":"Delta and CVD are in every plan. Delta Clash starts with the Pro plan."}}]}]}</script>
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="../assets/flux.js?v=29" defer></script>
+<script src="../assets/fx.js?v=29" defer></script>
+<script src="../assets/fonction.js?v=29" defer></script>
+<script src="../assets/verre.js?v=29" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<canvas class="flux" data-flux=".45" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, home"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C88D6"/><stop offset=".5" stop-color="#F4A6C8"/><stop offset="1" stop-color="#FBE6F0"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a class="lg" href="../delta-cvd.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav>
+    <a class="btn btn-buy btn-sm" href="pricing.html">Try it for 48 h</a>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav aria-label="Phone menu"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a href="../telecharger.html?lang=en">Download</a><a class="lg" href="../delta-cvd.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav></details>
+  </div>
+</header>
+
+<main id="contenu" class="fo fo-en fo-k-delta">
+  <section class="fo-hero">
+    <div class="wrap fo-top">
+      <div class="fo-txt">
+        <h1 data-split>Delta and CVD:<br>the effort<br>behind price.</h1>
+        <p class="lede rv" style="--d:.25s">Delta is what was bought at market minus what was sold. CVD, the cumulative delta, adds it up from the start of the session. When price and CVD tell two different stories, Omegga marks it.</p>
+        <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="pricing.html" data-magnet>Try it free for 48 hours</a></div>
+        <p class="fo-prix rv" style="--d:.42s">In every plan, from €19.99 a month (about $21).</p>
+      </div>
+      <figure class="fig glass" data-fig><svg viewBox="0 0 520 484" role="img" aria-label="Price makes a higher high while the CVD makes a lower high"><g><line x1="44.0" y1="184.9" x2="44.0" y2="223.2" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="34.0" y="193.4" width="20.0" height="17.0" rx="2" fill="#F4A6C8"/><line x1="83.5" y1="155.0" x2="83.5" y2="201.9" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="73.5" y="163.6" width="20.0" height="29.8" rx="2" fill="#F4A6C8"/><line x1="123.0" y1="116.7" x2="123.0" y2="172.1" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="113.0" y="125.2" width="20.0" height="38.3" rx="2" fill="#F4A6C8"/><line x1="162.5" y1="95.4" x2="162.5" y2="146.5" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="152.5" y="125.2" width="20.0" height="12.8" rx="2" fill="#8E7BC4"/><line x1="202.0" y1="121.0" x2="202.0" y2="180.6" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="192.0" y="138.0" width="20.0" height="34.1" rx="2" fill="#8E7BC4"/><line x1="241.5" y1="150.8" x2="241.5" y2="197.7" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="231.5" y="159.3" width="20.0" height="12.8" rx="2" fill="#F4A6C8"/><line x1="281.0" y1="112.4" x2="281.0" y2="167.8" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="271.0" y="121.0" width="20.0" height="38.3" rx="2" fill="#F4A6C8"/><line x1="320.5" y1="78.3" x2="320.5" y2="133.7" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="310.5" y="86.9" width="20.0" height="34.1" rx="2" fill="#F4A6C8"/><line x1="360.0" y1="48.5" x2="360.0" y2="103.9" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="350.0" y="86.9" width="20.0" height="8.5" rx="2" fill="#8E7BC4"/><line x1="399.5" y1="82.6" x2="399.5" y2="150.8" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="389.5" y="95.4" width="20.0" height="46.9" rx="2" fill="#8E7BC4"/><line x1="439.0" y1="129.5" x2="439.0" y2="193.4" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="429.0" y="142.3" width="20.0" height="38.3" rx="2" fill="#8E7BC4"/><line x1="478.5" y1="167.8" x2="478.5" y2="227.5" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="468.5" y="180.6" width="20.0" height="38.3" rx="2" fill="#8E7BC4"/></g><g data-z="prix clash"><line x1="162.5" y1="89.4" x2="360.0" y2="42.5" stroke="#F5E6EF" stroke-width="2.4" stroke-linecap="round"/><circle cx="162.5" cy="89.4" r="4.5" fill="#F5E6EF"/><circle cx="360.0" cy="42.5" r="4.5" fill="#F5E6EF"/></g><g data-z="clash"><rect x="374.0" y="12.0" width="74.0" height="28.0" rx="14" fill="#8E7BC4"/><text x="411.0" y="31.0" font-size="15.5" fill="#fff" text-anchor="middle" font-weight="700">Clash</text></g><line x1="14.0" y1="262.0" x2="506.0" y2="262.0" stroke="rgba(245,230,239,.1)" stroke-width="1" stroke-linecap="round"/><line x1="14.0" y1="336.0" x2="506.0" y2="336.0" stroke="rgba(245,230,239,.1)" stroke-width="1" stroke-linecap="round"/><g data-z="delta"><rect x="34.0" y="284.1" width="20.0" height="11.9" rx="2" fill="#F4A6C8"/><rect x="73.5" y="268.8" width="20.0" height="27.2" rx="2" fill="#F4A6C8"/><rect x="113.0" y="261.1" width="20.0" height="34.9" rx="2" fill="#F4A6C8"/><rect x="152.5" y="296.0" width="20.0" height="7.7" rx="2" fill="#8E7BC4"/><rect x="192.0" y="296.0" width="20.0" height="22.1" rx="2" fill="#8E7BC4"/><rect x="231.5" y="288.4" width="20.0" height="7.7" rx="2" fill="#F4A6C8"/><rect x="271.0" y="286.6" width="20.0" height="9.4" rx="2" fill="#F4A6C8"/><rect x="310.5" y="290.9" width="20.0" height="5.1" rx="2" fill="#F4A6C8"/><rect x="350.0" y="296.0" width="20.0" height="12.8" rx="2" fill="#8E7BC4"/><rect x="389.5" y="296.0" width="20.0" height="28.9" rx="2" fill="#8E7BC4"/><rect x="429.0" y="296.0" width="20.0" height="23.8" rx="2" fill="#8E7BC4"/><rect x="468.5" y="296.0" width="20.0" height="26.4" rx="2" fill="#8E7BC4"/></g><text x="506.0" y="278.0" font-size="13.5" fill="rgba(245,230,239,.46)" text-anchor="end" font-weight="600">Delta</text><text x="506.0" y="354.0" font-size="13.5" fill="rgba(245,230,239,.46)" text-anchor="end" font-weight="600">CVD</text><g data-z="cvd"><polyline points="44.0,425.3 83.5,394.8 123.0,355.8 162.5,364.4 202.0,389.1 241.5,380.5 281.0,370.1 320.5,364.4 360.0,378.6 399.5,411.0 439.0,437.6 478.5,467.1" fill="none" stroke="#F4A6C8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><g data-z="cvdh clash"><line x1="123.0" y1="348.8" x2="320.5" y2="357.4" stroke="#8E7BC4" stroke-width="2.6" stroke-linecap="round"/><circle cx="123.0" cy="348.8" r="4.5" fill="#8E7BC4"/><circle cx="320.5" cy="357.4" r="4.5" fill="#8E7BC4"/></g></svg><figcaption>Example, drawn for this page.</figcaption></figure>
+    </div>
+    <div class="wrap"><h2 class="vh">How to read delta and CVD</h2><ol class="fo-termes" style="--c:5" data-termes><li><button type="button" data-t="delta" aria-pressed="false">Delta</button><p>One bar per candle. Up, buyers were in more of a hurry; down, sellers were.</p></li><li><button type="button" data-t="cvd" aria-pressed="false">CVD</button><p>All the deltas added up. It climbs as long as market buying dominates.</p></li><li><button type="button" data-t="prix" aria-pressed="false">Price goes higher</button><p>The second high beats the first. On price alone, all looks well.</p></li><li><button type="button" data-t="cvdh" aria-pressed="false">CVD does not</button><p>Its second high is lower: price went further with less market buying behind it.</p></li><li><button type="button" data-t="clash" aria-pressed="false">Delta Clash</button><p>Omegga connects the two highs and places the mark once the turning point is confirmed.</p></li></ol></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-dans">
+    <div class="wrap">
+      <div class="head"><h2 id="t-dans" data-split>CVD<br>in Omegga.</h2></div>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="../assets/f-delta-en-m.webp?v=29" width="1138" height="1038"><img src="../assets/f-delta-en.webp?v=29" width="2240" height="1260" loading="lazy" alt="Omegga: Delta Clash marked on a 1-minute NQ chart, with CVD under price"></picture><figcaption>A real Omegga screenshot, with demo data.</figcaption></figure>
+      <ul class="fo-liste"><li><h3>Four situations</h3><p>At a high or a low, exhaustion or absorption: the mark tells you which of the four you are looking at.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Three swing sizes</h3><p>From small legs to large ones: keep those that match the way you trade.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>A sound, a log</h3><p>Two rising or falling notes for each new mark. Omegga also logs the context of each one, so you can go back to it.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Delta by price</h3><p>In the <a href="footprint-charts.html">footprint</a> and the <a href="dom.html">DOM</a>, the same balance, row by row.</p><p class="tags"><span>All plans</span></p></li><li><h3>CVD behind price</h3><p>In its own pane or in the background of the chart, as you like.</p><p class="tags"><span>All plans</span></p></li><li><h3>Same on ES and gold</h3><p>Each market has its own delta, computed from its own trades.</p><p class="tags"><span>All plans</span></p></li></ul>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-plus">
+    <div class="wrap fo-appr"><h2 id="t-plus" data-split>A reading,<br>not an entry.</h2><div class="rv"><p>A Delta Clash alone is no reason to take a trade. We went back over months of NQ sessions: what matters is where and when. See whether it lands on a level, and what the footprint and big trades are doing at the same moment.</p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-pc">
+    <div class="wrap fo-appr"><h2 id="t-pc" data-split>On PC<br>and on Mac.</h2><div class="rv"><p>Delta is computed on every trade received from your Rithmic account, on Windows and on Mac. Nothing is estimated from candles.</p><p class="fo-inst"><a class="more" href="install.html">Install on Windows<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="more" href="install-mac.html">Install on Mac<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-q">
+    <div class="wrap">
+      <div class="head"><h2 id="t-q" data-split>Common<br>questions.</h2></div>
+      <div class="faq rv"><details open><summary>What does CVD stand for?</summary><p>Cumulative Volume Delta. It is the running total, trade after trade, of market buys minus market sells.</p></details><details><summary>When does CVD reset?</summary><p>At each new CME session.</p></details><details><summary>Can a Delta Clash vanish?</summary><p>Omegga only records it once price has confirmed the high or the low. So it comes slightly after the exact point, and it stays.</p></details><details><summary>Which plan do I need?</summary><p>Delta and CVD are in every plan. Delta Clash starts with the Pro plan.</p></details></div>
+    </div>
+  </section>
+
+  <section class="blk" id="autres" aria-labelledby="t-au">
+    <div class="wrap">
+      <h2 id="t-au" class="fo-h">See also</h2>
+      <ul class="fo-autres rv"><li><a href="footprint-charts.html">Footprint charts<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="absorption.html">Absorption<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="big-trades.html">Big trades and sweeps<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="volume-profile.html">Volume profile and TPO<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="vwap.html">VWAP<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="dom.html">DOM<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="market-replay.html">Market replay<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="features.html">All features<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="t-end">
+    <svg class="omega draw" viewBox="10 11 44 40" aria-hidden="true"><path pathLength="1" d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00"/></svg>
+    <h2 class="big" id="t-end" data-split>Weigh price<br>against effort.</h2>
+    <p class="rv" style="--d:.25s">On monthly plans, you get 48 hours to try it without paying anything.</p>
+    <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="pricing.html" data-magnet>Choose my plan</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="sig">A reading, not a signal.</p>
+    <p>Written by the Omegga team, updated December 22, 2026.</p>
+    <p>Omegga, also known as Omegga Terminal or Omegga Order Flow, is an analysis and execution tool, not a signal service and not investment advice. Futures trading carries a high risk of loss, which can exceed what you put in. Omegga is not affiliated with CME Group, Quantower, MotiveWave, Rithmic or Lucid Trading.</p>
+    <nav aria-label="Links"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a href="../conditions.html">Terms of sale (French)</a><a href="../mentions.html">Legal notice and privacy (French)</a><a href="../partenaires.html">Partners</a><a href="https://discord.gg/zVJuSdCjSG" rel="noopener">Contact (Discord)</a><a class="lg" href="../delta-cvd.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68f79ba4635f4ddaae99e9f8b3468d78"}'></script>
+</body>
+</html>

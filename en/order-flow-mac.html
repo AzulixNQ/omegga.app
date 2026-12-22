@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order Flow Trading Software for Mac · Omegga Terminal</title>
+<meta name="description" content="Omegga runs on Mac: footprint charts, DOM, delta, CVD, volume profile and VWAP, with free MotiveWave and your Rithmic account. No Windows, no Parallels.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omegga">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Order Flow Trading Software for Mac · Omegga Terminal">
+<meta property="og:description" content="Omegga runs on Mac: footprint charts, DOM, delta, CVD, volume profile and VWAP, with free MotiveWave and your Rithmic account. No Windows, no Parallels.">
+<meta property="og:image" content="https://omegga.app/assets/apercu-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omegga.app/en/order-flow-mac.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://omegga.app/en/order-flow-mac.html">
+<link rel="alternate" hreflang="fr" href="https://omegga.app/order-flow-mac.html">
+<link rel="alternate" hreflang="en" href="https://omegga.app/en/order-flow-mac.html">
+<link rel="alternate" hreflang="x-default" href="https://omegga.app/en/order-flow-mac.html">
+<link rel="icon" type="image/svg+xml" href="../assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/omegga-32.png">
+<link rel="apple-touch-icon" href="../assets/omegga-180.png">
+<link rel="preload" href="../assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=29">
+<link rel="stylesheet" href="../assets/verre.css?v=29">
+<link rel="stylesheet" href="../assets/fonction.css?v=29">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/zVJuSdCjSG"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/en/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://omegga.app/en/features.html"},{"@type":"ListItem","position":3,"name":"Order flow on Mac","item":"https://omegga.app/en/order-flow-mac.html"}]},{"@type":"WebPage","@id":"https://omegga.app/en/order-flow-mac.html","url":"https://omegga.app/en/order-flow-mac.html","name":"Order Flow Trading Software for Mac · Omegga Terminal","description":"Omegga runs on Mac: footprint charts, DOM, delta, CVD, volume profile and VWAP, with free MotiveWave and your Rithmic account. No Windows, no Parallels.","inLanguage":"en","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a recent Mac?","acceptedAnswer":{"@type":"Answer","text":"macOS 12 or later, on Apple silicon (M1, M2 and up) or an Intel processor."}},{"@type":"Question","name":"Is Quantower available on Mac?","acceptedAnswer":{"@type":"Answer","text":"Quantower is Windows software. That is why Omegga goes through MotiveWave on Mac: no virtual machine needed."}},{"@type":"Question","name":"Do I have to pay for MotiveWave?","acceptedAnswer":{"@type":"Answer","text":"The Community edition is free and is all Omegga needs."}},{"@type":"Question","name":"Is the price the same?","acceptedAnswer":{"@type":"Answer","text":"Yes, plans are the same on Mac and Windows. One key works on one computer at a time."}}]}]}</script>
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="../assets/flux.js?v=29" defer></script>
+<script src="../assets/fx.js?v=29" defer></script>
+<script src="../assets/fonction.js?v=29" defer></script>
+<script src="../assets/verre.js?v=29" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<canvas class="flux" data-flux=".45" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, home"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C88D6"/><stop offset=".5" stop-color="#F4A6C8"/><stop offset="1" stop-color="#FBE6F0"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a class="lg" href="../order-flow-mac.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav>
+    <a class="btn btn-buy btn-sm" href="pricing.html">Try it for 48 h</a>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav aria-label="Phone menu"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a href="../telecharger.html?lang=en">Download</a><a class="lg" href="../order-flow-mac.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav></details>
+  </div>
+</header>
+
+<main id="contenu" class="fo fo-en fo-k-mac">
+  <section class="fo-hero">
+    <div class="wrap fo-top">
+      <div class="fo-txt">
+        <h1 data-split>Order flow<br>on your Mac.</h1>
+        <p class="lede rv" style="--d:.25s">Most order flow software needs Windows. Omegga installs right on macOS, Apple silicon or Intel, and reads the market through MotiveWave Community, which is free.</p>
+        <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="pricing.html" data-magnet>Try it free for 48 hours</a></div>
+        <p class="fo-prix rv" style="--d:.42s">In every plan, from €19.99 a month (about $21).</p>
+      </div>
+      <figure class="fig glass" data-fig><svg viewBox="0 0 520 446" role="img" aria-label="Rithmic, then MotiveWave, then Omegga; orders in Tradesea"><g data-z="rit"><rect x="20" y="14" width="480" height="82" rx="16" fill="rgba(255,255,255,.035)" stroke="rgba(245,230,239,.2)" stroke-width="1.2"/><text x="38.0" y="44.0" font-size="17" fill="#F5E6EF" text-anchor="start" font-weight="700">Your Rithmic account</text><text x="38.0" y="67.0" font-size="14.5" fill="rgba(245,230,239,.72)" text-anchor="start" font-weight="500">CME data from your prop firm or broker</text></g><g data-z="mw"><line x1="260.0" y1="99.0" x2="260.0" y2="117.0" stroke="rgba(244,166,200,.7)" stroke-width="2.4" stroke-linecap="round"/><path d="M260 125.0 l-7 -10 h14z" fill="#F4A6C8"/></g><g data-z="mw"><rect x="20" y="126" width="480" height="82" rx="16" fill="rgba(255,255,255,.035)" stroke="rgba(245,230,239,.2)" stroke-width="1.2"/><text x="38.0" y="156.0" font-size="17" fill="#F5E6EF" text-anchor="start" font-weight="700">MotiveWave Community</text><text x="38.0" y="179.0" font-size="14.5" fill="rgba(245,230,239,.72)" text-anchor="start" font-weight="500">Free, it receives the data on your Mac</text></g><g data-z="omg"><line x1="260.0" y1="211.0" x2="260.0" y2="229.0" stroke="rgba(244,166,200,.7)" stroke-width="2.4" stroke-linecap="round"/><path d="M260 237.0 l-7 -10 h14z" fill="#F4A6C8"/></g><g data-z="omg"><rect x="20" y="238" width="480" height="82" rx="16" fill="rgba(255,255,255,.07)" stroke="#F4A6C8" stroke-width="1.8"/><text x="38.0" y="268.0" font-size="17" fill="#F5E6EF" text-anchor="start" font-weight="700">Omegga</text><text x="38.0" y="291.0" font-size="14.5" fill="rgba(245,230,239,.72)" text-anchor="start" font-weight="500">Footprint, DOM, delta, profiles, VWAP</text></g><g data-z="trd"><line x1="260.0" y1="323.0" x2="260.0" y2="341.0" stroke="rgba(244,166,200,.7)" stroke-width="2.4" stroke-linecap="round"/><path d="M260 349.0 l-7 -10 h14z" fill="#F4A6C8"/></g><g data-z="trd"><rect x="20" y="350" width="480" height="82" rx="16" fill="rgba(255,255,255,.035)" stroke="rgba(245,230,239,.2)" stroke-width="1.2"/><text x="38.0" y="380.0" font-size="17" fill="#F5E6EF" text-anchor="start" font-weight="700">Tradesea</text><text x="38.0" y="403.0" font-size="14.5" fill="rgba(245,230,239,.72)" text-anchor="start" font-weight="500">Your orders, on the same account</text></g></svg><figcaption>The path of your data, then of your orders.</figcaption></figure>
+    </div>
+    <div class="wrap"><h2 class="vh">How it all connects</h2><ol class="fo-termes" style="--c:4" data-termes><li><button type="button" data-t="rit" aria-pressed="false">Your Rithmic account</button><p>The one from your prop firm or broker, with CME data.</p></li><li><button type="button" data-t="mw" aria-pressed="false">MotiveWave</button><p>It connects to Rithmic and receives the trades. The free edition is enough. You add the “Omegga Bridge” study to a chart.</p></li><li><button type="button" data-t="omg" aria-pressed="false">Omegga</button><p>It opens from your Dock, in its own window, with all your charts.</p></li><li><button type="button" data-t="trd" aria-pressed="false">Tradesea</button><p>Your orders go through it, in your browser, on the same account.</p></li></ol></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-dans">
+    <div class="wrap">
+      <div class="head"><h2 id="t-dans" data-split>The same app<br>as on a PC.</h2></div>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="../assets/f-footprint-en-m.webp?v=29" width="1138" height="1038"><img src="../assets/f-footprint-en.webp?v=29" width="2240" height="1260" loading="lazy" alt="Omegga: 1-minute NQ footprint with delta, CVD and volume profile"></picture><figcaption>A real Omegga screenshot, with demo data.</figcaption></figure>
+      <ul class="fo-liste"><li><h3>Footprint and delta</h3><p><a href="footprint-charts.html">Footprint</a>, imbalances, <a href="cumulative-delta.html">delta and CVD</a>, in the same detail as on Windows.</p><p class="tags"><span>All plans</span></p></li><li><h3>Levels</h3><p><a href="vwap.html">VWAP</a>, <a href="volume-profile.html">volume profile, TPO and naked POC</a>, prior day and overnight levels.</p><p class="tags"><span>All plans</span></p></li><li><h3>The order book</h3><p><a href="dom.html">DOM</a> to read in every plan, <a href="order-book-heatmap.html">heatmap</a> and icebergs from Pro.</p><p class="tags"><span>All plans</span></p></li><li><h3>Absorption and Delta Clash</h3><p>The same calculations, settings and alerts.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>The demo account</h3><p>To practise inside Omegga, on the chart or in the DOM.</p><p class="tags"><span>All plans</span></p></li><li><h3>Replay</h3><p><a href="market-replay.html">Replay a session</a> trade by trade, on your Mac.</p><p class="tags"><span class="max">Max</span></p></li></ul>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-plus">
+    <div class="wrap fo-appr"><h2 id="t-plus" data-split>What stays<br>on Windows.</h2><div class="rv"><p>On Mac, Omegga sends no live orders and does not read your account: live trading, the trade copier, the risk guard and the journal of your live trades need Quantower, so Windows. One more thing: some prop firms only accept one connection at a time, while MotiveWave and Tradesea need two. Ask yours before you start.</p><p class="fo-inst"><a class="more" href="install-mac.html">Install Omegga on Mac<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-q">
+    <div class="wrap">
+      <div class="head"><h2 id="t-q" data-split>Common<br>questions.</h2></div>
+      <div class="faq rv"><details open><summary>Do I need a recent Mac?</summary><p>macOS 12 or later, on Apple silicon (M1, M2 and up) or an Intel processor.</p></details><details><summary>Is Quantower available on Mac?</summary><p>Quantower is Windows software. That is why Omegga goes through MotiveWave on Mac: no virtual machine needed.</p></details><details><summary>Do I have to pay for MotiveWave?</summary><p>The Community edition is free and is all Omegga needs.</p></details><details><summary>Is the price the same?</summary><p>Yes, plans are the same on Mac and Windows. One key works on one computer at a time.</p></details></div>
+    </div>
+  </section>
+
+  <section class="blk" id="autres" aria-labelledby="t-au">
+    <div class="wrap">
+      <h2 id="t-au" class="fo-h">See also</h2>
+      <ul class="fo-autres rv"><li><a href="footprint-charts.html">Footprint charts<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="dom.html">DOM<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="cumulative-delta.html">Delta and CVD<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="volume-profile.html">Volume profile and TPO<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="vwap.html">VWAP<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-book-heatmap.html">Heatmap and icebergs<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-flow-software.html">Choosing your software<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="features.html">All features<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="t-end">
+    <svg class="omega draw" viewBox="10 11 44 40" aria-hidden="true"><path pathLength="1" d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00"/></svg>
+    <h2 class="big" id="t-end" data-split>Keep<br>your Mac.</h2>
+    <p class="rv" style="--d:.25s">On monthly plans, you get 48 hours to try it without paying anything.</p>
+    <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="pricing.html" data-magnet>Choose my plan</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="sig">A reading, not a signal.</p>
+    <p>Written by the Omegga team, updated December 22, 2026.</p>
+    <p>Omegga, also known as Omegga Terminal or Omegga Order Flow, is an analysis and execution tool, not a signal service and not investment advice. Futures trading carries a high risk of loss, which can exceed what you put in. Omegga is not affiliated with CME Group, Quantower, MotiveWave, Rithmic or Lucid Trading.</p>
+    <nav aria-label="Links"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a href="../conditions.html">Terms of sale (French)</a><a href="../mentions.html">Legal notice and privacy (French)</a><a href="../partenaires.html">Partners</a><a href="https://discord.gg/zVJuSdCjSG" rel="noopener">Contact (Discord)</a><a class="lg" href="../order-flow-mac.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68f79ba4635f4ddaae99e9f8b3468d78"}'></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Footprint trading sur NQ, ES et or, PC et Mac · Omegga Terminal</title>
+<meta name="description" content="Le footprint en direct sur le NQ, l&#x27;ES et l&#x27;or : ventes et achats à chaque prix, déséquilibres, delta et CVD. Avec Quantower gratuit ou sur Mac. 48 h pour essayer.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omegga">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Footprint trading sur NQ, ES et or, PC et Mac · Omegga Terminal">
+<meta property="og:description" content="Le footprint en direct sur le NQ, l&#x27;ES et l&#x27;or : ventes et achats à chaque prix, déséquilibres, delta et CVD. Avec Quantower gratuit ou sur Mac. 48 h pour essayer.">
+<meta property="og:image" content="https://omegga.app/assets/apercu-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omegga.app/footprint.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://omegga.app/footprint.html">
+<link rel="alternate" hreflang="fr" href="https://omegga.app/footprint.html">
+<link rel="alternate" hreflang="en" href="https://omegga.app/en/footprint-charts.html">
+<link rel="alternate" hreflang="x-default" href="https://omegga.app/en/footprint-charts.html">
+<link rel="icon" type="image/svg+xml" href="assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
+<link rel="apple-touch-icon" href="assets/omegga-180.png">
+<link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=29">
+<link rel="stylesheet" href="assets/verre.css?v=29">
+<link rel="stylesheet" href="assets/fonction.css?v=29">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/zVJuSdCjSG"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/"},{"@type":"ListItem","position":2,"name":"Fonctions","item":"https://omegga.app/fonctions.html"},{"@type":"ListItem","position":3,"name":"Footprint","item":"https://omegga.app/footprint.html"}]},{"@type":"WebPage","@id":"https://omegga.app/footprint.html","url":"https://omegga.app/footprint.html","name":"Footprint trading sur NQ, ES et or, PC et Mac · Omegga Terminal","description":"Le footprint en direct sur le NQ, l'ES et l'or : ventes et achats à chaque prix, déséquilibres, delta et CVD. Avec Quantower gratuit ou sur Mac. 48 h pour essayer.","inLanguage":"fr","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle différence avec une bougie classique ?","acceptedAnswer":{"@type":"Answer","text":"Une bougie donne quatre prix : l'ouverture, le plus haut, le plus bas et la clôture. Le footprint garde tout ce qui s'est échangé entre eux, prix par prix, avec le côté qui a pris l'initiative."}},{"@type":"Question","name":"Faut-il payer des données en plus ?","acceptedAnswer":{"@type":"Answer","text":"Omegga lit les données de ton propre compte Rithmic. Si ta prop firm ou ton courtier te donne déjà les données du CME, comme sur les comptes de Lucid Trading, tu n'as rien à ajouter."}},{"@type":"Question","name":"Quelles unités de temps ?","acceptedAnswer":{"@type":"Answer","text":"De 15 secondes à 1 heure, et de 50 à 2 000 ticks. Tu peux aussi ajouter ta propre valeur."}},{"@type":"Question","name":"Le footprint donne des signaux ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il montre qui a agi et à quel prix. La décision reste la tienne : Omegga ne décide jamais d'un trade à ta place."}}]}]}</script>
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="assets/flux.js?v=29" defer></script>
+<script src="assets/fx.js?v=29" defer></script>
+<script src="assets/fonction.js?v=29" defer></script>
+<script src="assets/verre.js?v=29" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<canvas class="flux" data-flux=".45" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, accueil"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C88D6"/><stop offset=".5" stop-color="#F4A6C8"/><stop offset="1" stop-color="#FBE6F0"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a class="lg" href="en/footprint-charts.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
+    <a class="btn btn-buy btn-sm" href="./#formules">Essayer 48 h</a>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav aria-label="Menu du téléphone"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="telecharger.html">Télécharger</a><a class="lg" href="en/footprint-charts.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav></details>
+  </div>
+</header>
+
+<main id="contenu" class="fo fo-fr fo-k-footprint">
+  <section class="fo-hero">
+    <div class="wrap fo-top">
+      <div class="fo-txt">
+        <h1 data-split>Footprint&nbsp;:<br>qui achète,<br>qui vend.</h1>
+        <p class="lede rv" style="--d:.25s">Un footprint ouvre la bougie : à chaque prix, il affiche les contrats vendus à gauche et achetés à droite. Omegga le dessine en direct sur le NQ, l'ES et l'or, sous Windows comme sur Mac.</p>
+        <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="./#formules" data-magnet>Essayer 48 h gratuitement</a></div>
+        <p class="fo-prix rv" style="--d:.42s">Dans toutes les formules, dès 19,99&nbsp;€ par mois.</p>
+      </div>
+      <figure class="fpb glass" data-fpb>
+        <div class="fpb-h"><span>Vendeurs</span><span>Acheteurs</span></div>
+        <div class="fpb-g" style="--n:10">
+          <span class="body" style="--t:2;--h:7" aria-hidden="true"></span>
+          <span class="pile" style="--t:2;--h:3" aria-hidden="true"></span>
+          <div class="r" style="--k:0.18;--s:0.53"><span class="p">28 106</span><span class="b">38</span><span class="a">34</span></div><div class="r" style="--k:0.43;--s:0.36"><span class="p">28 105</span><span class="b">64</span><span class="a">112</span></div><div class="r" style="--k:0.74;--s:0.19"><span class="p">28 104</span><span class="b">57</span><span class="a im">243</span></div><div class="r" style="--k:0.88;--s:0.20"><span class="p">28 103</span><span class="b">71</span><span class="a im">287</span></div><div class="r poc" style="--k:1.00;--s:0.23"><span class="p">28 102</span><span class="b">92</span><span class="a im">315</span></div><div class="r" style="--k:0.70;--s:0.31"><span class="p">28 101</span><span class="b">88</span><span class="a">196</span></div><div class="r" style="--k:0.91;--s:0.43"><span class="p">28 100</span><span class="b">160</span><span class="a">210</span></div><div class="r" style="--k:0.59;--s:0.60"><span class="p">28 099</span><span class="b">143</span><span class="a">97</span></div><div class="r" style="--k:0.19;--s:0.77"><span class="p">28 098</span><span class="b">61</span><span class="a">18</span></div><div class="r" style="--k:0.05;--s:1.00"><span class="p">28 097</span><span class="b">22</span><span class="a">0</span></div>
+        </div>
+        <div class="fpb-d"><span>Delta</span><b>+716</b><span>Volume</span><b class="v">2 308</b></div>
+        <figcaption>Chiffres d’exemple : une bougie du NQ, une ligne par point.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap"><h2 class="vh">Lire une bougie de footprint</h2><ol class="fo-termes" style="--c:5" data-termes><li><button type="button" data-t="vente" aria-pressed="false">À gauche, les vendeurs</button><p>Les contrats vendus au marché. Quelqu'un était pressé de vendre et a frappé l'acheteur qui attendait.</p></li><li><button type="button" data-t="achat" aria-pressed="false">À droite, les acheteurs</button><p>Les contrats achetés au marché. Quelqu'un n'a pas voulu attendre et a pris l'offre du vendeur.</p></li><li><button type="button" data-t="imb" aria-pressed="false">Les déséquilibres</button><p>Ici, les acheteurs sont au moins 3 fois plus nombreux que les vendeurs du prix juste en dessous. Trois prix d'affilée : Omegga tire un trait sur le côté.</p></li><li><button type="button" data-t="poc" aria-pressed="false">Le prix le plus échangé</button><p>Encadré en clair : 407 contrats sur un seul prix. C'est là que la bougie a trouvé le plus de monde.</p></li><li><button type="button" data-t="delta" aria-pressed="false">Le delta</button><p>Les achats moins les ventes de toute la bougie. À +716, les acheteurs ont mené.</p></li></ol></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-dans">
+    <div class="wrap">
+      <div class="head"><h2 id="t-dans" data-split>Le footprint<br>dans Omegga.</h2></div>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="assets/f-footprint-fr-m.webp?v=29" width="1138" height="1038"><img src="assets/f-footprint-fr.webp?v=29" width="2240" height="1260" loading="lazy" alt="Omegga : footprint du NQ en 1 minute, delta et volume de chaque bougie, CVD et profil de volume"></picture><figcaption>Une vraie capture d'Omegga, avec des données de démonstration.</figcaption></figure>
+      <ul class="fo-liste"><li><h3>Des déséquilibres à ta mesure</h3><p>Le ratio, le volume minimum et le nombre de prix d'affilée se règlent. Par défaut : 3 fois plus, 8 contrats, 3 prix.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Des lignes qui suivent le zoom</h3><p>De loin, des bougies. Plus près, un profil. Encore plus près, le footprint. Tu peux aussi fixer l'affichage et la hauteur des lignes, jusqu'au tick.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Le delta et le CVD dessous</h3><p>Le bilan de chaque bougie, puis le <a href="delta-cvd.html">delta cumulé</a>, alignés sous le graphique.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Les gros trades en bulles</h3><p>Les <a href="gros-trades.html">gros ordres au marché</a> se posent sur le footprint, à leur prix. Tu choisis à partir de quelle taille.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Delta Clash et absorption</h3><p>Omegga marque les moments où le prix et le delta se contredisent, et ceux où un côté <a href="absorption.html">encaisse sans céder</a>.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Le Replay</h3><p><a href="replay.html">Rejoue une séance</a> trade par trade, et regarde chaque bougie de footprint se remplir.</p><p class="tags"><span class="max">Max</span></p></li></ul>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-pc">
+    <div class="wrap">
+      <div class="head"><h2 id="t-pc" data-split>Sur ton PC<br>ou sur ton Mac.</h2></div>
+      <div class="sec compare rv fo-tab"><div class="compare-scroll glass" tabindex="0" role="region" aria-label="Windows et Mac"><table><thead><tr><th scope="col"><span class="vh">Point</span></th><th scope="col">Windows<small>10 ou 11</small></th><th scope="col">Mac<small>macOS 12 ou plus récent</small></th></tr></thead><tbody><tr><th scope="row">À installer</th><td>Quantower, version gratuite</td><td>MotiveWave Community, gratuit</td></tr><tr><th scope="row">Tes données</th><td>Ton compte Rithmic, données du CME</td><td>Ton compte Rithmic, données du CME</td></tr><tr><th scope="row">Footprint, delta, CVD, gros trades</th><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span class="vh">Oui</span></td><td><svg class="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span class="vh">Oui</span></td></tr><tr><th scope="row">Tes ordres</th><td>Dans Omegga, sur le graphique ou le ticket</td><td>Dans Tradesea, sur le même compte</td></tr></tbody></table></div></div>
+      <div class="rv"><p class="fo-inst"><a class="more" href="installation.html">Installer sur Windows<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="more" href="installation-mac.html">Installer sur Mac<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-appr">
+    <div class="wrap fo-appr"><h2 id="t-appr" data-split>Apprendre<br>à le lire.</h2><div class="rv"><p>Omegga montre le footprint, il ne dit pas quoi en faire. Le parcours Order flow de Noweiz Academy, donné par Nojah, a un module entier dessus, absorption comprise.</p><a class="more" href="https://academy.noweiz.com/" rel="noopener">Voir Noweiz Academy<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-q">
+    <div class="wrap">
+      <div class="head"><h2 id="t-q" data-split>Questions<br>fréquentes.</h2></div>
+      <div class="faq rv"><details open><summary>Quelle différence avec une bougie classique ?</summary><p>Une bougie donne quatre prix : l'ouverture, le plus haut, le plus bas et la clôture. Le footprint garde tout ce qui s'est échangé entre eux, prix par prix, avec le côté qui a pris l'initiative.</p></details><details><summary>Faut-il payer des données en plus ?</summary><p>Omegga lit les données de ton propre compte Rithmic. Si ta prop firm ou ton courtier te donne déjà les données du CME, comme sur les comptes de Lucid Trading, tu n'as rien à ajouter.</p></details><details><summary>Quelles unités de temps ?</summary><p>De 15 secondes à 1 heure, et de 50 à 2 000 ticks. Tu peux aussi ajouter ta propre valeur.</p></details><details><summary>Le footprint donne des signaux ?</summary><p>Non. Il montre qui a agi et à quel prix. La décision reste la tienne : Omegga ne décide jamais d'un trade à ta place.</p></details></div>
+    </div>
+  </section>
+
+  <section class="blk" id="autres" aria-labelledby="t-au">
+    <div class="wrap">
+      <h2 id="t-au" class="fo-h">À voir aussi</h2>
+      <ul class="fo-autres rv"><li><a href="delta-cvd.html">Delta et CVD<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="gros-trades.html">Gros trades et sweeps<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="absorption.html">Absorption<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="heatmap.html">Heatmap et icebergs<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="dom.html">DOM<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="volume-profile.html">Volume profile et TPO<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-flow-quantower.html">Order flow avec Quantower<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="fonctions.html">Toutes les fonctions<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="t-end">
+    <svg class="omega draw" viewBox="10 11 44 40" aria-hidden="true"><path pathLength="1" d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00"/></svg>
+    <h2 class="big" id="t-end" data-split>Ouvre<br>tes bougies.</h2>
+    <p class="rv" style="--d:.25s">Au mois, tu as 48 heures pour essayer sans rien payer.</p>
+    <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="./#formules" data-magnet>Choisir ma formule</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="sig">Une lecture, pas un signal.</p>
+    <p>Page écrite par l'équipe Omegga, mise à jour le 22 décembre 2026.</p>
+    <p>Omegga, aussi appelé Omegga Terminal ou Omegga Order Flow, est un outil d'analyse et d'exécution, pas un service de signaux ni un conseil en investissement. Le trading de contrats à terme comporte un risque élevé de perte, qui peut dépasser ta mise. Omegga n'est lié ni au CME, ni à Quantower, ni à MotiveWave, ni à Rithmic, ni à Lucid Trading.</p>
+    <nav aria-label="Liens"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="partenaires.html">Devenir partenaire</a><a href="https://discord.gg/zVJuSdCjSG" rel="noopener">Contact (Discord)</a><a class="lg" href="en/footprint-charts.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68f79ba4635f4ddaae99e9f8b3468d78"}'></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Big Trades and Sweeps Indicator for NQ and ES · Omegga Terminal</title>
+<meta name="description" content="Large market orders as bubbles on the chart, the heaviest prices, sweeps and stop runs, live on NQ, ES and gold futures.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omegga">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Big Trades and Sweeps Indicator for NQ and ES · Omegga Terminal">
+<meta property="og:description" content="Large market orders as bubbles on the chart, the heaviest prices, sweeps and stop runs, live on NQ, ES and gold futures.">
+<meta property="og:image" content="https://omegga.app/assets/apercu-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omegga.app/en/big-trades.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://omegga.app/en/big-trades.html">
+<link rel="alternate" hreflang="fr" href="https://omegga.app/gros-trades.html">
+<link rel="alternate" hreflang="en" href="https://omegga.app/en/big-trades.html">
+<link rel="alternate" hreflang="x-default" href="https://omegga.app/en/big-trades.html">
+<link rel="icon" type="image/svg+xml" href="../assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/omegga-32.png">
+<link rel="apple-touch-icon" href="../assets/omegga-180.png">
+<link rel="preload" href="../assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=29">
+<link rel="stylesheet" href="../assets/verre.css?v=29">
+<link rel="stylesheet" href="../assets/fonction.css?v=29">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/zVJuSdCjSG"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/en/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://omegga.app/en/features.html"},{"@type":"ListItem","position":3,"name":"Big trades and sweeps","item":"https://omegga.app/en/big-trades.html"}]},{"@type":"WebPage","@id":"https://omegga.app/en/big-trades.html","url":"https://omegga.app/en/big-trades.html","name":"Big Trades and Sweeps Indicator for NQ and ES · Omegga Terminal","description":"Large market orders as bubbles on the chart, the heaviest prices, sweeps and stop runs, live on NQ, ES and gold futures.","inLanguage":"en","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why group the fills?","acceptedAnswer":{"@type":"Answer","text":"The exchange splits an 80-contract order between everyone waiting on the other side. Taken one by one, those pieces go unnoticed."}},{"@type":"Question","name":"Is a big trade always an institution?","acceptedAnswer":{"@type":"Answer","text":"Nobody can tell from the CME feed. You know the size, the price, the time and the side, never who it was."}},{"@type":"Question","name":"Do I need special data?","acceptedAnswer":{"@type":"Answer","text":"No: the CME data from your Rithmic account is enough."}},{"@type":"Question","name":"Which plan do I need?","acceptedAnswer":{"@type":"Answer","text":"Bubbles and Heavy Prints are in every plan. Sweeps and stop runs start with the Pro plan."}}]}]}</script>
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="../assets/flux.js?v=29" defer></script>
+<script src="../assets/fx.js?v=29" defer></script>
+<script src="../assets/fonction.js?v=29" defer></script>
+<script src="../assets/verre.js?v=29" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<canvas class="flux" data-flux=".45" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, home"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C88D6"/><stop offset=".5" stop-color="#F4A6C8"/><stop offset="1" stop-color="#FBE6F0"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a class="lg" href="../gros-trades.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav>
+    <a class="btn btn-buy btn-sm" href="pricing.html">Try it for 48 h</a>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav aria-label="Phone menu"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a href="../telecharger.html?lang=en">Download</a><a class="lg" href="../gros-trades.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav></details>
+  </div>
+</header>
+
+<main id="contenu" class="fo fo-en fo-k-gros">
+  <section class="fo-hero">
+    <div class="wrap fo-top">
+      <div class="fo-txt">
+        <h1 data-split>Big trades,<br>right where<br>they hit.</h1>
+        <p class="lede rv" style="--d:.25s">A large market order often arrives as dozens of small fills. Omegga puts them back together and draws a single bubble, at its price, with its true size.</p>
+        <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="pricing.html" data-magnet>Try it free for 48 hours</a></div>
+        <p class="fo-prix rv" style="--d:.42s">In every plan, from €19.99 a month (about $21).</p>
+      </div>
+      <figure class="fig glass" data-fig><svg viewBox="0 0 520 396" role="img" aria-label="Candles with big trades, a Heavy Print, a sweep and a stop run"><g opacity="0.55"><line x1="40.0" y1="293.7" x2="40.0" y2="347.6" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="29.5" y="304.5" width="21.0" height="21.6" rx="2" fill="#F4A6C8"/><line x1="80.0" y1="245.2" x2="80.0" y2="315.3" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="69.5" y="255.9" width="21.0" height="48.5" rx="2" fill="#F4A6C8"/><line x1="120.0" y1="223.6" x2="120.0" y2="282.9" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="109.5" y="255.9" width="21.0" height="16.2" rx="2" fill="#8E7BC4"/><line x1="160.0" y1="250.5" x2="160.0" y2="320.7" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="149.5" y="272.1" width="21.0" height="37.8" rx="2" fill="#8E7BC4"/><line x1="200.0" y1="234.4" x2="200.0" y2="320.7" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="189.5" y="245.2" width="21.0" height="64.7" rx="2" fill="#F4A6C8"/><line x1="240.0" y1="131.9" x2="240.0" y2="250.5" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="229.5" y="142.7" width="21.0" height="102.5" rx="2" fill="#F4A6C8"/><line x1="280.0" y1="104.9" x2="280.0" y2="169.6" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="269.5" y="142.7" width="21.0" height="10.8" rx="2" fill="#8E7BC4"/><line x1="320.0" y1="126.5" x2="320.0" y2="191.2" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="309.5" y="137.3" width="21.0" height="16.2" rx="2" fill="#F4A6C8"/><line x1="360.0" y1="45.6" x2="360.0" y2="158.8" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="349.5" y="137.3" width="21.0" height="27.0" rx="2" fill="#8E7BC4"/><line x1="400.0" y1="148.1" x2="400.0" y2="239.8" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="389.5" y="164.2" width="21.0" height="64.7" rx="2" fill="#8E7BC4"/><line x1="440.0" y1="207.4" x2="440.0" y2="277.5" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="429.5" y="229.0" width="21.0" height="32.4" rx="2" fill="#8E7BC4"/><line x1="480.0" y1="218.2" x2="480.0" y2="272.1" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="469.5" y="234.4" width="21.0" height="27.0" rx="2" fill="#F4A6C8"/></g><g data-z="bul"><circle cx="80.0" cy="266.7" r="18.9" fill="#F4A6C8" opacity="0.78" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/><text x="80.0" y="271.7" font-size="13.5" fill="#160E14" text-anchor="middle" font-weight="750">62</text></g><g data-z="bul"><circle cx="160.0" cy="309.9" r="16.7" fill="#8E7BC4" opacity="0.78" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/><text x="160.0" y="314.9" font-size="13.5" fill="#fff" text-anchor="middle" font-weight="750">48</text></g><g data-z="bul"><circle cx="200.0" cy="261.3" r="22.6" fill="#F4A6C8" opacity="0.78" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/><text x="200.0" y="266.3" font-size="13.5" fill="#160E14" text-anchor="middle" font-weight="750">85</text></g><g data-z="bul"><circle cx="320.0" cy="175.0" r="17.6" fill="#8E7BC4" opacity="0.78" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/><text x="320.0" y="180.0" font-size="13.5" fill="#fff" text-anchor="middle" font-weight="750">54</text></g><g data-z="bul"><circle cx="440.0" cy="266.7" r="20.4" fill="#8E7BC4" opacity="0.78" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/><text x="440.0" y="271.7" font-size="13.5" fill="#fff" text-anchor="middle" font-weight="750">71</text></g><g data-z="heavy"><circle cx="280.0" cy="137.3" r="25" fill="none" stroke="#F5E6EF" stroke-width="2.4"/><text x="280.0" y="142.8" font-size="15" fill="#F5E6EF" text-anchor="middle" font-weight="750">412</text></g><g data-z="sweep"><line x1="223.0" y1="239.8" x2="223.0" y2="148.1" stroke="#F4A6C8" stroke-width="5" stroke-linecap="round"/><path d="M223.0 136.1 l-9 13 h18z" fill="#F4A6C8"/></g><g data-z="stop"><line x1="280.0" y1="104.9" x2="400.0" y2="104.9" stroke="rgba(255,209,102,.8)" stroke-width="1.8" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M360.0 40.6 l-10 -15 h20z" fill="#FFD166"/><text x="380.0" y="37.6" font-size="15" fill="#FFD166" text-anchor="start" font-weight="700">Stops</text></g></svg><figcaption>Example, drawn for this page.</figcaption></figure>
+    </div>
+    <div class="wrap"><h2 class="vh">What the marks show</h2><ol class="fo-termes" style="--c:4" data-termes><li><button type="button" data-t="bul" aria-pressed="false">Bubbles</button><p>One aggressive order each. Pink for a buy, purple for a sell, larger as size grows.</p></li><li><button type="button" data-t="heavy" aria-pressed="false">Heavy Print</button><p>412 contracts traded on a single price row in one candle. The place where the fight was.</p></li><li><button type="button" data-t="sweep" aria-pressed="false">Sweep</button><p>An order large enough to clear several book prices at once. Someone was in a real hurry.</p></li><li><button type="button" data-t="stop" aria-pressed="false">Stop run</button><p>Price breaks a high, orders fire in a burst, then the candle comes back: stops were taken.</p></li></ol></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-dans">
+    <div class="wrap">
+      <div class="head"><h2 id="t-dans" data-split>On the chart<br>and in a list.</h2></div>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="../assets/f-gros-trades-en-m.webp?v=29" width="1138" height="1038"><img src="../assets/f-gros-trades-en.webp?v=29" width="2240" height="1260" loading="lazy" alt="Omegga: NQ big trades as bubbles on the chart and in a list on the right"></picture><figcaption>A real Omegga screenshot, with demo data.</figcaption></figure>
+      <ul class="fo-liste"><li><h3>Your minimum size</h3><p>60 contracts on NQ, 150 on ES, 20 on gold: you decide what deserves a bubble.</p><p class="tags"><span>All plans</span></p></li><li><h3>The live list</h3><p>Time, side, size and price of every big trade, in a panel of its own.</p><p class="tags"><span>All plans</span></p></li><li><h3>Heavy Prints</h3><p>A circle on the heaviest price rows, with the number of contracts and the colour of the dominant side.</p><p class="tags"><span>All plans</span></p></li><li><h3>Thresholds per market</h3><p>Sweeps need more contracts on ES than on NQ. Omegga starts from values that suit each one, and you can change them.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Only the ones that came back</h3><p>By default Omegga only shows stop runs where price came back across the level.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>With the footprint</h3><p>Bubbles sit on the <a href="footprint-charts.html">footprint</a>: you see the large order and what it ran into.</p><p class="tags"><span>All plans</span></p></li></ul>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-plus">
+    <div class="wrap fo-appr"><h2 id="t-plus" data-split>Urgency,<br>not direction.</h2><div class="rv"><p>Over the ten NQ days we measured, a sweep does not tell you where price goes next. It shows that one side was in a hurry, right there. That is already a lot, as long as you read it with the rest.</p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-q">
+    <div class="wrap">
+      <div class="head"><h2 id="t-q" data-split>Common<br>questions.</h2></div>
+      <div class="faq rv"><details open><summary>Why group the fills?</summary><p>The exchange splits an 80-contract order between everyone waiting on the other side. Taken one by one, those pieces go unnoticed.</p></details><details><summary>Is a big trade always an institution?</summary><p>Nobody can tell from the CME feed. You know the size, the price, the time and the side, never who it was.</p></details><details><summary>Do I need special data?</summary><p>No: the CME data from your Rithmic account is enough.</p></details><details><summary>Which plan do I need?</summary><p>Bubbles and Heavy Prints are in every plan. Sweeps and stop runs start with the Pro plan.</p></details></div>
+    </div>
+  </section>
+
+  <section class="blk" id="autres" aria-labelledby="t-au">
+    <div class="wrap">
+      <h2 id="t-au" class="fo-h">See also</h2>
+      <ul class="fo-autres rv"><li><a href="footprint-charts.html">Footprint charts<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-book-heatmap.html">Heatmap and icebergs<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="absorption.html">Absorption<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="cumulative-delta.html">Delta and CVD<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="dom.html">DOM<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="vwap.html">VWAP<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="market-replay.html">Market replay<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="features.html">All features<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="t-end">
+    <svg class="omega draw" viewBox="10 11 44 40" aria-hidden="true"><path pathLength="1" d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00"/></svg>
+    <h2 class="big" id="t-end" data-split>Spot the<br>big orders.</h2>
+    <p class="rv" style="--d:.25s">On monthly plans, you get 48 hours to try it without paying anything.</p>
+    <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="pricing.html" data-magnet>Choose my plan</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="sig">A reading, not a signal.</p>
+    <p>Written by the Omegga team, updated December 22, 2026.</p>
+    <p>Omegga, also known as Omegga Terminal or Omegga Order Flow, is an analysis and execution tool, not a signal service and not investment advice. Futures trading carries a high risk of loss, which can exceed what you put in. Omegga is not affiliated with CME Group, Quantower, MotiveWave, Rithmic or Lucid Trading.</p>
+    <nav aria-label="Links"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a href="../conditions.html">Terms of sale (French)</a><a href="../mentions.html">Legal notice and privacy (French)</a><a href="../partenaires.html">Partners</a><a href="https://discord.gg/zVJuSdCjSG" rel="noopener">Contact (Discord)</a><a class="lg" href="../gros-trades.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68f79ba4635f4ddaae99e9f8b3468d78"}'></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fonctions d&#x27;Omegga Terminal : order flow, DOM, heatmap, VWAP</title>
+<meta name="description" content="Footprint, delta, gros trades, absorption, DOM, heatmap, profils, VWAP, copieur, journal et replay : toutes les fonctions d&#x27;Omegga pour les futures du CME.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omegga">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Fonctions d&#x27;Omegga Terminal : order flow, DOM, heatmap, VWAP">
+<meta property="og:description" content="Footprint, delta, gros trades, absorption, DOM, heatmap, profils, VWAP, copieur, journal et replay : toutes les fonctions d&#x27;Omegga pour les futures du CME.">
+<meta property="og:image" content="https://omegga.app/assets/apercu-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omegga.app/fonctions.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://omegga.app/fonctions.html">
+<link rel="alternate" hreflang="fr" href="https://omegga.app/fonctions.html">
+<link rel="alternate" hreflang="en" href="https://omegga.app/en/features.html">
+<link rel="alternate" hreflang="x-default" href="https://omegga.app/en/features.html">
+<link rel="icon" type="image/svg+xml" href="assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
+<link rel="apple-touch-icon" href="assets/omegga-180.png">
+<link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=29">
+<link rel="stylesheet" href="assets/verre.css?v=29">
+<link rel="stylesheet" href="assets/fonction.css?v=29">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/zVJuSdCjSG"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/"},{"@type":"ListItem","position":2,"name":"Fonctions","item":"https://omegga.app/fonctions.html"}]},{"@type":"WebPage","@id":"https://omegga.app/fonctions.html","url":"https://omegga.app/fonctions.html","name":"Fonctions d'Omegga Terminal : order flow, DOM, heatmap, VWAP","description":"Footprint, delta, gros trades, absorption, DOM, heatmap, profils, VWAP, copieur, journal et replay : toutes les fonctions d'Omegga pour les futures du CME.","inLanguage":"fr","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"ItemList","name":"Les fonctions d'Omegga","itemListElement":[{"@type":"ListItem","position":1,"name":"Footprint","url":"https://omegga.app/footprint.html"},{"@type":"ListItem","position":2,"name":"DOM","url":"https://omegga.app/dom.html"},{"@type":"ListItem","position":3,"name":"Delta et CVD","url":"https://omegga.app/delta-cvd.html"},{"@type":"ListItem","position":4,"name":"Absorption","url":"https://omegga.app/absorption.html"},{"@type":"ListItem","position":5,"name":"Gros trades et sweeps","url":"https://omegga.app/gros-trades.html"},{"@type":"ListItem","position":6,"name":"Heatmap et icebergs","url":"https://omegga.app/heatmap.html"},{"@type":"ListItem","position":7,"name":"Volume profile et TPO","url":"https://omegga.app/volume-profile.html"},{"@type":"ListItem","position":8,"name":"VWAP","url":"https://omegga.app/vwap.html"},{"@type":"ListItem","position":9,"name":"Copieur de trades","url":"https://omegga.app/copieur-de-trades.html"},{"@type":"ListItem","position":10,"name":"Journal de trading","url":"https://omegga.app/journal-de-trading.html"},{"@type":"ListItem","position":11,"name":"Replay","url":"https://omegga.app/replay.html"},{"@type":"ListItem","position":12,"name":"Order flow sur Mac","url":"https://omegga.app/order-flow-mac.html"},{"@type":"ListItem","position":13,"name":"Order flow avec Quantower","url":"https://omegga.app/order-flow-quantower.html"},{"@type":"ListItem","position":14,"name":"Omegga en prop firm","url":"https://omegga.app/order-flow-prop-firm.html"},{"@type":"ListItem","position":15,"name":"Choisir son logiciel","url":"https://omegga.app/logiciel-order-flow.html"}]}]}</script>
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="assets/flux.js?v=29" defer></script>
+<script src="assets/fx.js?v=29" defer></script>
+<script src="assets/fonction.js?v=29" defer></script>
+<script src="assets/verre.js?v=29" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<canvas class="flux" data-flux=".45" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, accueil"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C88D6"/><stop offset=".5" stop-color="#F4A6C8"/><stop offset="1" stop-color="#FBE6F0"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a class="lg" href="en/features.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
+    <a class="btn btn-buy btn-sm" href="./#formules">Essayer 48 h</a>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav aria-label="Menu du téléphone"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="telecharger.html">Télécharger</a><a class="lg" href="en/features.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav></details>
+  </div>
+</header>
+
+<main id="contenu" class="fo fo-fr fo-k-sommaire">
+  <section class="fo-hero">
+    <div class="wrap fo-txt"><h1 data-split>Tout ce que<br>fait Omegga.</h1><p class="lede rv" style="--d:.25s">Omegga est un terminal order flow pour les futures du CME : Nasdaq, S&amp;P 500 et or. Une page par fonction, avec un exemple à toucher et une vraie capture.</p></div>
+    <div class="wrap fo-grs"><div class="fo-gr rv"><h2>Lire le flux</h2><ul><li><a href="footprint.html"><b>Footprint</b><span>Qui achète et qui vend, à chaque prix de la bougie.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="delta-cvd.html"><b>Delta et CVD</b><span>Le bilan achats contre ventes, et ses contradictions avec le prix.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="gros-trades.html"><b>Gros trades et sweeps</b><span>Les gros ordres au marché, à leur prix et à leur taille.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="absorption.html"><b>Absorption</b><span>Un prix qui encaisse sans céder, marqué une fois confirmé.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul></div><div class="fo-gr rv"><h2>Le carnet</h2><ul><li><a href="dom.html"><b>DOM</b><span>Les ordres en attente et ce qui vient de s’échanger.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="heatmap.html"><b>Heatmap et icebergs</b><span>Les ordres en attente, gardés dans le temps.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul></div><div class="fo-gr rv"><h2>Les niveaux</h2><ul><li><a href="volume-profile.html"><b>Volume profile et TPO</b><span>Où le marché a passé du temps, et du volume.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="vwap.html"><b>VWAP</b><span>Le prix moyen payé, avec ses écarts-types.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul></div><div class="fo-gr rv"><h2>Trader et progresser</h2><ul><li><a href="copieur-de-trades.html"><b>Copieur de trades</b><span>Un compte que tu trades, les autres qui suivent.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="journal-de-trading.html"><b>Journal de trading</b><span>Tes trades notés tout seuls, avec la capture.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="replay.html"><b>Replay</b><span>Une séance passée, rejouée trade par trade.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul></div><div class="fo-gr rv"><h2>Avec ton matériel</h2><ul><li><a href="order-flow-quantower.html"><b>Order flow avec Quantower</b><span>Un terminal complet sur la version gratuite.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-flow-mac.html"><b>Order flow sur Mac</b><span>Footprint, DOM et CVD sur macOS, avec MotiveWave.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-flow-prop-firm.html"><b>Omegga en prop firm</b><span>Limite du jour, verrou, copieur, stop obligatoire.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="logiciel-order-flow.html"><b>Choisir son logiciel</b><span>Huit questions avant de payer.</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul></div></div>
+  </section>
+  <section class="blk" aria-labelledby="t-aussi">
+    <div class="wrap">
+      <div class="head"><h2 id="t-aussi" data-split>Et aussi.</h2></div>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="assets/f-footprint-fr-m.webp?v=29" width="1138" height="1038"><img src="assets/f-footprint-fr.webp?v=29" width="2240" height="1260" loading="lazy" alt="Omegga : footprint du NQ en 1 minute, delta et volume de chaque bougie, CVD et profil de volume"></picture><figcaption>Une vraie capture d'Omegga, avec des données de démonstration.</figcaption></figure>
+      <ul class="fo-liste"><li><h3>Swing Flow</h3><p>Les jambes du marché tracées toutes seules : cassures, retracements, durée et CVD de chacune.</p><p class="tags"><span class="max">Max</span></p></li><li><h3>Page Macro</h3><p>Les marchés du CME, ce que les futures attendent de la Fed, les taux et le positionnement COT.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Mes indicateurs</h3><p>Écris les tiens en JavaScript, directement dans Omegga.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Annonces économiques</h3><p>Le calendrier dans l’app, tracé sur tes graphiques.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Alertes</h3><p>Sur un prix, un niveau, une VWAP ou un trait que tu as dessiné.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Outils de dessin</h3><p>Traits, zones, Fibonacci, positions, règle, VWAP ancrée.</p><p class="tags"><span>Toutes les formules</span></p></li></ul>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="t-end">
+    <svg class="omega draw" viewBox="10 11 44 40" aria-hidden="true"><path pathLength="1" d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00"/></svg>
+    <h2 class="big" id="t-end" data-split>Prêt à lire<br>le flux ?</h2>
+    <p class="rv" style="--d:.25s">Au mois, tu as 48 heures pour essayer sans rien payer.</p>
+    <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="./#formules" data-magnet>Choisir ma formule</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="sig">Une lecture, pas un signal.</p>
+    <p>Page écrite par l'équipe Omegga, mise à jour le 22 décembre 2026.</p>
+    <p>Omegga, aussi appelé Omegga Terminal ou Omegga Order Flow, est un outil d'analyse et d'exécution, pas un service de signaux ni un conseil en investissement. Le trading de contrats à terme comporte un risque élevé de perte, qui peut dépasser ta mise. Omegga n'est lié ni au CME, ni à Quantower, ni à MotiveWave, ni à Rithmic, ni à Lucid Trading.</p>
+    <nav aria-label="Liens"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="partenaires.html">Devenir partenaire</a><a href="https://discord.gg/zVJuSdCjSG" rel="noopener">Contact (Discord)</a><a class="lg" href="en/features.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68f79ba4635f4ddaae99e9f8b3468d78"}'></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logiciel order flow pour prop firm de futures · Omegga Terminal</title>
+<meta name="description" content="Limite de perte du jour suivie en direct, trading verrouillé quand elle est atteinte, copieur entre tes comptes et stop obligatoire, avec tes comptes Rithmic.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omegga">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Logiciel order flow pour prop firm de futures · Omegga Terminal">
+<meta property="og:description" content="Limite de perte du jour suivie en direct, trading verrouillé quand elle est atteinte, copieur entre tes comptes et stop obligatoire, avec tes comptes Rithmic.">
+<meta property="og:image" content="https://omegga.app/assets/apercu-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omegga.app/order-flow-prop-firm.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://omegga.app/order-flow-prop-firm.html">
+<link rel="alternate" hreflang="fr" href="https://omegga.app/order-flow-prop-firm.html">
+<link rel="alternate" hreflang="en" href="https://omegga.app/en/order-flow-prop-firm.html">
+<link rel="alternate" hreflang="x-default" href="https://omegga.app/en/order-flow-prop-firm.html">
+<link rel="icon" type="image/svg+xml" href="assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
+<link rel="apple-touch-icon" href="assets/omegga-180.png">
+<link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=29">
+<link rel="stylesheet" href="assets/verre.css?v=29">
+<link rel="stylesheet" href="assets/fonction.css?v=29">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/zVJuSdCjSG"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/"},{"@type":"ListItem","position":2,"name":"Fonctions","item":"https://omegga.app/fonctions.html"},{"@type":"ListItem","position":3,"name":"Omegga en prop firm","item":"https://omegga.app/order-flow-prop-firm.html"}]},{"@type":"WebPage","@id":"https://omegga.app/order-flow-prop-firm.html","url":"https://omegga.app/order-flow-prop-firm.html","name":"Logiciel order flow pour prop firm de futures · Omegga Terminal","description":"Limite de perte du jour suivie en direct, trading verrouillé quand elle est atteinte, copieur entre tes comptes et stop obligatoire, avec tes comptes Rithmic.","inLanguage":"fr","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Avec quelles prop firms ça marche ?","acceptedAnswer":{"@type":"Answer","text":"Celles qui te donnent un compte Rithmic avec les données du CME. Avant de t'en servir, vérifie leurs règles sur les logiciels tiers."}},{"@type":"Question","name":"Omegga peut fermer ma position à ma place ?","acceptedAnswer":{"@type":"Answer","text":"Non. À la limite, il bloque les nouvelles entrées et affiche un écran STOP avec une alarme. C'est toi qui clôtures."}},{"@type":"Question","name":"Le verrou bloque aussi Quantower ?","acceptedAnswer":{"@type":"Answer","text":"Non, seulement les ordres envoyés depuis Omegga. Si tu entres quand même depuis Quantower, l'écran STOP s'affiche."}},{"@type":"Question","name":"Il passe des trades tout seul ?","acceptedAnswer":{"@type":"Answer","text":"Non. Tu décides de chaque entrée, et le trading réel est désactivé au départ."}}]}]}</script>
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="assets/flux.js?v=29" defer></script>
+<script src="assets/fx.js?v=29" defer></script>
+<script src="assets/fonction.js?v=29" defer></script>
+<script src="assets/verre.js?v=29" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<canvas class="flux" data-flux=".45" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, accueil"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C88D6"/><stop offset=".5" stop-color="#F4A6C8"/><stop offset="1" stop-color="#FBE6F0"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a class="lg" href="en/order-flow-prop-firm.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
+    <a class="btn btn-buy btn-sm" href="./#formules">Essayer 48 h</a>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav aria-label="Menu du téléphone"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="telecharger.html">Télécharger</a><a class="lg" href="en/order-flow-prop-firm.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav></details>
+  </div>
+</header>
+
+<main id="contenu" class="fo fo-fr fo-k-prop">
+  <section class="fo-hero">
+    <div class="wrap fo-top">
+      <div class="fo-txt">
+        <h1 data-split>En prop firm,<br>reste dans<br>les règles.</h1>
+        <p class="lede rv" style="--d:.25s">Une bonne lecture du marché ne sert à rien si une mauvaise journée ferme le compte. Omegga suit ta perte du jour en direct, te prévient avant la limite et verrouille tes ordres quand tu l'atteins.</p>
+        <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="./#formules" data-magnet>Essayer 48 h gratuitement</a></div>
+        <p class="fo-prix rv" style="--d:.42s">Dans toutes les formules, dès 19,99&nbsp;€ par mois.</p>
+      </div>
+      <figure class="fig glass" data-fig><svg viewBox="0 0 520 376" role="img" aria-label="La perte du jour face à la limite, avec les alertes et le verrou"><g data-z="reste"><text x="34.0" y="46.0" font-size="15" fill="rgba(245,230,239,.46)" text-anchor="start" font-weight="600">Perte du jour</text><text x="34.0" y="88.0" font-size="38" fill="#F5E6EF" text-anchor="start" font-weight="760">−330 $</text><text x="486.0" y="46.0" font-size="15" fill="rgba(245,230,239,.46)" text-anchor="end" font-weight="600">Il reste</text><text x="486.0" y="88.0" font-size="30" fill="#F4A6C8" text-anchor="end" font-weight="720">270 $</text></g><rect x="34.0" y="122.0" width="452.0" height="16.0" rx="8" fill="rgba(245,230,239,.13)"/><g data-z="reste"><rect x="34.0" y="122.0" width="248.6" height="16.0" rx="8" fill="#F4A6C8"/></g><g data-z="alerte"><line x1="260.0" y1="114.0" x2="260.0" y2="146.0" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/><text x="260.0" y="168.0" font-size="14.5" fill="#FFD166" text-anchor="middle" font-weight="650">50 %</text></g><g data-z="alerte"><line x1="373.0" y1="114.0" x2="373.0" y2="146.0" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/><text x="373.0" y="168.0" font-size="14.5" fill="#FFD166" text-anchor="middle" font-weight="650">75 %</text></g><g data-z="alerte"><line x1="440.8" y1="114.0" x2="440.8" y2="146.0" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/><text x="440.8" y="168.0" font-size="14.5" fill="#FFD166" text-anchor="middle" font-weight="650">90 %</text></g><g data-z="verrou"><line x1="486.0" y1="110.0" x2="486.0" y2="150.0" stroke="#FF7A8A" stroke-width="4" stroke-linecap="round"/><text x="486.0" y="192.0" font-size="14.5" fill="#FF9AA6" text-anchor="end" font-weight="650">Limite, −600 $</text></g><g data-z="verrou"><rect x="20" y="216" width="480" height="66" rx="16" fill="rgba(255,122,138,.1)" stroke="rgba(255,122,138,.45)"/><text x="40.0" y="256.0" font-size="17" fill="#F5E6EF" text-anchor="start" font-weight="680">Limite atteinte : trading verrouillé</text></g><g data-z="stop"><rect x="20" y="296" width="232" height="66" rx="16" fill="rgba(255,255,255,.045)" stroke="rgba(245,230,239,.18)"/><text x="40.0" y="336.0" font-size="16.5" fill="#F5E6EF" text-anchor="start" font-weight="650">Stop obligatoire</text></g><g data-z="copie"><rect x="268" y="296" width="232" height="66" rx="16" fill="rgba(255,255,255,.045)" stroke="rgba(245,230,239,.18)"/><text x="288.0" y="336.0" font-size="16.5" fill="#F5E6EF" text-anchor="start" font-weight="650">Copieur : 3 comptes</text></g></svg><figcaption>Un exemple, avec une limite de 600 $.</figcaption></figure>
+    </div>
+    <div class="wrap"><h2 class="vh">Ce qui veille sur ton compte</h2><ol class="fo-termes" style="--c:5" data-termes><li><button type="button" data-t="reste" aria-pressed="false">Ce qu’il te reste</button><p>La perte du jour, position ouverte comprise, face à la limite. Toujours visible en haut de l'écran.</p></li><li><button type="button" data-t="alerte" aria-pressed="false">Trois alertes</button><p>À 50, 75 et 90 % de la limite : un son et un message.</p></li><li><button type="button" data-t="verrou" aria-pressed="false">Le verrou</button><p>Limite atteinte : Omegga refuse toute nouvelle position. Tu peux encore réduire et clôturer.</p></li><li><button type="button" data-t="stop" aria-pressed="false">Le stop obligatoire</button><p>Un ordre réel sans stop ne part pas d'Omegga.</p></li><li><button type="button" data-t="copie" aria-pressed="false">Plusieurs comptes</button><p>Le copieur garde tes comptes en phase, avec le même stop.</p></li></ol></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-dans">
+    <div class="wrap">
+      <div class="head"><h2 id="t-dans" data-split>Plusieurs comptes,<br>un seul écran.</h2></div>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="assets/f-copieur-fr-m.webp?v=29" width="1138" height="1038"><img src="assets/f-copieur-fr.webp?v=29" width="2240" height="1260" loading="lazy" alt="Omegga : graphique du NQ et copieur de trades avec trois comptes"></picture><figcaption>Une vraie capture d'Omegga, avec des données de démonstration.</figcaption></figure>
+      <ul class="fo-liste"><li><h3>La perte max aussi</h3><p>Le plancher de ton compte et la distance qui t'en sépare, suivis de jour en jour.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Verrouille avant de craquer</h3><p>Un nombre de trades par jour, des heures interdites, une pause après plusieurs pertes d'affilée : tu choisis tes propres limites.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Pas de trade pendant les annonces</h3><p>Le verrou peut se fermer avant une annonce économique et se rouvrir après.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Le copieur</h3><p><a href="copieur-de-trades.html">Un trade, tous tes comptes</a>, avec un multiplicateur pour chacun.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Le journal</h3><p><a href="journal-de-trading.html">Chaque trade noté tout seul</a> : pratique quand il faut montrer de la régularité.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Le compte démo</h3><p>Avec sa propre limite du jour, pour répéter une évaluation avant d'en acheter une.</p><p class="tags"><span>Toutes les formules</span></p></li></ul>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-plus">
+    <div class="wrap fo-appr"><h2 id="t-plus" data-split>Vérifie<br>tes règles.</h2><div class="rv"><p>Omegga marche avec les comptes connectés par Rithmic, comme ceux de Lucid Trading, sur lesquels nous le testons tous les jours. Chaque prop firm a ses règles sur les logiciels tiers, la copie entre comptes et les annonces. Et si les chiffres diffèrent, ce sont toujours ceux de ta prop firm qui comptent.</p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-pc">
+    <div class="wrap fo-appr"><h2 id="t-pc" data-split>Sur PC<br>et sur Mac.</h2><div class="rv"><p>Le garde-fou, le verrou des ordres réels et le copieur marchent sous Windows, avec Quantower. Sur Mac, Omegga sert à analyser : il ne lit pas ton compte.</p><p class="fo-inst"><a class="more" href="installation.html">Installer sur Windows<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="more" href="installation-mac.html">Installer sur Mac<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-q">
+    <div class="wrap">
+      <div class="head"><h2 id="t-q" data-split>Questions<br>fréquentes.</h2></div>
+      <div class="faq rv"><details open><summary>Avec quelles prop firms ça marche ?</summary><p>Celles qui te donnent un compte Rithmic avec les données du CME. Avant de t'en servir, vérifie leurs règles sur les logiciels tiers.</p></details><details><summary>Omegga peut fermer ma position à ma place ?</summary><p>Non. À la limite, il bloque les nouvelles entrées et affiche un écran STOP avec une alarme. C'est toi qui clôtures.</p></details><details><summary>Le verrou bloque aussi Quantower ?</summary><p>Non, seulement les ordres envoyés depuis Omegga. Si tu entres quand même depuis Quantower, l'écran STOP s'affiche.</p></details><details><summary>Il passe des trades tout seul ?</summary><p>Non. Tu décides de chaque entrée, et le trading réel est désactivé au départ.</p></details></div>
+    </div>
+  </section>
+
+  <section class="blk" id="autres" aria-labelledby="t-au">
+    <div class="wrap">
+      <h2 id="t-au" class="fo-h">À voir aussi</h2>
+      <ul class="fo-autres rv"><li><a href="copieur-de-trades.html">Copieur de trades<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="journal-de-trading.html">Journal de trading<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-flow-quantower.html">Order flow avec Quantower<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="replay.html">Replay<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="footprint.html">Footprint<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="delta-cvd.html">Delta et CVD<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="logiciel-order-flow.html">Choisir son logiciel<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="fonctions.html">Toutes les fonctions<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="t-end">
+    <svg class="omega draw" viewBox="10 11 44 40" aria-hidden="true"><path pathLength="1" d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00"/></svg>
+    <h2 class="big" id="t-end" data-split>Protège<br>ton compte.</h2>
+    <p class="rv" style="--d:.25s">Au mois, tu as 48 heures pour essayer sans rien payer.</p>
+    <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="./#formules" data-magnet>Choisir ma formule</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="sig">Une lecture, pas un signal.</p>
+    <p>Page écrite par l'équipe Omegga, mise à jour le 22 décembre 2026.</p>
+    <p>Omegga, aussi appelé Omegga Terminal ou Omegga Order Flow, est un outil d'analyse et d'exécution, pas un service de signaux ni un conseil en investissement. Le trading de contrats à terme comporte un risque élevé de perte, qui peut dépasser ta mise. Omegga n'est lié ni au CME, ni à Quantower, ni à MotiveWave, ni à Rithmic, ni à Lucid Trading.</p>
+    <nav aria-label="Liens"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="partenaires.html">Devenir partenaire</a><a href="https://discord.gg/zVJuSdCjSG" rel="noopener">Contact (Discord)</a><a class="lg" href="en/order-flow-prop-firm.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68f79ba4635f4ddaae99e9f8b3468d78"}'></script>
+</body>
+</html>

@@ -49,7 +49,8 @@
   function warm() { var end = BAR_MS * (NB - 1) + BAR_MS * .45; for (var t = 0; t <= end; t += 50) step(t); simT = end; clock0 = Date.now() - end; shift = 0; }
   // la taille en attente à un prix : stable, avec de temps en temps un gros niveau
   function book(p) { var s = 18 + hash(p, 1) * 90; if (hash(p, 2) > .9) s += 240 + hash(p, 3) * 380; return Math.round(s * (.82 + .18 * Math.sin(simT / 900 + p * 1.7))); }
-  var nf = function (p) { var v = (p * TICK).toFixed(2).split('.'); return v[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + v[1]; };
+  var EN = /^en/i.test(document.documentElement.lang || ''), L = function (f, e) { return EN ? e : f; };   // 22/12 : la même animation sur le site anglais
+  var nf = function (p) { var v = (p * TICK).toFixed(2).split('.'); if (EN) return v[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + v[1]; return v[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + v[1]; };
   var hms = function (t) { var d = new Date(clock0 + t), z = function (n) { return (n < 10 ? '0' : '') + n; }; return z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds()); };
   function pill(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
   function size() { var r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = Math.max(280, r.width); H = Math.max(240, r.height); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fp.first = true; }
@@ -118,7 +119,7 @@
     dom.view = dom.view === null ? price : dom.view + (price - dom.view) * .12;
     var half = Math.ceil((H - headH) / rowH / 2) + 1, p0 = Math.round(dom.view), p, y;
     ctx.textBaseline = 'middle'; ctx.font = '600 11.5px ' + F; ctx.fillStyle = C.faint;
-    var heads = hasVol ? ['Bid', 'Prix', 'Ask', 'Volume', '30 s'] : ['Bid', 'Prix', 'Ask', '30 s'];
+    var heads = hasVol ? ['Bid', L('Prix', 'Price'), 'Ask', 'Volume', '30 s'] : ['Bid', L('Prix', 'Price'), 'Ask', '30 s'];
     for (var h = 0; h < heads.length; h++) { ctx.textAlign = 'center'; ctx.fillText(heads[h], (X(h) + X(h + 1)) / 2, headH / 2); }
     ctx.strokeStyle = C.line2; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, headH + .5); ctx.lineTo(W, headH + .5); ctx.stroke();
     for (var g = 1; g < cols.length - 1; g++) { ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(X(g) + .5, headH); ctx.lineTo(X(g) + .5, H); ctx.stroke(); }
@@ -184,14 +185,14 @@
     if (!tapeW) return;
     var x0 = W - tapeW, rowH = 26, hy = 16;
     ctx.strokeStyle = C.line2; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0 + .5, 0); ctx.lineTo(x0 + .5, H); ctx.stroke();
-    ctx.fillStyle = C.faint; ctx.font = '600 11.5px ' + F; ctx.textAlign = 'left'; ctx.fillText('Gros trades', x0 + 14, hy); ctx.textAlign = 'right'; ctx.fillText('≥ 50 contrats', W - 14, hy);
+    ctx.fillStyle = C.faint; ctx.font = '600 11.5px ' + F; ctx.textAlign = 'left'; ctx.fillText(L('Gros trades', 'Big trades'), x0 + 14, hy); ctx.textAlign = 'right'; ctx.fillText(L('≥ 50 contrats', '≥ 50 contracts'), W - 14, hy);
     ctx.save(); ctx.beginPath(); ctx.rect(x0 + 1, 32, tapeW, H - 32); ctx.clip();
     var slide = tape.length && !still ? Math.max(0, 1 - (simT - tape[0].t) / 220) : 0;
     for (i = 0; i < tape.length; i++) {
       var e = tape[i], ry = 32 + i * rowH - slide * rowH; if (ry > H) break;
       ctx.fillStyle = (e.side > 0 ? BUY : SELL) + (i === 0 && !still ? (.1 + .25 * Math.max(0, 1 - (simT - e.t) / 900)).toFixed(3) : '.09') + ')'; ctx.fillRect(x0 + 6, ry + 2, tapeW - 12, rowH - 4);
       var cy = ry + rowH / 2; ctx.font = '500 11.5px ' + F; ctx.textAlign = 'left'; ctx.fillStyle = C.faint; ctx.fillText(hms(e.t), x0 + 14, cy);
-      ctx.fillStyle = e.side > 0 ? C.buy : C.sell; ctx.font = '600 11.5px ' + F; ctx.fillText(e.side > 0 ? 'Achat' : 'Vente', x0 + 78, cy);
+      ctx.fillStyle = e.side > 0 ? C.buy : C.sell; ctx.font = '600 11.5px ' + F; ctx.fillText(e.side > 0 ? L('Achat', 'Buy') : L('Vente', 'Sell'), x0 + 78, cy);
       ctx.fillStyle = C.ink; ctx.font = '700 12px ' + F; ctx.textAlign = 'right'; ctx.fillText(String(e.q), x0 + 168, cy);
       ctx.fillStyle = C.dim; ctx.font = '500 11.5px ' + F; ctx.fillText(nf(e.p), W - 14, cy);
     }
@@ -204,18 +205,18 @@
     if (!readEl) return; var txt, col = C.ink;
     if (view === 0) {
       var b = bars[bars.length - 1], a = bars[bars.length - 2]; if (!b || !a) return; var up = b.c - a.c, d = b.delta + a.delta;
-      if (d > 60 && up > 2) { txt = ['Les acheteurs montent', 'Ils prennent les ventes, niveau après niveau.']; col = C.buy; }
-      else if (d < -60 && up < -2) { txt = ['Les vendeurs poussent', 'Ils frappent les acheteurs et le prix descend.']; col = '#B9A8E8'; }
-      else if (d > 60 && up <= 0) { txt = ['Absorption', 'Les acheteurs frappent, mais le prix ne monte pas : quelqu\'un vend en face.']; col = '#F5E6EF'; }
-      else if (d < -60 && up >= 0) { txt = ['Absorption', 'Les vendeurs frappent, mais le prix tient : quelqu\'un achète en face.']; col = '#F5E6EF'; }
-      else txt = ['Équilibre', 'Acheteurs et vendeurs s\'échangent le prix, sans vainqueur pour l\'instant.'];
+      if (d > 60 && up > 2) { txt = L(['Les acheteurs montent', 'Ils prennent les ventes, niveau après niveau.'], ['Buyers are lifting', 'They take the offers, level after level.']); col = C.buy; }
+      else if (d < -60 && up < -2) { txt = L(['Les vendeurs poussent', 'Ils frappent les acheteurs et le prix descend.'], ['Sellers are pushing', 'They hit the bids and price goes down.']); col = '#B9A8E8'; }
+      else if (d > 60 && up <= 0) { txt = ['Absorption', L('Les acheteurs frappent, mais le prix ne monte pas : quelqu\'un vend en face.', 'Buyers keep hitting, yet price does not rise: someone is selling into them.')]; col = '#F5E6EF'; }
+      else if (d < -60 && up >= 0) { txt = ['Absorption', L('Les vendeurs frappent, mais le prix tient : quelqu\'un achète en face.', 'Sellers keep hitting, yet price holds: someone is buying from them.')]; col = '#F5E6EF'; }
+      else txt = L(['Équilibre', 'Acheteurs et vendeurs s\'échangent le prix, sans vainqueur pour l\'instant.'], ['Balance', 'Buyers and sellers trade back and forth, no winner for now.']);
     } else if (view === 1) {
       var best = null; for (var k = 1; k <= 9; k++) { for (var s = -1; s <= 1; s += 2) { var p = price + s * k, z = book(p); if (z >= 240 && !best) best = { p: p, z: z, s: s }; } if (best) break; }
-      if (best) { txt = [best.z + ' contrats à ' + nf(best.p), best.s > 0 ? 'Un gros vendeur attend juste au-dessus : pour monter, il faudra le manger.' : 'Un gros acheteur attend juste en dessous : pour descendre, il faudra le manger.']; col = best.s > 0 ? '#B9A8E8' : C.buy; }
-      else txt = ['Carnet sans gros niveau', 'Rien d\'épais autour du prix : il peut bouger vite.'];
+      if (best) { txt = [best.z + L(' contrats à ', ' contracts at ') + nf(best.p), best.s > 0 ? L('Un gros vendeur attend juste au-dessus : pour monter, il faudra le manger.', 'A large seller waits just above: to go up, price has to eat through it.') : L('Un gros acheteur attend juste en dessous : pour descendre, il faudra le manger.', 'A large buyer waits just below: to go down, price has to eat through it.')]; col = best.s > 0 ? '#B9A8E8' : C.buy; }
+      else txt = L(['Carnet sans gros niveau', 'Rien d\'épais autour du prix : il peut bouger vite.'], ['No large level in the book', 'Nothing thick around price: it can move fast.']);
     } else {
       var e = tape[0]; if (!e) return;
-      txt = [(e.side > 0 ? 'Achat' : 'Vente') + ' de ' + e.q + ' contrats', 'Un gros ordre au marché à ' + nf(e.p) + '. Chaque bulle en est un, à son prix.']; col = e.side > 0 ? C.buy : '#B9A8E8';
+      txt = [(e.side > 0 ? L('Achat', 'Buy') : L('Vente', 'Sell')) + L(' de ', ', ') + e.q + L(' contrats', ' contracts'), L('Un gros ordre au marché à ', 'A large market order at ') + nf(e.p) + L('. Chaque bulle en est un, à son prix.', '. Each bubble is one, at its price.')]; col = e.side > 0 ? C.buy : '#B9A8E8';
     }
     var key = txt.join('|'); if (key === lastRead) return; lastRead = key;
     var bb = readEl.querySelector('b'); bb.textContent = txt[0]; bb.style.color = col; readEl.querySelector('span').textContent = txt[1];

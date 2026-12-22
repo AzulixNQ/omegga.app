@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trade Copier for Futures Prop Firm Accounts · Omegga Terminal</title>
+<meta name="description" content="Trade one account and your other Rithmic accounts follow: same stop, same targets, a multiplier per account and an automatic pause on rejection. In every plan.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omegga">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Trade Copier for Futures Prop Firm Accounts · Omegga Terminal">
+<meta property="og:description" content="Trade one account and your other Rithmic accounts follow: same stop, same targets, a multiplier per account and an automatic pause on rejection. In every plan.">
+<meta property="og:image" content="https://omegga.app/assets/apercu-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omegga.app/en/trade-copier.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://omegga.app/en/trade-copier.html">
+<link rel="alternate" hreflang="fr" href="https://omegga.app/copieur-de-trades.html">
+<link rel="alternate" hreflang="en" href="https://omegga.app/en/trade-copier.html">
+<link rel="alternate" hreflang="x-default" href="https://omegga.app/en/trade-copier.html">
+<link rel="icon" type="image/svg+xml" href="../assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/omegga-32.png">
+<link rel="apple-touch-icon" href="../assets/omegga-180.png">
+<link rel="preload" href="../assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=29">
+<link rel="stylesheet" href="../assets/verre.css?v=29">
+<link rel="stylesheet" href="../assets/fonction.css?v=29">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/zVJuSdCjSG"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/en/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://omegga.app/en/features.html"},{"@type":"ListItem","position":3,"name":"Trade copier","item":"https://omegga.app/en/trade-copier.html"}]},{"@type":"WebPage","@id":"https://omegga.app/en/trade-copier.html","url":"https://omegga.app/en/trade-copier.html","name":"Trade Copier for Futures Prop Firm Accounts · Omegga Terminal","description":"Trade one account and your other Rithmic accounts follow: same stop, same targets, a multiplier per account and an automatic pause on rejection. In every plan.","inLanguage":"en","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much delay between accounts?","acceptedAnswer":{"@type":"Answer","text":"An order placed in Omegga leaves for all accounts at the same time. Fill prices can still differ by a tick or two, since each account gets its own fill at the exchange."}},{"@type":"Question","name":"Does it work across two prop firms?","acceptedAnswer":{"@type":"Answer","text":"It works between the accounts Quantower sees connected through Rithmic. Ask each prop firm what it allows."}},{"@type":"Question","name":"What if an account rejects an order?","acceptedAnswer":{"@type":"Answer","text":"Omegga tries again, then pauses that account after three rejections. The others carry on."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Nothing extra: it is included in all three plans, with no per-account fee."}}]}]}</script>
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="../assets/flux.js?v=29" defer></script>
+<script src="../assets/fx.js?v=29" defer></script>
+<script src="../assets/fonction.js?v=29" defer></script>
+<script src="../assets/verre.js?v=29" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<canvas class="flux" data-flux=".45" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, home"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C88D6"/><stop offset=".5" stop-color="#F4A6C8"/><stop offset="1" stop-color="#FBE6F0"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a class="lg" href="../copieur-de-trades.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav>
+    <a class="btn btn-buy btn-sm" href="pricing.html">Try it for 48 h</a>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav aria-label="Phone menu"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a href="../telecharger.html?lang=en">Download</a><a class="lg" href="../copieur-de-trades.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav></details>
+  </div>
+</header>
+
+<main id="contenu" class="fo fo-en fo-k-copieur">
+  <section class="fo-hero">
+    <div class="wrap fo-top">
+      <div class="fo-txt">
+        <h1 data-split>One trade,<br>all your accounts.</h1>
+        <p class="lede rv" style="--d:.25s">You trade your main account as usual. Omegga’s copier brings your other accounts to the same position, with the same stop and the same targets.</p>
+        <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="pricing.html" data-magnet>Try it free for 48 hours</a></div>
+        <p class="fo-prix rv" style="--d:.42s">In every plan, from €19.99 a month (about $21).</p>
+      </div>
+      <figure class="fig glass" data-fig><svg viewBox="0 0 520 432" role="img" aria-label="A main account and three accounts following it, each with its own multiplier"><g data-z="princ"><rect x="20" y="16" width="480" height="74" rx="16" fill="rgba(255,255,255,.07)" stroke="#F4A6C8" stroke-width="1.8"/><text x="38.0" y="46.0" font-size="17" fill="#F5E6EF" text-anchor="start" font-weight="700">Main account</text><text x="38.0" y="69.0" font-size="14.5" fill="rgba(245,230,239,.72)" text-anchor="start" font-weight="500">MNQ</text><text x="480.0" y="60.0" font-size="26" fill="#F4A6C8" text-anchor="end" font-weight="750">+4</text></g><g data-z="lien"><line x1="44.0" y1="90.0" x2="44.0" y2="322.0" stroke="rgba(244,166,200,.55)" stroke-width="2.4" stroke-linecap="round"/></g><g data-z="lien"><line x1="44.0" y1="148.0" x2="76.0" y2="148.0" stroke="rgba(244,166,200,.55)" stroke-width="2.4" stroke-linecap="round"/></g><g data-z="phase"><rect x="76" y="112" width="424" height="72" rx="16" fill="rgba(255,255,255,.035)" stroke="rgba(245,230,239,.2)" stroke-width="1.2"/><text x="96.0" y="155.0" font-size="17" fill="#F5E6EF" text-anchor="start" font-weight="650">Account 2</text></g><g data-z="mult"><rect x="206" y="132" width="66" height="32" rx="16" fill="rgba(142,123,196,.25)"/><text x="239.0" y="153.5" font-size="15.5" fill="#D9CEFA" text-anchor="middle" font-weight="700">× 1</text></g><g data-z="phase"><text x="346.0" y="156.0" font-size="21" fill="#F4A6C8" text-anchor="end" font-weight="750">+4</text><rect x="376" y="132" width="106" height="32" rx="16" fill="rgba(244,166,200,.16)"/><text x="429.0" y="153.5" font-size="15" fill="#F4A6C8" text-anchor="middle" font-weight="650">In sync</text></g><g data-z="lien"><line x1="44.0" y1="234.0" x2="76.0" y2="234.0" stroke="rgba(244,166,200,.55)" stroke-width="2.4" stroke-linecap="round"/></g><g data-z="phase"><rect x="76" y="198" width="424" height="72" rx="16" fill="rgba(255,255,255,.035)" stroke="rgba(245,230,239,.2)" stroke-width="1.2"/><text x="96.0" y="241.0" font-size="17" fill="#F5E6EF" text-anchor="start" font-weight="650">Account 3</text></g><g data-z="mult"><rect x="206" y="218" width="66" height="32" rx="16" fill="rgba(142,123,196,.25)"/><text x="239.0" y="239.5" font-size="15.5" fill="#D9CEFA" text-anchor="middle" font-weight="700">× 0.5</text></g><g data-z="phase"><text x="346.0" y="242.0" font-size="21" fill="#F4A6C8" text-anchor="end" font-weight="750">+2</text><rect x="376" y="218" width="106" height="32" rx="16" fill="rgba(244,166,200,.16)"/><text x="429.0" y="239.5" font-size="15" fill="#F4A6C8" text-anchor="middle" font-weight="650">In sync</text></g><g data-z="lien"><line x1="44.0" y1="320.0" x2="76.0" y2="320.0" stroke="rgba(244,166,200,.55)" stroke-width="2.4" stroke-linecap="round"/></g><g data-z="pause"><rect x="76" y="284" width="424" height="72" rx="16" fill="rgba(255,255,255,.035)" stroke="rgba(255,209,102,.6)" stroke-width="1.2"/><text x="96.0" y="327.0" font-size="17" fill="#F5E6EF" text-anchor="start" font-weight="650">Account 4</text></g><g data-z="mult"><rect x="206" y="304" width="66" height="32" rx="16" fill="rgba(142,123,196,.25)"/><text x="239.0" y="325.5" font-size="15.5" fill="#D9CEFA" text-anchor="middle" font-weight="700">× 1</text></g><g data-z="pause"><text x="346.0" y="328.0" font-size="21" fill="rgba(245,230,239,.72)" text-anchor="end" font-weight="750">0</text><rect x="376" y="304" width="106" height="32" rx="16" fill="rgba(255,209,102,.16)"/><text x="429.0" y="325.5" font-size="15" fill="#FFD166" text-anchor="middle" font-weight="650">Paused</text></g><g data-z="stop"><rect x="20" y="374" width="480" height="44" rx="14" fill="none" stroke="rgba(245,230,239,.28)" stroke-dasharray="6 6"/><text x="260.0" y="402.0" font-size="15.5" fill="#F5E6EF" text-anchor="middle" font-weight="600">Same stop, same targets</text></g></svg><figcaption>Example, drawn for this page.</figcaption></figure>
+    </div>
+    <div class="wrap"><h2 class="vh">How the copier follows</h2><ol class="fo-termes" style="--c:5" data-termes><li><button type="button" data-t="princ" aria-pressed="false">The main account</button><p>Its position is what counts, wherever it comes from: an order in Omegga, in Quantower, a stop or a target being hit.</p></li><li><button type="button" data-t="mult" aria-pressed="false">The multiplier</button><p>One per account, from × 0.5 to × 5, or a fixed number of contracts. The result is rounded down.</p></li><li><button type="button" data-t="phase" aria-pressed="false">In sync</button><p>The account holds exactly the planned position. You see it live, with its result.</p></li><li><button type="button" data-t="pause" aria-pressed="false">Paused</button><p>After three rejections in a row the account stops and an alarm sounds. From there it can only reduce risk.</p></li><li><button type="button" data-t="stop" aria-pressed="false">The same stop</button><p>If an account ends up without a stop, Omegga warns you and puts one back after 3 seconds.</p></li></ol></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-dans">
+    <div class="wrap">
+      <div class="head"><h2 id="t-dans" data-split>Every account,<br>at a glance.</h2></div>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="../assets/f-copieur-en-m.webp?v=29" width="1138" height="1038"><img src="../assets/f-copieur-en.webp?v=29" width="2240" height="1260" loading="lazy" alt="Omegga: the trade copier running, one main account and two accounts in sync"></picture><figcaption>A real Omegga screenshot, with demo data.</figcaption></figure>
+      <ul class="fo-liste"><li><h3>Sent together</h3><p>An order sent from Omegga goes to all accounts at once, without waiting for the main account to be filled.</p><p class="tags"><span>All plans</span></p></li><li><h3>Never more risk</h3><p>An account larger than planned is reduced right away. An account that got out before the main one is not sent back in.</p><p class="tags"><span>All plans</span></p></li><li><h3>One button to flatten all</h3><p>It closes positions, cancels orders and stops the copier, on every account.</p><p class="tags"><span>All plans</span></p></li><li><h3>It resumes cleanly</h3><p>Outage, restart, disconnected account: it waits, then resumes without chasing anything that would add risk.</p><p class="tags"><span>All plans</span></p></li><li><h3>Switched on by you</h3><p>It is off to begin with, and the following accounts must be flat before you can switch it on.</p><p class="tags"><span>All plans</span></p></li><li><h3>With the risk guard</h3><p>The <a href="order-flow-prop-firm.html">trading lock and daily loss limit</a> keep watching while you copy.</p><p class="tags"><span>All plans</span></p></li></ul>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-plus">
+    <div class="wrap fo-appr"><h2 id="t-plus" data-split>Only between<br>your own accounts.</h2><div class="rv"><p>Copying someone else’s trades, or trading for them, is banned by prop firms and regulated by law. Omegga’s copier is for one person with several accounts. Check that your prop firm allows copying between your own accounts too, and try it first on the Quantower simulator.</p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-pc">
+    <div class="wrap fo-appr"><h2 id="t-pc" data-split>On PC<br>and on Mac.</h2><div class="rv"><p>The copier works on Windows, with Quantower. It runs as long as Omegga is open. On Mac, Omegga does not send orders, so there is no copier.</p><p class="fo-inst"><a class="more" href="install.html">Install on Windows<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="more" href="install-mac.html">Install on Mac<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-q">
+    <div class="wrap">
+      <div class="head"><h2 id="t-q" data-split>Common<br>questions.</h2></div>
+      <div class="faq rv"><details open><summary>How much delay between accounts?</summary><p>An order placed in Omegga leaves for all accounts at the same time. Fill prices can still differ by a tick or two, since each account gets its own fill at the exchange.</p></details><details><summary>Does it work across two prop firms?</summary><p>It works between the accounts Quantower sees connected through Rithmic. Ask each prop firm what it allows.</p></details><details><summary>What if an account rejects an order?</summary><p>Omegga tries again, then pauses that account after three rejections. The others carry on.</p></details><details><summary>What does it cost?</summary><p>Nothing extra: it is included in all three plans, with no per-account fee.</p></details></div>
+    </div>
+  </section>
+
+  <section class="blk" id="autres" aria-labelledby="t-au">
+    <div class="wrap">
+      <h2 id="t-au" class="fo-h">See also</h2>
+      <ul class="fo-autres rv"><li><a href="order-flow-prop-firm.html">Omegga for prop firms<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="trading-journal.html">Trading journal<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="quantower-order-flow.html">Order flow with Quantower<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="dom.html">DOM<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="footprint-charts.html">Footprint charts<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="market-replay.html">Market replay<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-flow-software.html">Choosing your software<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="features.html">All features<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="t-end">
+    <svg class="omega draw" viewBox="10 11 44 40" aria-hidden="true"><path pathLength="1" d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00"/></svg>
+    <h2 class="big" id="t-end" data-split>Trade once,<br>for all of them.</h2>
+    <p class="rv" style="--d:.25s">On monthly plans, you get 48 hours to try it without paying anything.</p>
+    <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="pricing.html" data-magnet>Choose my plan</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="sig">A reading, not a signal.</p>
+    <p>Written by the Omegga team, updated December 22, 2026.</p>
+    <p>Omegga, also known as Omegga Terminal or Omegga Order Flow, is an analysis and execution tool, not a signal service and not investment advice. Futures trading carries a high risk of loss, which can exceed what you put in. Omegga is not affiliated with CME Group, Quantower, MotiveWave, Rithmic or Lucid Trading.</p>
+    <nav aria-label="Links"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a href="../conditions.html">Terms of sale (French)</a><a href="../mentions.html">Legal notice and privacy (French)</a><a href="../partenaires.html">Partners</a><a href="https://discord.gg/zVJuSdCjSG" rel="noopener">Contact (Discord)</a><a class="lg" href="../copieur-de-trades.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68f79ba4635f4ddaae99e9f8b3468d78"}'></script>
+</body>
+</html>

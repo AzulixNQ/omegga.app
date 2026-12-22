@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Futures Trading Journal, Filled In for You · Omegga Terminal</title>
+<meta name="description" content="Omegga logs every trade for you: prices, duration, result and a chart screenshot. You add the setup, the emotion and a note. Calendar and statistics included.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omegga">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Futures Trading Journal, Filled In for You · Omegga Terminal">
+<meta property="og:description" content="Omegga logs every trade for you: prices, duration, result and a chart screenshot. You add the setup, the emotion and a note. Calendar and statistics included.">
+<meta property="og:image" content="https://omegga.app/assets/apercu-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omegga.app/en/trading-journal.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://omegga.app/en/trading-journal.html">
+<link rel="alternate" hreflang="fr" href="https://omegga.app/journal-de-trading.html">
+<link rel="alternate" hreflang="en" href="https://omegga.app/en/trading-journal.html">
+<link rel="alternate" hreflang="x-default" href="https://omegga.app/en/trading-journal.html">
+<link rel="icon" type="image/svg+xml" href="../assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/omegga-32.png">
+<link rel="apple-touch-icon" href="../assets/omegga-180.png">
+<link rel="preload" href="../assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=29">
+<link rel="stylesheet" href="../assets/verre.css?v=29">
+<link rel="stylesheet" href="../assets/fonction.css?v=29">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/zVJuSdCjSG"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/en/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://omegga.app/en/features.html"},{"@type":"ListItem","position":3,"name":"Trading journal","item":"https://omegga.app/en/trading-journal.html"}]},{"@type":"WebPage","@id":"https://omegga.app/en/trading-journal.html","url":"https://omegga.app/en/trading-journal.html","name":"Futures Trading Journal, Filled In for You · Omegga Terminal","description":"Omegga logs every trade for you: prices, duration, result and a chart screenshot. You add the setup, the emotion and a note. Calendar and statistics included.","inLanguage":"en","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I have to import a file?","acceptedAnswer":{"@type":"Answer","text":"No. Omegga reads your executions from Quantower while you trade."}},{"@type":"Question","name":"Does it work with a prop firm account?","acceptedAnswer":{"@type":"Answer","text":"Yes, with any account connected through Rithmic, such as Lucid Trading accounts."}},{"@type":"Question","name":"Can anyone see my trades?","acceptedAnswer":{"@type":"Answer","text":"No. They sit in your account, visible to you alone. You can switch off syncing in the settings and keep everything on your PC."}},{"@type":"Question","name":"What if I copy to several accounts?","acceptedAnswer":{"@type":"Answer","text":"A copied trade counts once, so your number of trades stays right."}}]}]}</script>
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="../assets/flux.js?v=29" defer></script>
+<script src="../assets/fx.js?v=29" defer></script>
+<script src="../assets/fonction.js?v=29" defer></script>
+<script src="../assets/verre.js?v=29" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+<canvas class="flux" data-flux=".45" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, home"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C88D6"/><stop offset=".5" stop-color="#F4A6C8"/><stop offset="1" stop-color="#FBE6F0"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a class="lg" href="../journal-de-trading.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav>
+    <a class="btn btn-buy btn-sm" href="pricing.html">Try it for 48 h</a>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav aria-label="Phone menu"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a href="../telecharger.html?lang=en">Download</a><a class="lg" href="../journal-de-trading.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav></details>
+  </div>
+</header>
+
+<main id="contenu" class="fo fo-en fo-k-journal">
+  <section class="fo-hero">
+    <div class="wrap fo-top">
+      <div class="fo-txt">
+        <h1 data-split>A journal<br>that fills<br>itself in.</h1>
+        <p class="lede rv" style="--d:.25s">The hard part of a trading journal is keeping it up. Omegga records every trade and takes a chart screenshot at the moment of execution. You are left with what matters: why, and how you felt.</p>
+        <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="pricing.html" data-magnet>Try it free for 48 hours</a></div>
+        <p class="fo-prix rv" style="--d:.42s">In every plan, from €19.99 a month (about $21).</p>
+      </div>
+      <figure class="fig glass" data-fig><svg viewBox="0 0 520 430" role="img" aria-label="A trade in the journal: chart screenshot, result, setup, emotion, plan and note"><g data-z="capt"><rect x="16" y="16" width="488" height="210" rx="14" fill="rgba(0,0,0,.35)" stroke="rgba(245,230,239,.14)"/><g><line x1="62.0" y1="128.9" x2="62.0" y2="176.4" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="50.0" y="136.8" width="24.0" height="23.7" rx="2" fill="#F4A6C8"/><line x1="111.5" y1="105.2" x2="111.5" y2="148.7" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="99.5" y="113.1" width="24.0" height="23.7" rx="2" fill="#F4A6C8"/><line x1="161.0" y1="97.3" x2="161.0" y2="144.7" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="149.0" y="113.1" width="24.0" height="23.7" rx="2" fill="#8E7BC4"/><line x1="210.5" y1="125.0" x2="210.5" y2="176.4" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="198.5" y="136.8" width="24.0" height="31.6" rx="2" fill="#8E7BC4"/><line x1="260.0" y1="148.7" x2="260.0" y2="192.2" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="248.0" y="156.6" width="24.0" height="11.9" rx="2" fill="#F4A6C8"/><line x1="309.5" y1="109.1" x2="309.5" y2="160.5" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="297.5" y="117.0" width="24.0" height="39.5" rx="2" fill="#F4A6C8"/><line x1="359.0" y1="73.5" x2="359.0" y2="125.0" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="347.0" y="81.5" width="24.0" height="35.6" rx="2" fill="#F4A6C8"/><line x1="408.5" y1="49.8" x2="408.5" y2="93.3" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="396.5" y="57.7" width="24.0" height="23.7" rx="2" fill="#F4A6C8"/><line x1="458.0" y1="41.9" x2="458.0" y2="81.5" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="446.0" y="57.7" width="24.0" height="11.9" rx="2" fill="#8E7BC4"/></g><path d="M260.0 200.2 l-10 16 h20z" fill="#F4A6C8"/><text x="260.0" y="222.0" font-size="13" fill="rgba(245,230,239,.72)" text-anchor="start" font-weight="500"></text><path d="M408.5 42.8 l-10 -16 h20z" fill="#8E7BC4"/><line x1="260.0" y1="164.5" x2="408.5" y2="57.7" stroke="rgba(245,230,239,.6)" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round"/></g><g data-z="res"><text x="20.0" y="262.0" font-size="27" fill="#F4A6C8" text-anchor="start" font-weight="750">+$148</text><text x="500.0" y="260.0" font-size="15" fill="rgba(245,230,239,.72)" text-anchor="end" font-weight="500">2 MNQ, 11 min</text></g><g data-z="setup"><text x="20.0" y="296.0" font-size="13.5" fill="rgba(245,230,239,.46)" text-anchor="start" font-weight="600">Setup</text><rect x="20.0" y="305.0" width="150.0" height="36.0" rx="11" fill="rgba(255,255,255,.05)"/><text x="34.0" y="329.0" font-size="16" fill="#F5E6EF" text-anchor="start" font-weight="620">Absorption</text></g><g data-z="emo"><text x="185.0" y="296.0" font-size="13.5" fill="rgba(245,230,239,.46)" text-anchor="start" font-weight="600">Emotion</text><rect x="185.0" y="305.0" width="150.0" height="36.0" rx="11" fill="rgba(255,255,255,.05)"/><text x="199.0" y="329.0" font-size="16" fill="#F5E6EF" text-anchor="start" font-weight="620">Calm</text></g><g data-z="plan"><text x="350.0" y="296.0" font-size="13.5" fill="rgba(245,230,239,.46)" text-anchor="start" font-weight="600">Plan followed</text><rect x="350.0" y="305.0" width="150.0" height="36.0" rx="11" fill="rgba(244,166,200,.16)"/><text x="364.0" y="329.0" font-size="16" fill="#F4A6C8" text-anchor="start" font-weight="620">Yes</text></g><g data-z="note"><text x="20.0" y="372.0" font-size="13.5" fill="rgba(245,230,239,.46)" text-anchor="start" font-weight="600">Note</text><rect x="20.0" y="381.0" width="480.0" height="36.0" rx="11" fill="rgba(255,255,255,.05)"/><text x="34.0" y="405.0" font-size="16" fill="#F5E6EF" text-anchor="start" font-weight="620">Out a bit early, CVD was still rising.</text></g></svg><figcaption>Example, drawn for this page.</figcaption></figure>
+    </div>
+    <div class="wrap"><h2 class="vh">What an entry contains</h2><ol class="fo-termes" style="--c:5" data-termes><li><button type="button" data-t="capt" aria-pressed="false">The screenshot</button><p>Taken automatically two seconds after execution, with your chart as it was.</p></li><li><button type="button" data-t="res" aria-pressed="false">The result</button><p>Profit or loss, size and duration, nothing to copy out.</p></li><li><button type="button" data-t="setup" aria-pressed="false">The setup</button><p>You pick from your own list, with your own rules.</p></li><li><button type="button" data-t="emo" aria-pressed="false">Emotion and plan</button><p>Calm, stress, revenge. Plan followed or not. Two clicks.</p></li><li><button type="button" data-t="note" aria-pressed="false">The note</button><p>One sentence is enough. It pays off when you review your week.</p></li></ol></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-dans">
+    <div class="wrap">
+      <div class="head"><h2 id="t-dans" data-split>Your month,<br>on one page.</h2></div>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="../assets/f-journal-en-m.webp?v=29" width="1138" height="1038"><img src="../assets/f-journal-en.webp?v=29" width="2240" height="1260" loading="lazy" alt="Omegga: journal dashboard with monthly curve, calendar and statistics"></picture><figcaption>A real Omegga screenshot, with made-up trades.</figcaption></figure>
+      <ul class="fo-liste"><li><h3>The calendar</h3><p>Each day with its result. One click opens it, trade by trade.</p><p class="tags"><span>All plans</span></p></li><li><h3>Real statistics</h3><p>Win rate, profit factor, average win, average loss, streaks, duration, fees.</p><p class="tags"><span>All plans</span></p></li><li><h3>Your mistakes, counted</h3><p>Entered too early, moved the stop, one trade too many: tick them, and the journal shows what costs you most.</p><p class="tags"><span>All plans</span></p></li><li><h3>On the website too</h3><p>Your journal follows you in <a href="../compte.html?lang=en">your omegga.app account</a>, on your phone. Only you can see it, unless you share a link.</p><p class="tags"><span>All plans</span></p></li><li><h3>Your data, yours to export</h3><p>As CSV for a spreadsheet, or as Markdown with the screenshots for your notes.</p><p class="tags"><span>All plans</span></p></li><li><h3>No account number</h3><p>It is never sent, and never shown on what you share.</p><p class="tags"><span>All plans</span></p></li></ul>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-pc">
+    <div class="wrap fo-appr"><h2 id="t-pc" data-split>On PC<br>and on Mac.</h2><div class="rv"><p>On Windows, the journal follows your live account and the demo account. On Mac, Omegga does not read MotiveWave executions yet, so the journal follows the demo account.</p><p class="fo-inst"><a class="more" href="install.html">Install on Windows<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="more" href="install-mac.html">Install on Mac<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-q">
+    <div class="wrap">
+      <div class="head"><h2 id="t-q" data-split>Common<br>questions.</h2></div>
+      <div class="faq rv"><details open><summary>Do I have to import a file?</summary><p>No. Omegga reads your executions from Quantower while you trade.</p></details><details><summary>Does it work with a prop firm account?</summary><p>Yes, with any account connected through Rithmic, such as Lucid Trading accounts.</p></details><details><summary>Can anyone see my trades?</summary><p>No. They sit in your account, visible to you alone. You can switch off syncing in the settings and keep everything on your PC.</p></details><details><summary>What if I copy to several accounts?</summary><p>A copied trade counts once, so your number of trades stays right.</p></details></div>
+    </div>
+  </section>
+
+  <section class="blk" id="autres" aria-labelledby="t-au">
+    <div class="wrap">
+      <h2 id="t-au" class="fo-h">See also</h2>
+      <ul class="fo-autres rv"><li><a href="trade-copier.html">Trade copier<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-flow-prop-firm.html">Omegga for prop firms<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="market-replay.html">Market replay<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="footprint-charts.html">Footprint charts<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="cumulative-delta.html">Delta and CVD<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="quantower-order-flow.html">Order flow with Quantower<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-flow-software.html">Choosing your software<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="features.html">All features<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="t-end">
+    <svg class="omega draw" viewBox="10 11 44 40" aria-hidden="true"><path pathLength="1" d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00"/></svg>
+    <h2 class="big" id="t-end" data-split>Look back,<br>get better.</h2>
+    <p class="rv" style="--d:.25s">On monthly plans, you get 48 hours to try it without paying anything.</p>
+    <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="pricing.html" data-magnet>Choose my plan</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="sig">A reading, not a signal.</p>
+    <p>Written by the Omegga team, updated December 22, 2026.</p>
+    <p>Omegga, also known as Omegga Terminal or Omegga Order Flow, is an analysis and execution tool, not a signal service and not investment advice. Futures trading carries a high risk of loss, which can exceed what you put in. Omegga is not affiliated with CME Group, Quantower, MotiveWave, Rithmic or Lucid Trading.</p>
+    <nav aria-label="Links"><a href="features.html" aria-current="page">Features</a><a href="pricing.html">Pricing</a><a href="install.html">Install</a><a href="faq.html">FAQ</a><a href="../boutique.html?lang=en">Store</a><a href="../compte.html?lang=en">My account</a><a href="../conditions.html">Terms of sale (French)</a><a href="../mentions.html">Legal notice and privacy (French)</a><a href="../partenaires.html">Partners</a><a href="https://discord.gg/zVJuSdCjSG" rel="noopener">Contact (Discord)</a><a class="lg" href="../journal-de-trading.html" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68f79ba4635f4ddaae99e9f8b3468d78"}'></script>
+</body>
+</html>

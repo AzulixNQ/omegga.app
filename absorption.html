@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Absorption en order flow : l&#x27;indicateur d&#x27;Omegga Terminal</title>
+<meta name="description" content="Omegga repère l&#x27;absorption sur le NQ, l&#x27;ES et l&#x27;or : un prix extrême frappé par de gros volumes, qui tient, puis repart. La marque n&#x27;apparaît qu&#x27;une fois confirmée.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omegga">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Absorption en order flow : l&#x27;indicateur d&#x27;Omegga Terminal">
+<meta property="og:description" content="Omegga repère l&#x27;absorption sur le NQ, l&#x27;ES et l&#x27;or : un prix extrême frappé par de gros volumes, qui tient, puis repart. La marque n&#x27;apparaît qu&#x27;une fois confirmée.">
+<meta property="og:image" content="https://omegga.app/assets/apercu-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omegga.app/absorption.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://omegga.app/absorption.html">
+<link rel="alternate" hreflang="fr" href="https://omegga.app/absorption.html">
+<link rel="alternate" hreflang="en" href="https://omegga.app/en/absorption.html">
+<link rel="alternate" hreflang="x-default" href="https://omegga.app/en/absorption.html">
+<link rel="icon" type="image/svg+xml" href="assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
+<link rel="apple-touch-icon" href="assets/omegga-180.png">
+<link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=29">
+<link rel="stylesheet" href="assets/verre.css?v=29">
+<link rel="stylesheet" href="assets/fonction.css?v=29">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/zVJuSdCjSG"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/"},{"@type":"ListItem","position":2,"name":"Fonctions","item":"https://omegga.app/fonctions.html"},{"@type":"ListItem","position":3,"name":"Absorption","item":"https://omegga.app/absorption.html"}]},{"@type":"WebPage","@id":"https://omegga.app/absorption.html","url":"https://omegga.app/absorption.html","name":"Absorption en order flow : l'indicateur d'Omegga Terminal","description":"Omegga repère l'absorption sur le NQ, l'ES et l'or : un prix extrême frappé par de gros volumes, qui tient, puis repart. La marque n'apparaît qu'une fois confirmée.","inLanguage":"fr","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Absorption et iceberg, quelle différence ?","acceptedAnswer":{"@type":"Answer","text":"Un iceberg est un ordre dont on ne voit qu'une petite partie. Une absorption est un résultat : beaucoup de volume a frappé un prix extrême et il a tenu, quel que soit l'ordre en face."}},{"@type":"Question","name":"Pourquoi la marque arrive après le creux ?","acceptedAnswer":{"@type":"Answer","text":"Parce qu’elle attend la confirmation du prix. Une marque posée trop tôt serait fausse chaque fois que le niveau casse."}},{"@type":"Question","name":"Ça marche sur l’ES et l’or ?","acceptedAnswer":{"@type":"Answer","text":"Oui. L'habitude de volume est calculée pour chaque marché."}},{"@type":"Question","name":"Et sur Mac ?","acceptedAnswer":{"@type":"Answer","text":"Oui, avec MotiveWave : le calcul est le même."}}]}]}</script>
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="assets/flux.js?v=29" defer></script>
+<script src="assets/fx.js?v=29" defer></script>
+<script src="assets/fonction.js?v=29" defer></script>
+<script src="assets/verre.js?v=29" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<canvas class="flux" data-flux=".45" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, accueil"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C88D6"/><stop offset=".5" stop-color="#F4A6C8"/><stop offset="1" stop-color="#FBE6F0"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a class="lg" href="en/absorption.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
+    <a class="btn btn-buy btn-sm" href="./#formules">Essayer 48 h</a>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav aria-label="Menu du téléphone"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="telecharger.html">Télécharger</a><a class="lg" href="en/absorption.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav></details>
+  </div>
+</header>
+
+<main id="contenu" class="fo fo-fr fo-k-absorption">
+  <section class="fo-hero">
+    <div class="wrap fo-top">
+      <div class="fo-txt">
+        <h1 data-split>Absorption&nbsp;:<br>ça tape,<br>ça tient.</h1>
+        <p class="lede rv" style="--d:.25s">Des ordres agressifs frappent un prix extrême, encore et encore, et il ne cède pas. Quelqu'un en face prend tout. Omegga cherche ces moments et ne les montre qu'une fois confirmés par le prix.</p>
+        <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="./#formules" data-magnet>Essayer 48 h gratuitement</a></div>
+        <p class="fo-prix rv" style="--d:.42s">À partir de la formule Pro, à 39,99&nbsp;€ par mois.</p>
+      </div>
+      <figure class="fig glass" data-fig><svg viewBox="0 0 520 430" role="img" aria-label="Les vendeurs frappent trois fois le même prix, il tient, puis le prix repart"><g data-z="prix conf"><g><line x1="42.0" y1="44.7" x2="42.0" y2="100.8" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="31.5" y="63.4" width="21.0" height="28.1" rx="2" fill="#8E7BC4"/><line x1="82.0" y1="77.4" x2="82.0" y2="138.2" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="71.5" y="91.5" width="21.0" height="37.4" rx="2" fill="#8E7BC4"/><line x1="122.0" y1="114.8" x2="122.0" y2="189.6" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="111.5" y="128.9" width="21.0" height="51.4" rx="2" fill="#8E7BC4"/><line x1="162.0" y1="166.3" x2="162.0" y2="241.1" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="151.5" y="180.3" width="21.0" height="51.4" rx="2" fill="#8E7BC4"/><line x1="202.0" y1="213.0" x2="202.0" y2="287.8" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="191.5" y="231.7" width="21.0" height="42.1" rx="2" fill="#8E7BC4"/><line x1="242.0" y1="245.8" x2="242.0" y2="315.9" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="231.5" y="273.8" width="21.0" height="23.4" rx="2" fill="#8E7BC4"/><line x1="282.0" y1="255.1" x2="282.0" y2="315.9" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="271.5" y="269.1" width="21.0" height="28.1" rx="2" fill="#F4A6C8"/><line x1="322.0" y1="259.8" x2="322.0" y2="315.9" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="311.5" y="269.1" width="21.0" height="32.7" rx="2" fill="#8E7BC4"/></g></g><g data-z="conf"><g><line x1="362.0" y1="222.4" x2="362.0" y2="311.2" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="351.5" y="231.7" width="21.0" height="70.1" rx="2" fill="#F4A6C8"/><line x1="402.0" y1="161.6" x2="402.0" y2="241.1" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="391.5" y="175.6" width="21.0" height="56.1" rx="2" fill="#F4A6C8"/><line x1="442.0" y1="119.5" x2="442.0" y2="189.6" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="431.5" y="133.5" width="21.0" height="42.1" rx="2" fill="#F4A6C8"/><line x1="482.0" y1="100.8" x2="482.0" y2="156.9" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="471.5" y="114.8" width="21.0" height="18.7" rx="2" fill="#F4A6C8"/></g></g><g data-z="niv"><line x1="202.0" y1="315.9" x2="506.0" y2="315.9" stroke="#FFD166" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><text x="506.0" y="339.9" font-size="15" fill="#FFD166" text-anchor="end" font-weight="650">28 040,00</text></g><g data-z="vend"><circle cx="242.0" cy="315.9" r="21.0" fill="#8E7BC4" opacity="0.5" stroke="#D9CEFA" stroke-width="1.6"/><text x="242.0" y="321.4" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">118</text></g><g data-z="vend"><circle cx="282.0" cy="315.9" r="16.0" fill="#8E7BC4" opacity="0.5" stroke="#D9CEFA" stroke-width="1.6"/><text x="282.0" y="321.4" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">74</text></g><g data-z="vend"><circle cx="322.0" cy="315.9" r="24.0" fill="#8E7BC4" opacity="0.5" stroke="#D9CEFA" stroke-width="1.6"/><text x="322.0" y="321.4" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">143</text></g><g data-z="marque"><path d="M324.0 349.9 l11 13 -11 13 -11 -13z" fill="#F4A6C8"/><text x="324.0" y="397.9" font-size="15.5" fill="#F5E6EF" text-anchor="middle" font-weight="700">Absorption</text></g><g data-z="conf"><polyline points="386.0,307.9 386.0,231.7" fill="none" stroke="#F5E6EF" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M386.0 227.7 l-6 9 h12z" fill="#F5E6EF"/></g></svg><figcaption>Un exemple, dessiné pour cette page.</figcaption></figure>
+    </div>
+    <div class="wrap"><h2 class="vh">Reconnaître une absorption</h2><ol class="fo-termes" style="--c:5" data-termes><li><button type="button" data-t="niv" aria-pressed="false">Un prix extrême</button><p>Le plus bas ou le plus haut du moment, atteint après une vraie jambe.</p></li><li><button type="button" data-t="vend" aria-pressed="false">Du volume qui frappe</button><p>118, 74, puis 143 contrats vendus au marché, tous au même prix.</p></li><li><button type="button" data-t="prix" aria-pressed="false">Un prix qui tient</button><p>Malgré ces ventes, aucune bougie ne passe en dessous.</p></li><li><button type="button" data-t="conf" aria-pressed="false">Le prix repart</button><p>Il s'éloigne du niveau sans l'avoir cassé. C'est la confirmation.</p></li><li><button type="button" data-t="marque" aria-pressed="false">La marque</button><p>Elle arrive à ce moment-là, au prix exact où les vendeurs ont été absorbés.</p></li></ol></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-dans">
+    <div class="wrap">
+      <div class="head"><h2 id="t-dans" data-split>Marquée sur<br>le graphique.</h2></div>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="assets/f-absorption-fr-m.webp?v=29" width="1138" height="1038"><img src="assets/f-absorption-fr.webp?v=29" width="2240" height="1260" loading="lazy" alt="Omegga : une absorption confirmée sur un creux du NQ, en 1 minute"></picture><figcaption>Une vraie capture d'Omegga, avec des données de démonstration.</figcaption></figure>
+      <ul class="fo-liste"><li><h3>Confirmée, ou rien</h3><p>Au moment où le volume frappe, rien ne dit si le niveau va tenir. Omegga attend que le prix s'éloigne pour montrer la marque.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Forte ou non</h3><p>Un contour en plus quand elle arrive au bout d'une jambe d'au moins 20 points sur le NQ.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Tenue ou cassée</h3><p>L'état se met à jour après coup : tu vois celles qui ont tenu et celles que le prix a fini par casser.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Tes réglages</h3><p>Volume minimum, durée, distance de confirmation, creux et sommets séparés : tout se change.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Une alerte près de tes niveaux</h3><p>Omegga peut te prévenir quand une absorption se forme près d'un niveau, d'une VWAP ou d'un trait que tu as dessiné.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Le CVD en appui</h3><p>Une étiquette le signale quand le <a href="delta-cvd.html">CVD</a> fait un nouvel extrême pendant que le prix tient.</p><p class="tags"><span class="pro">Pro</span></p></li></ul>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-plus">
+    <div class="wrap fo-appr"><h2 id="t-plus" data-split>Rare,<br>et c’est voulu.</h2><div class="rv"><p>Avec les réglages d'origine, il y en a eu environ 1,3 par jour sur les 43 séances du NQ que nous avons relues, et certains jours aucune. Une absorption se lit avec le niveau et le contexte. Ce n'est pas un signal.</p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-appr">
+    <div class="wrap fo-appr"><h2 id="t-appr" data-split>Apprendre<br>à la lire.</h2><div class="rv"><p>Omegga montre, il ne dit pas quoi en faire. Le parcours Order flow de Noweiz Academy, donné par Nojah, apprend à lire le carnet, le footprint, l'absorption, le profil de volume et la VWAP.</p><a class="more" href="https://academy.noweiz.com/" rel="noopener">Voir Noweiz Academy<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-q">
+    <div class="wrap">
+      <div class="head"><h2 id="t-q" data-split>Questions<br>fréquentes.</h2></div>
+      <div class="faq rv"><details open><summary>Absorption et iceberg, quelle différence ?</summary><p>Un iceberg est un ordre dont on ne voit qu'une petite partie. Une absorption est un résultat : beaucoup de volume a frappé un prix extrême et il a tenu, quel que soit l'ordre en face.</p></details><details><summary>Pourquoi la marque arrive après le creux ?</summary><p>Parce qu’elle attend la confirmation du prix. Une marque posée trop tôt serait fausse chaque fois que le niveau casse.</p></details><details><summary>Ça marche sur l’ES et l’or ?</summary><p>Oui. L'habitude de volume est calculée pour chaque marché.</p></details><details><summary>Et sur Mac ?</summary><p>Oui, avec <a href="order-flow-mac.html">MotiveWave</a> : le calcul est le même.</p></details></div>
+    </div>
+  </section>
+
+  <section class="blk" id="autres" aria-labelledby="t-au">
+    <div class="wrap">
+      <h2 id="t-au" class="fo-h">À voir aussi</h2>
+      <ul class="fo-autres rv"><li><a href="delta-cvd.html">Delta et CVD<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="footprint.html">Footprint<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="gros-trades.html">Gros trades et sweeps<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="heatmap.html">Heatmap et icebergs<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="volume-profile.html">Volume profile et TPO<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="dom.html">DOM<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="replay.html">Replay<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="fonctions.html">Toutes les fonctions<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="t-end">
+    <svg class="omega draw" viewBox="10 11 44 40" aria-hidden="true"><path pathLength="1" d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00"/></svg>
+    <h2 class="big" id="t-end" data-split>Vois qui<br>encaisse.</h2>
+    <p class="rv" style="--d:.25s">Au mois, tu as 48 heures pour essayer sans rien payer.</p>
+    <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="./#formules" data-magnet>Choisir ma formule</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="sig">Une lecture, pas un signal.</p>
+    <p>Page écrite par l'équipe Omegga, mise à jour le 22 décembre 2026.</p>
+    <p>Omegga, aussi appelé Omegga Terminal ou Omegga Order Flow, est un outil d'analyse et d'exécution, pas un service de signaux ni un conseil en investissement. Le trading de contrats à terme comporte un risque élevé de perte, qui peut dépasser ta mise. Omegga n'est lié ni au CME, ni à Quantower, ni à MotiveWave, ni à Rithmic, ni à Lucid Trading.</p>
+    <nav aria-label="Liens"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="partenaires.html">Devenir partenaire</a><a href="https://discord.gg/zVJuSdCjSG" rel="noopener">Contact (Discord)</a><a class="lg" href="en/absorption.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68f79ba4635f4ddaae99e9f8b3468d78"}'></script>
+</body>
+</html>
