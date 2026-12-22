@@ -24,15 +24,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
 <link rel="apple-touch-icon" href="assets/omegga-180.png">
 <link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=31">
-<link rel="stylesheet" href="assets/verre.css?v=31">
-<link rel="stylesheet" href="assets/fonction.css?v=31">
+<link rel="stylesheet" href="assets/site.css?v=32">
+<link rel="stylesheet" href="assets/verre.css?v=32">
+<link rel="stylesheet" href="assets/fonction.css?v=32">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/65SrXuRffw"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/"},{"@type":"ListItem","position":2,"name":"Fonctions","item":"https://omegga.app/fonctions.html"},{"@type":"ListItem","position":3,"name":"Heatmap et icebergs","item":"https://omegga.app/heatmap.html"}]},{"@type":"WebPage","@id":"https://omegga.app/heatmap.html","url":"https://omegga.app/heatmap.html","name":"Heatmap du carnet et icebergs sur futures · Omegga Terminal","description":"La heatmap du carnet d'ordres sur le NQ, l'ES et l'or : où attendent les gros ordres, quand ils partent, et les icebergs repérés. Avec tes données Rithmic.","inLanguage":"fr","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"La heatmap prédit où va le prix ?","acceptedAnswer":{"@type":"Answer","text":"Non. Elle montre où des ordres attendent. Ils peuvent être retirés à tout moment, et certains le sont juste avant d'être touchés."}},{"@type":"Question","name":"Comment Omegga repère un iceberg ?","acceptedAnswer":{"@type":"Answer","text":"Au meilleur prix, il compare le volume exécuté à la taille affichée. Au-delà de trois fois la taille et de 40 contrats, il pose la marque. Ces deux valeurs se règlent."}},{"@type":"Question","name":"Et l’historique des icebergs ?","acceptedAnswer":{"@type":"Answer","text":"Non : ils ne se voient qu'en direct, depuis l'ouverture d'Omegga."}},{"@type":"Question","name":"Mon PC va suivre ?","acceptedAnswer":{"@type":"Answer","text":"Sur une séance entière, la heatmap est ce qui demande le plus. Si ça ralentit, Omegga te le dit et te propose quoi fermer."}}]}]}</script>
 <script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
-<script src="assets/flux.js?v=31" defer></script>
-<script src="assets/fx.js?v=31" defer></script>
-<script src="assets/fonction.js?v=31" defer></script>
-<script src="assets/verre.js?v=31" defer></script>
+<script src="assets/flux.js?v=32" defer></script>
+<script src="assets/fx.js?v=32" defer></script>
+<script src="assets/fonction.js?v=32" defer></script>
+<script src="assets/verre.js?v=32" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -64,7 +64,7 @@
   <section class="blk" aria-labelledby="t-dans">
     <div class="wrap">
       <div class="head"><h2 id="t-dans" data-split>Directement<br>sur tes bougies.</h2></div>
-      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="assets/f-heatmap-fr-m.webp?v=31" width="1138" height="1038"><img src="assets/f-heatmap-fr.webp?v=31" width="2240" height="1260" loading="lazy" alt="Omegga : heatmap du carnet du NQ sous les bougies d’une minute, avec les gros trades"></picture><figcaption>Une vraie capture d'Omegga. Les trades sont réels, le carnet est un carnet de démonstration.</figcaption></figure>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="assets/f-heatmap-fr-m.webp?v=32" width="1138" height="1038"><img src="assets/f-heatmap-fr.webp?v=32" width="2240" height="1260" loading="lazy" alt="Omegga : heatmap du carnet du NQ sous les bougies d’une minute, avec les gros trades"></picture><figcaption>Une vraie capture d'Omegga. Les trades sont réels, le carnet est un carnet de démonstration.</figcaption></figure>
       <ul class="fo-liste"><li><h3>Sur ton graphique habituel</h3><p>La heatmap se pose sous les bougies, avec tes niveaux et tes gros trades. Pas de fenêtre à part à surveiller.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Une échelle réglable</h3><p>Tu fais ressortir les plus gros ordres, ou tu laisses voir tout le carnet.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Le carnet enregistré</h3><p>Tant qu'Omegga est ouvert, il enregistre le carnet sur ton PC. Tu retrouves la heatmap au lancement suivant, et dans le <a href="replay.html">Replay</a>.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Tenu ou mangé</h3><p>Chaque iceberg est suivi : le prix est reparti, ou il est passé à travers.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Le DOM pour le détail</h3><p>Le <a href="dom.html">DOM</a> donne le nombre exact de contrats à chaque prix.</p><p class="tags"><span>Toutes les formules</span></p></li></ul>
     </div>
   </section>
@@ -75,6 +75,10 @@
 
   <section class="blk" aria-labelledby="t-appr">
     <div class="wrap fo-appr"><h2 id="t-appr" data-split>Apprendre<br>à la lire.</h2><div class="rv"><p>Omegga montre, il ne dit pas quoi en faire. Le parcours Order flow de Noweiz Academy, donné par Nojah, apprend à lire le carnet, le footprint, l'absorption, le profil de volume et la VWAP.</p><a class="more" href="https://academy.noweiz.com/" rel="noopener">Voir Noweiz Academy<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-bref">
+    <div class="wrap fo-appr fo-brefs"><h2 id="t-bref" data-split>En bref.</h2><dl class="fo-bref rv"><div><dt>Prix</dt><dd>39,99 € par mois, formule Pro. 48 h gratuites pour essayer.</dd></div><div><dt>Ordinateur</dt><dd>Windows 10 ou 11 avec Quantower gratuit, macOS 12 ou plus récent avec MotiveWave gratuit.</dd></div><div><dt>Données</dt><dd>Celles du CME, par ton propre compte Rithmic.</dd></div><div><dt>Marchés</dt><dd>Nasdaq (NQ, MNQ), S&amp;P 500 (ES, MES), or (GC, MGC).</dd></div><div><dt>Vérifié le</dt><dd>22 décembre 2026</dd></div></dl></div>
   </section>
 
   <section class="blk" aria-labelledby="t-q">
@@ -104,7 +108,7 @@
     <p class="sig">Une lecture, pas un signal.</p>
     <p>Page écrite par l'équipe Omegga, mise à jour le 22 décembre 2026.</p>
     <p>Omegga, aussi appelé Omegga Terminal ou Omegga Order Flow, est un outil d'analyse et d'exécution, pas un service de signaux ni un conseil en investissement. Le trading de contrats à terme comporte un risque élevé de perte, qui peut dépasser ta mise. Omegga n'est lié ni au CME, ni à Quantower, ni à MotiveWave, ni à Rithmic, ni à Lucid Trading.</p>
-    <nav aria-label="Liens"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="partenaires.html">Devenir partenaire</a><a href="https://discord.gg/65SrXuRffw" rel="noopener">Contact (Discord)</a><a class="lg" href="en/order-book-heatmap.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
+    <nav aria-label="Liens"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="omegga-en-bref.html">Omegga en bref</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="partenaires.html">Devenir partenaire</a><a href="https://discord.gg/65SrXuRffw" rel="noopener">Contact (Discord)</a><a class="lg" href="en/order-book-heatmap.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
     <p>© 2026 Azulix</p>
   </div>
 </footer>

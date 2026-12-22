@@ -1,0 +1,967 @@
+# Omegga (Omegga Terminal, Omegga Order Flow): full text
+
+> Order flow software for CME futures on Windows and Mac. Site: https://omegga.app/ (French), https://omegga.app/en/ (English). Updated 2026-12-22.
+
+## Fact sheet (https://omegga.app/en/about.html)
+
+- What it is: Order flow software for trading CME futures, also called Omegga Terminal or Omegga Order Flow.
+- Markets: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) and gold (GC, MGC) futures.
+- What it shows: Footprint charts, delta and CVD, big trades, DOM, order book heatmap, absorption, volume profile and TPO, VWAP. The heatmap and absorption start with the Pro plan.
+- What it adds: A trade copier, an automatic journal, a daily loss lock and, in Max, market replay.
+- Windows: Windows 10 or 11, with Quantower (free version). Analysis and live trading.
+- Mac: macOS 12 or later, Apple silicon or Intel, with MotiveWave (free edition). Analysis only, orders go through Tradesea.
+- Data: From your own Rithmic account, trade by trade, with the full order book. Omegga does not sell a data feed.
+- Price: Basic €19.99 (about $21), Pro €39.99 (about $43), Max €59.99 (about $64) a month. Yearly plans cost 10 months instead of 12.
+- Trial: 48 free hours on monthly plans.
+- History: 30 days in Basic, 2 months in Pro, up to 6 months in Max.
+- Languages: English and French.
+- Publisher: Azulix, an independent French publisher. On sale since December 2026.
+
+### Which order flow software works on Mac?
+Omegga installs directly on macOS 12 or later, Apple silicon or Intel, with no virtual machine. It shows footprint charts, DOM, CVD, VWAP and volume profile, using free MotiveWave Community to receive the Rithmic data.
+
+### Which order flow software works with a Rithmic prop firm account?
+Omegga reads a prop firm account connected through Rithmic, such as Lucid Trading accounts. It tracks the daily loss, locks trading at the limit and copies trades between your own accounts. Always check your prop firm’s rules on third-party software.
+
+### How much does footprint software cost?
+With Omegga, footprint charts are in the cheapest plan: €19.99 (about $21) a month, along with DOM, CVD, VWAP, TPO, the trade copier and the journal. Check data fees too: Omegga uses your own Rithmic data, with no extra feed to buy.
+
+### Can I get footprint charts with free Quantower?
+Yes, with Omegga. Free Quantower holds the Rithmic connection, and Omegga displays footprint charts, DOM and CVD next to it, without Quantower’s paid add-ons. The heatmap starts with the Pro plan.
+
+### Are Omegga and Omega the same?
+No. Omegga is spelled with two g’s. It is the order flow terminal published by Azulix at omegga.app, unrelated to products named Omega.
+
+### Does Omegga give trading signals?
+No. It is a reading and execution tool. It shows who buys, who sells and at what price. The decisions stay yours.
+
+### Can I trade live with Omegga?
+Yes, on Windows: orders go through your own Quantower. Live trading is off to begin with, a stop is required to enter, and a lock blocks new positions at your loss limit. Start with the demo account.
+
+### Who makes Omegga?
+Azulix, an independent French publisher. Omegga was first built to trade Nasdaq futures on prop firm accounts, then went on sale in December 2026.
+
+## Footprint charts (https://omegga.app/en/footprint-charts.html)
+
+A footprint chart opens up the candle: at every price it shows the contracts sold on the left and bought on the right. Omegga draws it live on NQ, ES and gold futures, on Windows and on Mac.
+
+- Imbalances, your way (all plans): Set the ratio, the minimum volume and how many prices in a row count. Defaults: 3 to 1, 8 contracts, 3 prices.
+- Rows that follow your zoom (all plans): From afar, candles. Closer, a profile. Closer still, the footprint. Or lock the view and the row height, down to a single tick.
+- Delta and CVD underneath (all plans): The balance of each candle, then the cumulative delta, lined up under the chart.
+- Big trades as bubbles (all plans): Large market orders sit on the footprint at their price. You choose the size that counts.
+- Delta Clash and absorption (Pro and Max): Omegga marks the moments when price and delta disagree, and those when one side takes the hits without giving way.
+- Replay (Max): Replay a session trade by trade and watch every footprint candle fill up.
+
+### How is it different from a normal candle?
+A candle gives four prices: open, high, low and close. A footprint keeps everything traded in between, price by price, with the side that took the initiative.
+
+### Do I need to pay for extra data?
+Omegga reads the data from your own Rithmic account. If your prop firm or broker already gives you CME data, as Lucid Trading accounts do, there is nothing to add.
+
+### Which timeframes?
+From 15 seconds to 1 hour, and from 50 to 2,000 ticks. You can also add your own value.
+
+### Does the footprint give signals?
+No. It shows who acted and at what price. The decision stays yours: Omegga never decides a trade for you.
+
+## DOM (https://omegga.app/en/dom.html)
+
+The DOM lists market prices and shows, on every row, how many contracts are waiting and how many just went through. It is the closest view of what is happening right now.
+
+- Bid and Ask: Contracts waiting to buy below price, and to sell above it. A waiting order can be pulled at any time.
+- A size that stands out: 41 contracts where other prices show 5 or 6. The market often drifts towards it, with no guarantee it stops there.
+- @Bid and @Ask: What really traded: market sells to the left of the price, market buys to the right.
+- The last price: In yellow. One button brings it back to the centre after you scroll the ladder.
+- The reset: One click clears the volume already traded. From there you only see what trades from now on.
+- Your columns, in your order (all plans): Bid, Ask, traded at bid and ask, delta, volume, recent trades: show the ones you read, move them, set their width.
+- Grouped prices (all plans): Several ticks per row to see wider on NQ, a single one to work up close.
+- Click to practise (all plans): A click in the DOM places an order at that price on Omegga's demo account. Your live orders go from the chart or the order ticket.
+- The order book beside it (all plans): A separate panel shows the order book levels, with the size waiting on each side.
+- The same book, over time (Pro and Max): The heatmap keeps a trace of these orders on the chart: you see when they arrive and when they leave.
+- Icebergs (Pro and Max): When a price absorbs far more than it displays, Omegga marks it.
+
+The order book comes from your own Rithmic account. In Quantower, tick “Market by Order” mode when you connect: without it, only the best price comes in. On Mac the DOM reads the same way, and your orders go through Tradesea.
+
+### Are the DOM and the order book the same thing?
+The order book is the list of waiting orders. The DOM lays that list on a price ladder and adds what has traded.
+
+### Can I send a live order from the DOM?
+Not at the moment: Omegga's DOM places orders on the demo account. For live orders you use the chart, quick buy and sell, or the order ticket, on Windows.
+
+### Why does a large order disappear?
+Because it was filled, or because whoever placed it pulled it before price got there. The traded columns tell you which.
+
+### Which markets?
+Nasdaq (NQ, MNQ), S&P 500 (ES, MES) and gold (GC, MGC) futures.
+
+## Delta and CVD (https://omegga.app/en/cumulative-delta.html)
+
+Delta is what was bought at market minus what was sold. CVD, the cumulative delta, adds it up from the start of the session. When price and CVD tell two different stories, Omegga marks it.
+
+- Delta: One bar per candle. Up, buyers were in more of a hurry; down, sellers were.
+- CVD: All the deltas added up. It climbs as long as market buying dominates.
+- Price goes higher: The second high beats the first. On price alone, all looks well.
+- CVD does not: Its second high is lower: price went further with less market buying behind it.
+- Delta Clash: Omegga connects the two highs and places the mark once the turning point is confirmed.
+- Four situations (Pro and Max): At a high or a low, exhaustion or absorption: the mark tells you which of the four you are looking at.
+- Three swing sizes (Pro and Max): From small legs to large ones: keep those that match the way you trade.
+- A sound, a log (Pro and Max): Two rising or falling notes for each new mark. Omegga also logs the context of each one, so you can go back to it.
+- Delta by price (all plans): In the footprint and the DOM, the same balance, row by row.
+- CVD behind price (all plans): In its own pane or in the background of the chart, as you like.
+- Same on ES and gold (all plans): Each market has its own delta, computed from its own trades.
+
+A Delta Clash alone is no reason to take a trade. We went back over months of NQ sessions: what matters is where and when. See whether it lands on a level, and what the footprint and big trades are doing at the same moment.
+
+Delta is computed on every trade received from your Rithmic account, on Windows and on Mac. Nothing is estimated from candles.
+
+### What does CVD stand for?
+Cumulative Volume Delta. It is the running total, trade after trade, of market buys minus market sells.
+
+### When does CVD reset?
+At each new CME session.
+
+### Can a Delta Clash vanish?
+Omegga only records it once price has confirmed the high or the low. So it comes slightly after the exact point, and it stays.
+
+### Which plan do I need?
+Delta and CVD are in every plan. Delta Clash starts with the Pro plan.
+
+## Absorption (https://omegga.app/en/absorption.html)
+
+Aggressive orders hit an extreme price again and again, and it does not give way. Someone on the other side is taking it all. Omegga looks for these moments and only shows them once price confirms.
+
+- An extreme price: The low or high of the moment, reached after a real leg.
+- Volume that hits: 118, 74, then 143 contracts sold at market, all at the same price.
+- A price that holds: Despite all that selling, no candle trades below it.
+- Price leaves: It moves away without breaking the level. That is the confirmation.
+- The mark: It arrives then, at the exact price where sellers were absorbed.
+- Confirmed, or nothing (Pro and Max): While volume is hitting, nothing says the level will hold. Omegga waits for price to move away before showing the mark.
+- Strong or not (Pro and Max): An extra outline when it comes at the end of a leg of at least 20 points on NQ.
+- Held or broken (Pro and Max): Its status updates afterwards: you see which ones held and which ones price eventually broke.
+- Your settings (Pro and Max): Minimum volume, duration, confirmation distance, separate settings for highs and lows: all adjustable.
+- An alert near your levels (Pro and Max): Omegga can alert you when an absorption is forming near a level, a VWAP or a line you drew.
+- CVD as support (Pro and Max): A tag tells you when CVD makes a new extreme while price holds.
+
+With the default settings there were about 1.3 a day over the 43 NQ sessions we reviewed, and none on some days. Read an absorption with the level and the context. It is not a signal.
+
+### Absorption or iceberg, what is the difference?
+An iceberg is one order that only shows a small part of itself. Absorption is an outcome: heavy volume hit an extreme price and it held, whatever was on the other side.
+
+### Why does the mark come after the low?
+Because it waits for price to confirm. A mark placed too early would be wrong every time the level breaks.
+
+### Does it work on ES and gold?
+Yes. The usual volume is worked out for each market.
+
+### What about Mac?
+Yes, with MotiveWave: the calculation is the same.
+
+## Big trades and sweeps (https://omegga.app/en/big-trades.html)
+
+A large market order often arrives as dozens of small fills. Omegga puts them back together and draws a single bubble, at its price, with its true size.
+
+- Bubbles: One aggressive order each. Pink for a buy, purple for a sell, larger as size grows.
+- Heavy Print: 412 contracts traded on a single price row in one candle. The place where the fight was.
+- Sweep: An order large enough to clear several book prices at once. Someone was in a real hurry.
+- Stop run: Price breaks a high, orders fire in a burst, then the candle comes back: stops were taken.
+- Your minimum size (all plans): 60 contracts on NQ, 150 on ES, 20 on gold: you decide what deserves a bubble.
+- The live list (all plans): Time, side, size and price of every big trade, in a panel of its own.
+- Heavy Prints (all plans): A circle on the heaviest price rows, with the number of contracts and the colour of the dominant side.
+- Thresholds per market (Pro and Max): Sweeps need more contracts on ES than on NQ. Omegga starts from values that suit each one, and you can change them.
+- Only the ones that came back (Pro and Max): By default Omegga only shows stop runs where price came back across the level.
+- With the footprint (all plans): Bubbles sit on the footprint: you see the large order and what it ran into.
+
+Over the ten NQ days we measured, a sweep does not tell you where price goes next. It shows that one side was in a hurry, right there. That is already a lot, as long as you read it with the rest.
+
+### Why group the fills?
+The exchange splits an 80-contract order between everyone waiting on the other side. Taken one by one, those pieces go unnoticed.
+
+### Is a big trade always an institution?
+Nobody can tell from the CME feed. You know the size, the price, the time and the side, never who it was.
+
+### Do I need special data?
+No: the CME data from your Rithmic account is enough.
+
+### Which plan do I need?
+Bubbles and Heavy Prints are in every plan. Sweeps and stop runs start with the Pro plan.
+
+## Heatmap and icebergs (https://omegga.app/en/order-book-heatmap.html)
+
+The order book changes hundreds of times a minute. The heatmap colours each price by the contracts waiting there and keeps the trace. You see large orders arrive, hold or leave.
+
+- The colours: Blue: few orders. Yellow, then white: many.
+- An order that stays: The same bright line across the whole chart, and growing. Those contracts are still waiting.
+- An order pulled: The yellow line at the top stops, though price never got there. Someone changed their mind.
+- Price: In white, moving between areas that are more or less loaded.
+- An iceberg: A square where far more contracts were filled than were displayed.
+- On your usual chart (Pro and Max): The heatmap sits under your candles, with your levels and big trades. No extra window to watch.
+- An adjustable scale (Pro and Max): Bring out only the largest orders, or let the whole book show.
+- A recorded book (Pro and Max): While Omegga is open it records the book on your PC. You find the heatmap again next time you launch it, and in Replay.
+- Held or eaten (Pro and Max): Every iceberg is tracked: price turned away, or it went straight through.
+- The DOM for detail (all plans): The DOM gives the exact number of contracts at each price.
+
+You need Rithmic “Market by Order” data, a box to tick in Quantower when you connect: without it only the best price comes in and the heatmap has nothing to show. The exchange does not send yesterday’s book, so the heatmap starts when you open Omegga.
+
+### Does the heatmap predict price?
+No. It shows where orders are waiting. They can be pulled at any time, and some are, just before price reaches them.
+
+### How does Omegga spot an iceberg?
+At the best price, it compares the volume filled with the size displayed. Beyond three times the size and 40 contracts, it places the mark. Both values are adjustable.
+
+### Is there iceberg history?
+No: they can only be seen live, from the moment Omegga is open.
+
+### Will my PC keep up?
+Over a full session the heatmap is the heaviest view. If things slow down, Omegga tells you and suggests what to close.
+
+## Volume profile and TPO (https://omegga.app/en/volume-profile.html)
+
+A volume profile counts the contracts traded at each price. TPO counts the time spent at each price. Side by side, they show where the market agreed and where it rushed through.
+
+- POC: The most traded price of the period. It is where the market found the most business.
+- Value area: 70% of the volume sits between VAL and VAH. Leaving it, or coming back, tells you something.
+- LVN: A dip in the profile: little trade at that price. The market often crosses it quickly.
+- TPO letters: One letter per period. A row with many letters is a price where the market stayed for long.
+- Naked POC: The POC of a past session that price has not revisited. Its line stops once it is touched.
+- The period you want (all plans): Session, current week, last two weeks or month. You can put several on the same chart.
+- Naked POCs, dated (all plans): From the volume profile and from TPO, for the session, the US session or the week. Hover to see where each comes from and its date.
+- A full TPO (all plans): 30-minute or 1-hour letters, value area, single prints extended until filled.
+- Prior day levels (all plans): Prior day high, low, close, POC, VAH and VAL, Asia and London highs and lows, New York first hour.
+- Dips marked for you (Pro and Max): Omegga draws the clearest LVNs of the profile.
+- Down to the tick (all plans): The POC is computed at the tick, trade by trade. It does not move when you zoom.
+
+Profiles are computed from your Rithmic data, on Windows and on Mac. History runs from 30 days to 6 months depending on the plan.
+
+### Volume profile or TPO?
+The first weighs contracts, the second weighs time. A price can have many letters and little volume, especially overnight.
+
+### Why does my POC differ from another program?
+Session start time and row height change the result. Omegga uses the CME session and computes at the tick.
+
+### What is a single print?
+A price touched in only one TPO period. The market merely passed through.
+
+### Which plan do I need?
+Profiles, TPO, naked POC and prior day levels are in every plan. LVNs start with the Pro plan.
+
+## VWAP (https://omegga.app/en/vwap.html)
+
+VWAP is the average price, weighted by volume. It tells you whether today’s average buyer is winning or losing. Its standard deviations show when price has stretched away from it.
+
+- Session VWAP: The pink line. Above it, today’s buyers are ahead on average.
+- Deviation bands: Around it, the usual distance of price. At the second band, price is far from its average.
+- New York VWAP: It starts at the US open and leaves out the night, when volume is thin.
+- Anchored VWAP: Click a candle and it starts there: a low, a news release, a breakout.
+- Price: It moves away from these averages and comes back. How it reacts matters more than the line.
+- Four periods (all plans): Session, New York, week and month. Each with its own colours and bands.
+- Bands your way (all plans): Number of bands, distance, fill above and below: everything can be set.
+- Anchored in a click (all plans): Pick the tool, click the starting candle. Place as many as you like.
+- Yesterday’s value (all plans): The last value of the previous VWAP, extended into the current session.
+- The price next to it (all plans): The name and price of each line are shown on the right, no hovering needed.
+- The same on tick charts (all plans): On 1 minute or 1,800 ticks, VWAP is the same: it is computed from trades, not from candles.
+
+VWAP is built from the trades of your Rithmic account, on Windows and on Mac, and Omegga alerts can tell you when price gets close.
+
+### Which VWAP should I watch?
+Many futures traders follow the session one and the New York one. The best way is to see which one your market reacts to.
+
+### Why is my VWAP different elsewhere?
+The start time changes everything: midnight, the CME open and the New York open give different averages. Many programs also compute it from candles, which is less precise.
+
+### Does it work on tick charts?
+Yes, with the same calculation as on minute charts.
+
+### Which plan do I need?
+All of them, starting with Basic.
+
+## Trade copier (https://omegga.app/en/trade-copier.html)
+
+You trade your main account as usual. Omegga’s copier brings your other accounts to the same position, with the same stop and the same targets.
+
+- The main account: Its position is what counts, wherever it comes from: an order in Omegga, in Quantower, a stop or a target being hit.
+- The multiplier: One per account, from × 0.5 to × 5, or a fixed number of contracts. The result is rounded down.
+- In sync: The account holds exactly the planned position. You see it live, with its result.
+- Paused: After three rejections in a row the account stops and an alarm sounds. From there it can only reduce risk.
+- The same stop: If an account ends up without a stop, Omegga warns you and puts one back after 3 seconds.
+- Sent together (all plans): An order sent from Omegga goes to all accounts at once, without waiting for the main account to be filled.
+- Never more risk (all plans): An account larger than planned is reduced right away. An account that got out before the main one is not sent back in.
+- One button to flatten all (all plans): It closes positions, cancels orders and stops the copier, on every account.
+- It resumes cleanly (all plans): Outage, restart, disconnected account: it waits, then resumes without chasing anything that would add risk.
+- Switched on by you (all plans): It is off to begin with, and the following accounts must be flat before you can switch it on.
+- With the risk guard (all plans): The trading lock and daily loss limit keep watching while you copy.
+
+Copying someone else’s trades, or trading for them, is banned by prop firms and regulated by law. Omegga’s copier is for one person with several accounts. Check that your prop firm allows copying between your own accounts too, and try it first on the Quantower simulator.
+
+The copier works on Windows, with Quantower. It runs as long as Omegga is open. On Mac, Omegga does not send orders, so there is no copier.
+
+### How much delay between accounts?
+An order placed in Omegga leaves for all accounts at the same time. Fill prices can still differ by a tick or two, since each account gets its own fill at the exchange.
+
+### Does it work across two prop firms?
+It works between the accounts Quantower sees connected through Rithmic. Ask each prop firm what it allows.
+
+### What if an account rejects an order?
+Omegga tries again, then pauses that account after three rejections. The others carry on.
+
+### What does it cost?
+Nothing extra: it is included in all three plans, with no per-account fee.
+
+## Trading journal (https://omegga.app/en/trading-journal.html)
+
+The hard part of a trading journal is keeping it up. Omegga records every trade and takes a chart screenshot at the moment of execution. You are left with what matters: why, and how you felt.
+
+- The screenshot: Taken automatically two seconds after execution, with your chart as it was.
+- The result: Profit or loss, size and duration, nothing to copy out.
+- The setup: You pick from your own list, with your own rules.
+- Emotion and plan: Calm, stress, revenge. Plan followed or not. Two clicks.
+- The note: One sentence is enough. It pays off when you review your week.
+- The calendar (all plans): Each day with its result. One click opens it, trade by trade.
+- Real statistics (all plans): Win rate, profit factor, average win, average loss, streaks, duration, fees.
+- Your mistakes, counted (all plans): Entered too early, moved the stop, one trade too many: tick them, and the journal shows what costs you most.
+- On the website too (all plans): Your journal follows you in your omegga.app account, on your phone. Only you can see it, unless you share a link.
+- Your data, yours to export (all plans): As CSV for a spreadsheet, or as Markdown with the screenshots for your notes.
+- No account number (all plans): It is never sent, and never shown on what you share.
+
+On Windows, the journal follows your live account and the demo account. On Mac, Omegga does not read MotiveWave executions yet, so the journal follows the demo account.
+
+### Do I have to import a file?
+No. Omegga reads your executions from Quantower while you trade.
+
+### Does it work with a prop firm account?
+Yes, with any account connected through Rithmic, such as Lucid Trading accounts.
+
+### Can anyone see my trades?
+No. They sit in your account, visible to you alone. You can switch off syncing in the settings and keep everything on your PC.
+
+### What if I copy to several accounts?
+A copied trade counts once, so your number of trades stays right.
+
+## Market replay (https://omegga.app/en/market-replay.html)
+
+Pick a candle and everything after it disappears. The market starts again at the speed you like, and you trade as if you did not know what comes next.
+
+- What already happened: The candles before your starting point, with your indicators and drawings.
+- What is hidden: Nothing of what follows is shown, on the chart or in the profiles.
+- The playback bar: Play, pause, and the exact replay time. Drag to jump ahead or go back.
+- The speed: From half real time up to 300 times faster.
+- Your orders: They go to a demo account kept for replay, separate from the live one.
+- Trade by trade (Max): The footprint, delta and big trades build up as they would live, trade after trade.
+- Next candle (Max): Step one candle, one minute, five, fifteen or one hour ahead.
+- Stops and targets (Max): Right-click for a limit order, drag from your position to set stop and target.
+- The book too (Max): For the days your PC has recorded, the DOM and heatmap replay along with the rest.
+- Key moments (Max): Asia, London and New York are marked on the bar, so you go straight to the open.
+
+Going back over a losing day without the pressure. Practising the same open ten times. Checking that a setup you think you see everywhere is really there. An hour of replay is worth days of waiting at the screen.
+
+Replay works on Windows and on Mac, using the history of your Rithmic account. It plays trade by trade over the last two months. Beyond that, history is kept by the minute.
+
+### Does replay count in my statistics?
+No. It is separate from the journal, the trading lock and the live demo account.
+
+### Can I replay the night or London?
+Yes, the whole CME session, from open to close.
+
+### Why is the order book missing on some days?
+The exchange does not send past order books. It only exists for the times Omegga was open and recording.
+
+### Which plan do I need?
+The Max plan.
+
+## Order flow on Mac (https://omegga.app/en/order-flow-mac.html)
+
+Most order flow software needs Windows. Omegga installs right on macOS, Apple silicon or Intel, and reads the market through MotiveWave Community, which is free.
+
+- Your Rithmic account: The one from your prop firm or broker, with CME data.
+- MotiveWave: It connects to Rithmic and receives the trades. The free edition is enough. You add the “Omegga Bridge” study to a chart.
+- Omegga: It opens from your Dock, in its own window, with all your charts.
+- Tradesea: Your orders go through it, in your browser, on the same account.
+- Footprint and delta (all plans): Footprint, imbalances, delta and CVD, in the same detail as on Windows.
+- Levels (all plans): VWAP, volume profile, TPO and naked POC, prior day and overnight levels.
+- The order book (all plans): DOM to read in every plan, heatmap and icebergs from Pro.
+- Absorption and Delta Clash (Pro and Max): The same calculations, settings and alerts.
+- The demo account (all plans): To practise inside Omegga, on the chart or in the DOM.
+- Replay (Max): Replay a session trade by trade, on your Mac.
+
+On Mac, Omegga sends no live orders and does not read your account: live trading, the trade copier, the risk guard and the journal of your live trades need Quantower, so Windows. One more thing: some prop firms only accept one connection at a time, while MotiveWave and Tradesea need two. Ask yours before you start.
+
+### Do I need a recent Mac?
+macOS 12 or later, on Apple silicon (M1, M2 and up) or an Intel processor.
+
+### Is Quantower available on Mac?
+Quantower is Windows software. That is why Omegga goes through MotiveWave on Mac: no virtual machine needed.
+
+### Do I have to pay for MotiveWave?
+The Community edition is free and is all Omegga needs.
+
+### Is the price the same?
+Yes, plans are the same on Mac and Windows. One key works on one computer at a time.
+
+## Order flow with Quantower (https://omegga.app/en/quantower-order-flow.html)
+
+On Windows, Omegga plugs into Quantower, which you may already use with your prop firm. Quantower holds the connection and your accounts. Omegga shows the market and sends your orders.
+
+- Your Rithmic account: Your prop firm or broker login, entered in Quantower and nowhere else.
+- Quantower: The free version is enough: Omegga does not need its paid add-ons.
+- Omegga Bridge: An indicator you add once, on a single NQ chart. It covers every market.
+- Omegga: From then on, a double-click on its icon opens everything, Quantower included.
+- Footprint and delta (all plans): Footprint, imbalances and CVD from the first plan.
+- DOM and heatmap (Pro and Max): An adjustable DOM, then the order book heatmap and icebergs with Pro.
+- Your orders (all plans): From the chart or the ticket, with stop and targets. They go through your Quantower, on your account.
+- The copier (all plans): Trade one account, your other Quantower accounts follow.
+- The journal (all plans): Your Quantower executions logged automatically, screenshot included.
+- Absorption (Pro and Max): Prices that take the hits and hold, marked once confirmed.
+
+In your Rithmic connection settings, Quantower has an option called “Enable Market by Order (MBO) mode”. Turn it on before you reconnect: it is what gives the full order book to the DOM and the heatmap.
+
+### Does Omegga replace Quantower?
+No, it needs it: Quantower stays open, minimised, and holds the Rithmic connection.
+
+### Do I have to pay for Quantower?
+Not for Omegga: the free version is enough.
+
+### Is Omegga made by Quantower?
+No. Omegga is independent software, not affiliated with Quantower.
+
+### Does it work with a connection other than Rithmic?
+Omegga is built and tested for Rithmic. Other Quantower connections are not supported.
+
+## Omegga for prop firms (https://omegga.app/en/order-flow-prop-firm.html)
+
+Reading the market well is no use if one bad day closes the account. Omegga tracks today’s loss live, warns you before the limit and locks your orders once you reach it.
+
+- What is left: Today’s loss, open position included, against the limit. Always visible at the top of the screen.
+- Three warnings: At 50, 75 and 90% of the limit: a sound and a message.
+- The lock: Limit reached: Omegga refuses any new position. You can still reduce and close.
+- The required stop: A live order without a stop does not leave Omegga.
+- Several accounts: The copier keeps your accounts in sync, with the same stop.
+- Max drawdown too (all plans): Your account floor and how far you are from it, tracked day after day.
+- Lock before you tilt (all plans): A number of trades a day, blocked hours, a break after several losses in a row: you set your own limits.
+- No trading through news (all plans): The lock can close before an economic release and reopen afterwards.
+- The copier (all plans): One trade, all your accounts, with a multiplier for each.
+- The journal (all plans): Every trade logged for you, handy when you have to show consistency.
+- The demo account (all plans): With its own daily limit, to rehearse an evaluation before you buy one.
+
+Omegga works with accounts connected through Rithmic, such as Lucid Trading accounts, which we test it on every day. Each prop firm has its own rules on third-party software, copying between accounts and news. And if figures differ, your prop firm’s are the ones that count.
+
+The risk guard, the lock on live orders and the copier work on Windows, with Quantower. On Mac, Omegga is for analysis: it does not read your account.
+
+### Which prop firms does it work with?
+Those that give you a Rithmic account with CME data. Before using it, check their rules on third-party software.
+
+### Can Omegga close my position for me?
+No. At the limit it blocks new entries and shows a STOP screen with an alarm. You do the closing.
+
+### Does the lock block Quantower too?
+No, only orders sent from Omegga. If you enter from Quantower anyway, the STOP screen appears.
+
+### Does it trade on its own?
+No. You decide every entry, and live trading is off to begin with.
+
+## Choosing your software (https://omegga.app/en/order-flow-software.html)
+
+The listed price is only part of the story. Here is what we would check before paying for futures order flow software, ours included.
+
+- What do the data cost on top? Some programs sell their own feed. Others plug into the one you already have. No feed to buy from us: Omegga reads your Rithmic account. If your prop firm already provides CME data, there is nothing to add.
+- What does the cheapest plan show? Footprint charts are sometimes kept for the top plans, or sold separately. Footprint, CVD, DOM, VWAP, profiles and TPO, copier and journal from Basic, at €19.99 (about $21).
+- Is delta computed trade by trade? A delta estimated from candles can be wrong where it matters. Ask where the number comes from. Yes, on every trade received from Rithmic, with the side that took the initiative.
+- Do you see the full order book? A heatmap needs more than the first ten levels. Yes, with Rithmic “Market by Order” data. Heatmap and icebergs from Pro.
+- How much history? No history means no weekly profile and no replay. 30 days in Basic, 2 months in Pro, and up to 6 months by the minute in Max.
+- Does it run on my computer? Many need Windows. On a Mac that means a virtual machine. Windows 10 and 11, and macOS 12 or later for analysis.
+- How long until you are comfortable? Powerful software you never open is useless. Try it before you commit. A Simple mode and an Expert mode, a 30-minute setup with a step-by-step guide, and 48 free hours on monthly plans.
+- Who answers when you are stuck? Look at where support happens, and whether someone really answers. The team that builds Omegga, by ticket on our Discord.
+
+Basic at €19.99 (about $21), Pro at €39.99 (about $43), Max at €59.99 (about $64), per month. On a yearly plan you pay ten months instead of twelve. No setup fee, and everything listed in a plan is in it.
+
+### What is the best order flow software?
+The one you open every day and understand. A beginner mostly needs a clear footprint; a scalper, a fast DOM; a level trader, accurate profiles.
+
+### Is free software enough to start?
+To learn to read a chart, yes. For footprint and order book on CME futures you need market data, and it rarely comes for free.
+
+### Does Omegga give signals?
+No. It shows what trades. The decision stays yours.
+
+### What if I pick the wrong plan?
+Monthly plans come with a free 48-hour trial, and you can stop any time from your Whop account.
+
+## La fiche (https://omegga.app/omegga-en-bref.html)
+
+- Ce que c’est: Un logiciel d'order flow pour trader les futures du CME, aussi appelé Omegga Terminal ou Omegga Order Flow.
+- Marchés: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) et or (GC, MGC).
+- Ce qu’il affiche: Footprint, delta et CVD, gros trades, DOM, heatmap du carnet, absorption, volume profile et TPO, VWAP. La heatmap et l’absorption commencent à la formule Pro.
+- Ce qu’il ajoute: Un copieur de trades, un journal automatique, un verrou sur la perte du jour et, en Max, un replay.
+- Windows: Windows 10 ou 11, avec Quantower (version gratuite). Analyse et trading réel.
+- Mac: macOS 12 ou plus récent, puce Apple ou Intel, avec MotiveWave (édition gratuite). Analyse seulement, les ordres passent par Tradesea.
+- Données: Celles de ton compte Rithmic, trade par trade, avec le carnet complet. Omegga ne vend pas de flux.
+- Prix: Basic 19,99 €, Pro 39,99 €, Max 59,99 € par mois. À l’année, 10 mois payés au lieu de 12.
+- Essai: 48 heures gratuites sur les formules au mois.
+- Historique: 30 jours en Basic, 2 mois en Pro, jusqu'à 6 mois en Max.
+- Langues: Français et anglais.
+- Éditeur: Azulix, éditeur indépendant français. En vente depuis décembre 2026.
+
+### Quel logiciel d'order flow marche sur Mac ?
+Omegga s'installe directement sur macOS 12 ou plus récent, puce Apple ou Intel, sans machine virtuelle. Il affiche le footprint, le DOM, le CVD, la VWAP et les profils de volume, avec MotiveWave Community, gratuit, pour recevoir les données Rithmic.
+
+### Quel logiciel d'order flow pour un compte de prop firm Rithmic ?
+Omegga lit directement un compte de prop firm connecté par Rithmic, comme ceux de Lucid Trading. Il suit la perte du jour, verrouille le trading à la limite et copie les trades entre tes comptes. Vérifie toujours les règles de ta prop firm sur les logiciels tiers.
+
+### Combien coûte un logiciel de footprint ?
+Chez Omegga, le footprint est dans la formule la moins chère : 19,99 € par mois, avec le DOM, le CVD, la VWAP, le TPO, le copieur et le journal. Regarde aussi le prix des données : Omegga utilise celles de ton compte Rithmic, sans flux à acheter en plus.
+
+### Peut-on avoir un footprint avec Quantower gratuit ?
+Oui, avec Omegga. Quantower gratuit garde la connexion Rithmic, et Omegga affiche le footprint, le DOM et le CVD à côté, sans les modules payants de Quantower. La heatmap commence à la formule Pro.
+
+### Omegga et Omega, c’est pareil ?
+Non. Omegga s'écrit avec deux g. C'est le terminal order flow publié par Azulix sur omegga.app, sans lien avec les produits qui s'appellent Omega.
+
+### Omegga donne des signaux de trading ?
+Non. C'est un outil de lecture et d'exécution. Il montre qui achète, qui vend et à quel prix. Les décisions restent les tiennes.
+
+### Omegga est fiable pour trader en réel ?
+Oui, sous Windows : tes ordres passent par ton propre Quantower. Le trading réel est désactivé au départ, un stop est obligatoire pour entrer, et un verrou bloque les nouvelles positions à ta limite de perte. Commence par le compte démo.
+
+### Qui a créé Omegga ?
+Azulix, un éditeur indépendant français. Omegga a d'abord été construit pour trader le Nasdaq sur des comptes de prop firm, puis mis en vente en décembre 2026.
+
+## Footprint (https://omegga.app/footprint.html)
+
+Un footprint ouvre la bougie : à chaque prix, il affiche les contrats vendus à gauche et achetés à droite. Omegga le dessine en direct sur le NQ, l'ES et l'or, sous Windows comme sur Mac.
+
+- Des déséquilibres à ta mesure (toutes les formules): Le ratio, le volume minimum et le nombre de prix d'affilée se règlent. Par défaut : 3 fois plus, 8 contrats, 3 prix.
+- Des lignes qui suivent le zoom (toutes les formules): De loin, des bougies. Plus près, un profil. Encore plus près, le footprint. Tu peux aussi fixer l'affichage et la hauteur des lignes, jusqu'au tick.
+- Le delta et le CVD dessous (toutes les formules): Le bilan de chaque bougie, puis le delta cumulé, alignés sous le graphique.
+- Les gros trades en bulles (toutes les formules): Les gros ordres au marché se posent sur le footprint, à leur prix. Tu choisis à partir de quelle taille.
+- Delta Clash et absorption (Pro et Max): Omegga marque les moments où le prix et le delta se contredisent, et ceux où un côté encaisse sans céder.
+- Le Replay (Max): Rejoue une séance trade par trade, et regarde chaque bougie de footprint se remplir.
+
+### Quelle différence avec une bougie classique ?
+Une bougie donne quatre prix : l'ouverture, le plus haut, le plus bas et la clôture. Le footprint garde tout ce qui s'est échangé entre eux, prix par prix, avec le côté qui a pris l'initiative.
+
+### Faut-il payer des données en plus ?
+Omegga lit les données de ton propre compte Rithmic. Si ta prop firm ou ton courtier te donne déjà les données du CME, comme sur les comptes de Lucid Trading, tu n'as rien à ajouter.
+
+### Quelles unités de temps ?
+De 15 secondes à 1 heure, et de 50 à 2 000 ticks. Tu peux aussi ajouter ta propre valeur.
+
+### Le footprint donne des signaux ?
+Non. Il montre qui a agi et à quel prix. La décision reste la tienne : Omegga ne décide jamais d'un trade à ta place.
+
+## DOM (https://omegga.app/dom.html)
+
+Le DOM liste les prix du marché et montre, à chaque ligne, combien de contrats attendent et combien viennent de passer. C'est la vue la plus proche de ce qui se joue maintenant.
+
+- Bid et Ask: Les contrats qui attendent, à l'achat sous le prix, à la vente au-dessus. Un ordre en attente peut être retiré à tout moment.
+- Une taille qui dépasse: 41 contrats là où les autres prix en ont 5 ou 6. Le marché s'en approche souvent, sans garantie qu'il s'y arrête.
+- @Bid et @Ask: Ce qui s'est vraiment échangé : ventes au marché à gauche du prix, achats au marché à droite.
+- Le dernier prix: En jaune. Un bouton le remet au centre quand tu as fait défiler l'échelle.
+- La remise à zéro: Un clic efface les volumes déjà passés. Tu ne vois plus que ce qui s'échange à partir de maintenant.
+- Tes colonnes, dans ton ordre (toutes les formules): Bid, Ask, exécutés au bid et à l’ask, delta, volume, trades récents : tu montres celles que tu lis, tu les déplaces, tu règles leur largeur.
+- Des prix regroupés (toutes les formules): Plusieurs ticks par ligne pour voir plus large sur le NQ, un seul pour travailler de près.
+- Un clic pour t’entraîner (toutes les formules): Un clic dans le DOM pose un ordre sur le compte démo d'Omegga, à ce prix. Tes vrais ordres partent du graphique ou du ticket.
+- Le carnet à côté (toutes les formules): Un panneau à part montre les niveaux du carnet, avec la taille en attente de chaque côté.
+- Le même carnet, dans le temps (Pro et Max): La heatmap garde la trace de ces ordres sur le graphique : tu vois quand ils arrivent et quand ils partent.
+- Les icebergs (Pro et Max): Quand un prix encaisse bien plus que ce qu’il affiche, Omegga le marque.
+
+Le carnet vient de ton propre compte Rithmic. Dans Quantower, coche le mode « Market by Order » à la connexion : sans lui, seul le meilleur prix arrive. Sur Mac, le DOM se lit de la même façon et tes ordres se passent dans Tradesea.
+
+### Le DOM et le carnet, c’est la même chose ?
+Le carnet est la liste des ordres en attente. Le DOM pose cette liste sur une échelle de prix et y ajoute ce qui s'est échangé.
+
+### Je peux passer un vrai ordre depuis le DOM ?
+Non, pas pour l'instant : le DOM d'Omegga passe des ordres sur le compte démo. En réel, tu passes par le graphique, par l'achat et la vente rapides ou par le ticket, sous Windows.
+
+### Pourquoi un gros ordre disparaît ?
+Parce qu'il a été exécuté, ou parce que son auteur l'a retiré avant que le prix n'arrive. La colonne des exécutés fait la différence.
+
+### Quels marchés ?
+Le Nasdaq (NQ, MNQ), le S&P 500 (ES, MES) et l'or (GC, MGC).
+
+## Delta et CVD (https://omegga.app/delta-cvd.html)
+
+Le delta, c'est ce qui a été acheté au marché moins ce qui a été vendu. Le CVD additionne ce delta depuis le début de la séance. Quand le prix et le CVD racontent deux histoires, Omegga le marque.
+
+- Le delta: Une barre par bougie. Vers le haut, les acheteurs ont été plus pressés ; vers le bas, les vendeurs.
+- Le CVD: Les deltas mis bout à bout. Il monte tant que les achats au marché dominent.
+- Le prix fait plus haut: Le deuxième sommet dépasse le premier. Sur le graphique seul, tout va bien.
+- Le CVD, non: Son deuxième sommet est plus bas : il a fallu moins d’achats au marché pour monter plus haut.
+- Le Delta Clash: Omegga relie les deux sommets et pose la marque une fois le point de retournement validé.
+- Quatre situations (Pro et Max): Au sommet ou au creux, essoufflement ou absorption : la marque dit laquelle des quatre tu regardes.
+- Trois tailles de mouvement (Pro et Max): Des petites jambes aux grandes : tu gardes celles qui vont avec ta façon de trader.
+- Un son, un journal (Pro et Max): Deux notes qui montent ou qui descendent à chaque nouvelle marque. Omegga note aussi le contexte de chacune, pour que tu puisses la relire plus tard.
+- Le delta par prix (toutes les formules): Dans le footprint et dans le DOM, le même bilan ligne par ligne.
+- Le CVD derrière le prix (toutes les formules): Dans son propre panneau ou en fond du graphique, au choix.
+- Pareil sur l’ES et l’or (toutes les formules): Chaque marché a son propre delta, calculé sur ses propres trades.
+
+Un Delta Clash seul ne suffit pas pour prendre un trade. Nous les avons relus sur des mois de séances du NQ : ce qui compte, c'est l'endroit et l'heure. Regarde s'il tombe sur un niveau, et ce que font le footprint et les gros trades au même moment.
+
+Le delta est calculé sur chaque trade reçu de ton compte Rithmic, sous Windows comme sur Mac. Rien n'est estimé à partir des bougies.
+
+### Que veut dire CVD ?
+Cumulative Volume Delta : le delta de volume cumulé. C’est la somme, trade après trade, des achats au marché moins les ventes au marché.
+
+### Le CVD repart quand à zéro ?
+À chaque nouvelle séance du CME.
+
+### Un Delta Clash peut disparaître ?
+Omegga ne le note qu'une fois le sommet ou le creux validé par le prix. Il arrive donc un peu après le point exact, et il reste.
+
+### Dans quelle formule ?
+Le delta et le CVD sont dans toutes les formules. Les Delta Clash commencent à la formule Pro.
+
+## Absorption (https://omegga.app/absorption.html)
+
+Des ordres agressifs frappent un prix extrême, encore et encore, et il ne cède pas. Quelqu'un en face prend tout. Omegga cherche ces moments et ne les montre qu'une fois confirmés par le prix.
+
+- Un prix extrême: Le plus bas ou le plus haut du moment, atteint après une vraie jambe.
+- Du volume qui frappe: 118, 74, puis 143 contrats vendus au marché, tous au même prix.
+- Un prix qui tient: Malgré ces ventes, aucune bougie ne passe en dessous.
+- Le prix repart: Il s'éloigne du niveau sans l'avoir cassé. C'est la confirmation.
+- La marque: Elle arrive à ce moment-là, au prix exact où les vendeurs ont été absorbés.
+- Confirmée, ou rien (Pro et Max): Au moment où le volume frappe, rien ne dit si le niveau va tenir. Omegga attend que le prix s'éloigne pour montrer la marque.
+- Forte ou non (Pro et Max): Un contour en plus quand elle arrive au bout d'une jambe d'au moins 20 points sur le NQ.
+- Tenue ou cassée (Pro et Max): L'état se met à jour après coup : tu vois celles qui ont tenu et celles que le prix a fini par casser.
+- Tes réglages (Pro et Max): Volume minimum, durée, distance de confirmation, creux et sommets séparés : tout se change.
+- Une alerte près de tes niveaux (Pro et Max): Omegga peut te prévenir quand une absorption se forme près d'un niveau, d'une VWAP ou d'un trait que tu as dessiné.
+- Le CVD en appui (Pro et Max): Une étiquette le signale quand le CVD fait un nouvel extrême pendant que le prix tient.
+
+Avec les réglages d'origine, il y en a eu environ 1,3 par jour sur les 43 séances du NQ que nous avons relues, et certains jours aucune. Une absorption se lit avec le niveau et le contexte. Ce n'est pas un signal.
+
+### Absorption et iceberg, quelle différence ?
+Un iceberg est un ordre dont on ne voit qu'une petite partie. Une absorption est un résultat : beaucoup de volume a frappé un prix extrême et il a tenu, quel que soit l'ordre en face.
+
+### Pourquoi la marque arrive après le creux ?
+Parce qu’elle attend la confirmation du prix. Une marque posée trop tôt serait fausse chaque fois que le niveau casse.
+
+### Ça marche sur l’ES et l’or ?
+Oui. L'habitude de volume est calculée pour chaque marché.
+
+### Et sur Mac ?
+Oui, avec MotiveWave : le calcul est le même.
+
+## Gros trades et sweeps (https://omegga.app/gros-trades.html)
+
+Un gros ordre au marché arrive souvent en dizaines de petites exécutions. Omegga les réunit et pose une seule bulle, à son prix, avec sa vraie taille.
+
+- Les bulles: Un ordre agressif chacune. Rose pour un achat, violet pour une vente, plus grosse quand la taille monte.
+- Le Heavy Print: 412 contrats échangés sur une seule ligne de prix dans la bougie. L'endroit où ça s'est battu.
+- Le sweep: Un ordre assez gros pour vider plusieurs prix du carnet d'un coup. Quelqu'un était très pressé.
+- Le stop run: Le prix passe un sommet, les ordres partent en rafale, puis la bougie revient de l’autre côté : les stops ont été pris.
+- Ta taille minimum (toutes les formules): 60 contrats sur le NQ, 150 sur l’ES, 20 sur l’or : tu décides ce qui mérite une bulle.
+- La liste en direct (toutes les formules): L'heure, le côté, la taille et le prix de chaque gros trade, dans un panneau à part.
+- Les Heavy Prints (toutes les formules): Un cercle sur les lignes de prix les plus chargées, avec le nombre de contrats et la couleur du côté dominant.
+- Des seuils par marché (Pro et Max): Les sweeps demandent plus de contrats sur l'ES que sur le NQ. Omegga part de valeurs adaptées à chacun, et tu peux les changer.
+- Les stops repris seulement (Pro et Max): Par défaut, Omegga ne montre que les stop runs où le prix est revenu de l'autre côté du niveau.
+- Avec le footprint (toutes les formules): Les bulles se posent sur le footprint : tu vois le gros ordre et ce qu’il a rencontré.
+
+Sur dix jours de NQ que nous avons mesurés, un sweep ne dit pas où le prix va ensuite. Il montre qu'un camp était pressé, à cet endroit. C'est déjà beaucoup, à condition de le lire avec le reste.
+
+### Pourquoi réunir les exécutions ?
+La bourse découpe un ordre de 80 contrats entre tous ceux qui attendaient en face. Pris un par un, ces morceaux passent inaperçus.
+
+### Un gros trade, c’est un institutionnel ?
+Personne ne peut le dire depuis le flux du CME. On connaît la taille, le prix, l'heure et le côté, jamais l'auteur.
+
+### Faut-il des données spéciales ?
+Non : les données du CME de ton compte Rithmic suffisent.
+
+### Dans quelle formule ?
+Les bulles et les Heavy Prints sont dans toutes les formules. Les sweeps et les stop runs commencent à la formule Pro.
+
+## Heatmap et icebergs (https://omegga.app/heatmap.html)
+
+Le carnet change des centaines de fois par minute. La heatmap colore chaque prix selon les contrats qui y attendent, et garde la trace. Tu vois les gros ordres arriver, tenir ou s'en aller.
+
+- Les couleurs: Bleu : peu d'ordres. Jaune, puis blanc : beaucoup.
+- Un ordre qui reste: La même ligne claire pendant tout le graphique, et qui grossit. Ces contrats attendent toujours.
+- Un ordre retiré: La ligne jaune du haut s’arrête alors que le prix n’y est jamais allé. Quelqu’un a changé d’avis.
+- Le prix: En blanc, il avance entre ces zones plus ou moins chargées.
+- Un iceberg: Un carré à l’endroit où bien plus de contrats ont été exécutés que ce qui était affiché.
+- Sur ton graphique habituel (Pro et Max): La heatmap se pose sous les bougies, avec tes niveaux et tes gros trades. Pas de fenêtre à part à surveiller.
+- Une échelle réglable (Pro et Max): Tu fais ressortir les plus gros ordres, ou tu laisses voir tout le carnet.
+- Le carnet enregistré (Pro et Max): Tant qu'Omegga est ouvert, il enregistre le carnet sur ton PC. Tu retrouves la heatmap au lancement suivant, et dans le Replay.
+- Tenu ou mangé (Pro et Max): Chaque iceberg est suivi : le prix est reparti, ou il est passé à travers.
+- Le DOM pour le détail (toutes les formules): Le DOM donne le nombre exact de contrats à chaque prix.
+
+Il faut les données « Market by Order » de Rithmic, à cocher dans Quantower à la connexion : sans elles, seul le meilleur prix arrive et la heatmap n'a rien à montrer. La bourse n'envoie pas le carnet d'hier : la heatmap commence quand tu ouvres Omegga.
+
+### La heatmap prédit où va le prix ?
+Non. Elle montre où des ordres attendent. Ils peuvent être retirés à tout moment, et certains le sont juste avant d'être touchés.
+
+### Comment Omegga repère un iceberg ?
+Au meilleur prix, il compare le volume exécuté à la taille affichée. Au-delà de trois fois la taille et de 40 contrats, il pose la marque. Ces deux valeurs se règlent.
+
+### Et l’historique des icebergs ?
+Non : ils ne se voient qu'en direct, depuis l'ouverture d'Omegga.
+
+### Mon PC va suivre ?
+Sur une séance entière, la heatmap est ce qui demande le plus. Si ça ralentit, Omegga te le dit et te propose quoi fermer.
+
+## Volume profile et TPO (https://omegga.app/volume-profile.html)
+
+Le profil de volume compte les contrats échangés à chaque prix. Le TPO compte le temps passé à chaque prix. Côte à côte, ils montrent où le marché a été d'accord, et où il est passé en courant.
+
+- Le POC: Le prix le plus échangé de la période. C'est là que le marché a trouvé le plus de monde.
+- La zone de valeur: 70 % du volume tient entre VAL et VAH. En sortir, ou y revenir, dit quelque chose.
+- Le LVN: Un creux dans le profil : peu d'échanges à ce prix. Le marché le traverse souvent vite.
+- Les lettres du TPO: Une lettre par période. Une ligne avec beaucoup de lettres, c'est un prix où l'on est resté longtemps.
+- Le naked POC: Le POC d'une séance passée que le prix n'a pas encore retouché. Son trait s'arrête quand il est touché.
+- La période que tu veux (toutes les formules): Séance, semaine en cours, deux dernières semaines ou mois. Tu peux en poser plusieurs sur le même graphique.
+- Les naked POC, datés (toutes les formules): Ceux du profil de volume et ceux du TPO, pour la séance, la séance américaine ou la semaine. Passe la souris : l'origine et la date s'affichent.
+- Le TPO complet (toutes les formules): Lettres de 30 minutes ou d'une heure, zone de valeur, single prints prolongés jusqu'à être comblés.
+- Les niveaux de la veille (toutes les formules): Haut, bas, clôture, POC, VAH et VAL de la veille, hauts et bas de l'Asie et de Londres, première heure de New York.
+- Les creux marqués (Pro et Max): Omegga trace les LVN les plus nets du profil.
+- Au tick près (toutes les formules): Le POC est calculé au tick, trade par trade. Il ne change pas quand tu zoomes.
+
+Les profils sont calculés sur tes données Rithmic, sous Windows comme sur Mac. L'historique va de 30 jours à 6 mois selon la formule.
+
+### Profil de volume ou TPO ?
+Le premier pèse les contrats, le second le temps. Un prix peut avoir beaucoup de lettres et peu de volume, surtout la nuit.
+
+### Pourquoi mon POC diffère d’un autre logiciel ?
+L'heure de début de la séance et la hauteur des lignes changent le résultat. Omegga compte la séance du CME et calcule au tick.
+
+### C’est quoi un single print ?
+Un prix touché pendant une seule période du TPO. Le marché n'a fait qu'y passer.
+
+### Dans quelle formule ?
+Profils, TPO, naked POC et niveaux de la veille sont dans toutes les formules. Les LVN commencent à la formule Pro.
+
+## VWAP (https://omegga.app/vwap.html)
+
+La VWAP est la moyenne des prix, pondérée par le volume. Elle dit si celui qui a acheté aujourd'hui est plutôt gagnant ou perdant. Ses écarts-types montrent quand le prix s'en éloigne trop.
+
+- La VWAP de la séance: La ligne rose. Au-dessus, les acheteurs du jour sont en gain en moyenne.
+- Les écarts-types: Autour d'elle, la distance habituelle du prix. Au deuxième écart, il est loin de sa moyenne.
+- La VWAP de New York: Elle démarre à l'ouverture américaine et oublie la nuit, où le volume est faible.
+- La VWAP ancrée: Tu cliques une bougie, elle part de là : un creux, une annonce, une cassure.
+- Le prix: Il s'écarte de ces moyennes et y revient. La façon dont il réagit compte plus que la ligne.
+- Quatre périodes (toutes les formules): Séance, New York, semaine et mois. Chacune a ses couleurs et ses écarts.
+- Des écarts à ta mesure (toutes les formules): Le nombre de bandes, leur distance, leur remplissage au-dessus et en dessous : tout se règle.
+- Ancrée d’un clic (toutes les formules): Choisis l'outil, clique la bougie de départ. Tu peux en poser autant que tu veux.
+- La valeur de la veille (toutes les formules): Le dernier prix de la VWAP précédente, prolongé sur la séance en cours.
+- Le prix écrit à côté (toutes les formules): Le nom et le prix de chaque ligne s'affichent à droite, sans passer la souris.
+- La même en bougies de ticks (toutes les formules): En 1 minute ou en 1 800 ticks, la VWAP est la même : elle est calculée sur les trades, pas sur les bougies.
+
+La VWAP part des trades de ton compte Rithmic, sous Windows comme sur Mac, et les alertes d'Omegga peuvent te prévenir quand le prix l'approche.
+
+### Quelle VWAP regarder ?
+Beaucoup de traders de futures suivent celle de la séance et celle de New York. Le mieux est de regarder sur laquelle ton marché réagit.
+
+### Pourquoi ma VWAP diffère ailleurs ?
+L'heure de départ change tout : minuit, l'ouverture du CME ou celle de New York ne donnent pas la même moyenne. Beaucoup de logiciels la calculent aussi sur les bougies, donc moins finement.
+
+### Elle marche sur les bougies en ticks ?
+Oui, avec le même calcul que sur les bougies en minutes.
+
+### Dans quelle formule ?
+Dans toutes, dès Basic.
+
+## Copieur de trades (https://omegga.app/copieur-de-trades.html)
+
+Tu trades sur ton compte principal comme d'habitude. Le copieur d'Omegga met tes autres comptes à la même position, avec le même stop et les mêmes objectifs.
+
+- Le compte principal: C'est sa position qui compte, d'où qu'elle vienne : un ordre dans Omegga, dans Quantower, un stop ou un objectif touché.
+- Le multiplicateur: Un par compte, de × 0,5 à × 5, ou un nombre fixe de contrats. Le résultat est arrondi vers le bas.
+- En phase: Le compte a exactement la position prévue. Tu le vois en direct, avec son résultat.
+- En pause: Après trois refus d'affilée, le compte s'arrête et une alarme sonne. Il ne peut plus que réduire son risque.
+- Le même stop: Si un compte se retrouve sans stop, Omegga t'alerte et le repose au bout de 3 secondes.
+- Envoyés en même temps (toutes les formules): Un ordre parti d'Omegga est envoyé à tous les comptes d'un seul coup, sans attendre que le principal soit rempli.
+- Jamais plus de risque (toutes les formules): Un compte plus gros que prévu est réduit tout de suite. Un compte sorti avant le principal n'est pas relancé au marché.
+- Un bouton pour tout couper (toutes les formules): Il ferme les positions, annule les ordres et arrête le copieur, sur tous les comptes.
+- Il reprend proprement (toutes les formules): Coupure, redémarrage, compte déconnecté : il attend, puis reprend sans rien rattraper qui ajouterait du risque.
+- Activé par toi (toutes les formules): Il est arrêté au départ, et les comptes qui suivent doivent être à plat pour l'activer.
+- Avec le garde-fou (toutes les formules): Le verrou et la limite de perte du jour continuent de veiller pendant que tu copies.
+
+Copier les trades de quelqu'un d'autre, ou trader pour lui, est interdit par les prop firms et réglementé par la loi. Le copieur d'Omegga sert à une seule personne qui a plusieurs comptes. Vérifie aussi que ta prop firm autorise la copie entre tes comptes, et essaie d'abord sur le simulateur de Quantower.
+
+Le copieur marche sous Windows, avec Quantower. Il tourne tant qu'Omegga est ouvert. Sur Mac, Omegga ne passe pas d'ordres : il n'y a pas de copieur.
+
+### Combien de temps entre les comptes ?
+Un ordre passé dans Omegga part sur tous les comptes en même temps. Le prix d'exécution peut quand même varier d'un tick ou deux : chaque compte a son propre remplissage à la bourse.
+
+### Il marche entre deux prop firms ?
+Il marche entre les comptes que Quantower voit connectés par Rithmic. Demande à chaque prop firm ce qu'elle autorise.
+
+### Et si un compte refuse un ordre ?
+Omegga réessaie, puis met ce compte en pause après trois refus. Les autres continuent.
+
+### Il coûte combien ?
+Rien de plus : il est compris dans les trois formules, sans frais par compte.
+
+## Journal de trading (https://omegga.app/journal-de-trading.html)
+
+Le plus dur dans un journal de trading, c'est de le tenir. Omegga enregistre chaque trade et prend la capture du graphique au moment de l'exécution. Il te reste l'essentiel : pourquoi, et comment tu te sentais.
+
+- La capture: Prise toute seule deux secondes après l'exécution, avec ton graphique tel qu'il était.
+- Le résultat: Le gain ou la perte, la taille et la durée, sans rien recopier.
+- Le setup: Tu choisis dans ta propre liste, avec tes propres règles.
+- L'émotion et le plan: Calme, stress, revanche. Plan respecté ou non. Deux clics.
+- La note: Une phrase suffit. Elle te servira au moment de relire ta semaine.
+- Le calendrier (toutes les formules): Chaque jour avec son résultat. Un clic l'ouvre, trade par trade.
+- Les vraies statistiques (toutes les formules): Taux de réussite, profit factor, gain moyen, perte moyenne, séries, durée, frais.
+- Tes erreurs, comptées (toutes les formules): Entrée trop tôt, stop déplacé, trade de trop : tu coches, et le journal te montre ce qui te coûte le plus.
+- Sur le site aussi (toutes les formules): Ton journal te suit dans ton compte omegga.app, sur ton téléphone. Toi seul le vois, sauf si tu partages un lien.
+- Tes données, exportables (toutes les formules): En CSV pour un tableur, ou en Markdown avec les captures pour tes notes.
+- Aucun numéro de compte (toutes les formules): Il n'est jamais envoyé, ni montré sur ce que tu partages.
+
+Sous Windows, le journal suit ton vrai compte et le compte démo. Sur Mac, Omegga ne lit pas encore les exécutions de MotiveWave : le journal suit le compte démo.
+
+### Je dois importer un fichier ?
+Non. Omegga lit tes exécutions dans Quantower pendant que tu trades.
+
+### Il marche avec un compte de prop firm ?
+Oui, avec tout compte connecté par Rithmic, comme ceux de Lucid Trading.
+
+### Quelqu’un voit mes trades ?
+Non. Ils sont dans ton compte, visibles par toi seul. Tu peux couper l'envoi vers le site dans les paramètres et tout garder sur ton PC.
+
+### Et si je copie sur plusieurs comptes ?
+Un trade copié ne compte qu'une fois : ton nombre de trades reste juste.
+
+## Replay (https://omegga.app/replay.html)
+
+Choisis une bougie : tout ce qui vient après disparaît. Le marché repart à la vitesse que tu veux, et tu trades comme si tu ne connaissais pas la suite.
+
+- Ce qui est déjà passé: Les bougies d'avant ton point de départ, avec tes indicateurs et tes dessins.
+- Ce qui est caché: Rien de la suite n'est affiché, ni sur le graphique, ni dans les profils.
+- La barre de lecture: Lecture, pause, et l'heure exacte du replay. Glisse pour aller plus loin ou revenir.
+- La vitesse: De la moitié du temps réel à 300 fois plus vite.
+- Tes ordres: Ils partent sur un compte démo réservé au replay, sans toucher à celui du direct.
+- Trade par trade (Max): Le footprint, le delta et les gros trades se construisent comme en direct, trade après trade.
+- Bougie suivante (Max): Avance d’une bougie, d’une minute, de cinq, d’un quart d’heure ou d’une heure.
+- Stop et objectifs (Max): Clic droit pour un ordre limite, glisse depuis ta position pour poser le stop et la cible.
+- Le carnet aussi (Max): Pour les jours que ton PC a enregistrés, le DOM et la heatmap rejouent avec le reste.
+- Les moments clés (Max): Asie, Londres et New York sont marqués sur la barre : tu vas droit à l'ouverture.
+
+À revoir une journée où tu as perdu, sans la pression. À répéter dix fois la même ouverture. À vérifier qu'un setup que tu crois voir partout existe vraiment. Une heure de replay vaut plusieurs jours d'attente devant l'écran.
+
+Le Replay marche sous Windows et sur Mac, sur l'historique de ton compte Rithmic. Il se joue trade par trade sur les deux derniers mois. Au-delà, l'historique est à la minute.
+
+### Le replay compte dans mes statistiques ?
+Non. Il est à part du journal, du verrou et du compte démo du direct.
+
+### Je peux rejouer la nuit ou Londres ?
+Oui, toute la séance du CME, de l'ouverture à la clôture.
+
+### Pourquoi le carnet manque certains jours ?
+La bourse ne renvoie pas le carnet passé. Il n'existe que pour les moments où Omegga était ouvert et l'enregistrait.
+
+### Dans quelle formule ?
+La formule Max.
+
+## Order flow sur Mac (https://omegga.app/order-flow-mac.html)
+
+La plupart des logiciels d'order flow demandent Windows. Omegga s'installe directement sur macOS, puce Apple ou Intel, et lit le marché grâce à MotiveWave Community, qui est gratuit.
+
+- Ton compte Rithmic: Celui de ta prop firm ou de ton courtier, avec les données du CME.
+- MotiveWave: Il se connecte à Rithmic et reçoit les trades. L'édition gratuite suffit. Tu poses l'étude « Omegga Bridge » sur un graphique.
+- Omegga: Il s'ouvre depuis ton Dock, dans sa propre fenêtre, avec tous tes graphiques.
+- Tradesea: Tes ordres passent par là, dans ton navigateur, sur le même compte.
+- Le footprint et le delta (toutes les formules): Footprint, déséquilibres, delta et CVD, au même niveau de détail que sous Windows.
+- Les niveaux (toutes les formules): VWAP, profils de volume, TPO et naked POC, niveaux de la veille et de la nuit.
+- Le carnet (toutes les formules): DOM en lecture dans toutes les formules, heatmap et icebergs à partir de Pro.
+- L'absorption et les Delta Clash (Pro et Max): Les mêmes calculs, les mêmes réglages, les mêmes alertes.
+- Le compte démo (toutes les formules): Pour t’entraîner dans Omegga, sur le graphique ou le DOM.
+- Le Replay (Max): Rejoue une séance trade par trade, sur ton Mac.
+
+Sur Mac, Omegga ne passe aucun ordre réel et ne lit pas ton compte : le trading réel, le copieur de trades, le garde-fou et le journal de tes vrais trades demandent Quantower, donc Windows. Autre point : certaines prop firms n'acceptent qu'une connexion à la fois, alors que MotiveWave et Tradesea en demandent deux. Pose la question à la tienne avant de commencer.
+
+### Il faut un Mac récent ?
+macOS 12 ou plus récent, sur une puce Apple (M1, M2 et suivantes) ou un processeur Intel.
+
+### Quantower existe sur Mac ?
+Quantower est un logiciel Windows. C'est pour ça qu'Omegga passe par MotiveWave sur Mac : pas besoin de machine virtuelle.
+
+### MotiveWave est payant ?
+L'édition Community est gratuite et suffit pour Omegga.
+
+### Le prix est le même ?
+Oui, les formules sont les mêmes sur Mac et sur Windows. Une clé marche sur un ordinateur à la fois.
+
+## Order flow avec Quantower (https://omegga.app/order-flow-quantower.html)
+
+Sous Windows, Omegga se branche sur Quantower, que tu utilises peut-être déjà avec ta prop firm. Quantower garde la connexion et tes comptes. Omegga affiche le marché et envoie tes ordres.
+
+- Ton compte Rithmic: Les identifiants de ta prop firm ou de ton courtier, entrés dans Quantower et nulle part ailleurs.
+- Quantower: La version gratuite suffit : pas besoin de ses modules payants pour Omegga.
+- Omegga Bridge: Un indicateur à ajouter une fois, sur un seul graphique du NQ. Il sert pour tous les marchés.
+- Omegga: Ensuite, un double-clic sur son icône ouvre tout, Quantower compris.
+- Footprint et delta (toutes les formules): Footprint, déséquilibres et CVD dès la première formule.
+- DOM et heatmap (Pro et Max): Un DOM réglable, puis la heatmap du carnet et les icebergs avec Pro.
+- Tes ordres (toutes les formules): Depuis le graphique ou le ticket, avec stop et objectifs. Ils passent par ton Quantower, sur ton compte.
+- Le copieur (toutes les formules): Trade un compte, tes autres comptes Quantower suivent.
+- Le journal (toutes les formules): Tes exécutions Quantower notées toutes seules, capture comprise.
+- L'absorption (Pro et Max): Les prix qui encaissent sans céder, marqués une fois confirmés.
+
+Dans les réglages de ta connexion Rithmic, Quantower a une option « Enable Market by Order (MBO) mode ». Active-la avant de te reconnecter : c'est elle qui donne le carnet complet au DOM et à la heatmap.
+
+### Omegga remplace Quantower ?
+Non, il a besoin de lui : Quantower reste ouvert, réduit, et garde la connexion à Rithmic.
+
+### Je dois payer Quantower ?
+Pas pour Omegga : la version gratuite suffit.
+
+### Omegga est fait par Quantower ?
+Non. Omegga est un logiciel indépendant, sans lien avec Quantower.
+
+### Ça marche avec une autre connexion que Rithmic ?
+Omegga est fait et testé pour Rithmic. Les autres connexions de Quantower ne sont pas prises en charge.
+
+## Omegga en prop firm (https://omegga.app/order-flow-prop-firm.html)
+
+Une bonne lecture du marché ne sert à rien si une mauvaise journée ferme le compte. Omegga suit ta perte du jour en direct, te prévient avant la limite et verrouille tes ordres quand tu l'atteins.
+
+- Ce qu’il te reste: La perte du jour, position ouverte comprise, face à la limite. Toujours visible en haut de l'écran.
+- Trois alertes: À 50, 75 et 90 % de la limite : un son et un message.
+- Le verrou: Limite atteinte : Omegga refuse toute nouvelle position. Tu peux encore réduire et clôturer.
+- Le stop obligatoire: Un ordre réel sans stop ne part pas d'Omegga.
+- Plusieurs comptes: Le copieur garde tes comptes en phase, avec le même stop.
+- La perte max aussi (toutes les formules): Le plancher de ton compte et la distance qui t'en sépare, suivis de jour en jour.
+- Verrouille avant de craquer (toutes les formules): Un nombre de trades par jour, des heures interdites, une pause après plusieurs pertes d'affilée : tu choisis tes propres limites.
+- Pas de trade pendant les annonces (toutes les formules): Le verrou peut se fermer avant une annonce économique et se rouvrir après.
+- Le copieur (toutes les formules): Un trade, tous tes comptes, avec un multiplicateur pour chacun.
+- Le journal (toutes les formules): Chaque trade noté tout seul : pratique quand il faut montrer de la régularité.
+- Le compte démo (toutes les formules): Avec sa propre limite du jour, pour répéter une évaluation avant d'en acheter une.
+
+Omegga marche avec les comptes connectés par Rithmic, comme ceux de Lucid Trading, sur lesquels nous le testons tous les jours. Chaque prop firm a ses règles sur les logiciels tiers, la copie entre comptes et les annonces. Et si les chiffres diffèrent, ce sont toujours ceux de ta prop firm qui comptent.
+
+Le garde-fou, le verrou des ordres réels et le copieur marchent sous Windows, avec Quantower. Sur Mac, Omegga sert à analyser : il ne lit pas ton compte.
+
+### Avec quelles prop firms ça marche ?
+Celles qui te donnent un compte Rithmic avec les données du CME. Avant de t'en servir, vérifie leurs règles sur les logiciels tiers.
+
+### Omegga peut fermer ma position à ma place ?
+Non. À la limite, il bloque les nouvelles entrées et affiche un écran STOP avec une alarme. C'est toi qui clôtures.
+
+### Le verrou bloque aussi Quantower ?
+Non, seulement les ordres envoyés depuis Omegga. Si tu entres quand même depuis Quantower, l'écran STOP s'affiche.
+
+### Il passe des trades tout seul ?
+Non. Tu décides de chaque entrée, et le trading réel est désactivé au départ.
+
+## Choisir son logiciel (https://omegga.app/logiciel-order-flow.html)
+
+Le prix affiché n'est qu'une partie de l'histoire. Voici ce qu'on vérifierait avant de payer un logiciel d'order flow pour les futures, le nôtre compris.
+
+- Combien coûtent les données, en plus ? Certains logiciels vendent leur propre flux. D'autres se branchent sur celui que tu as déjà. Aucun flux à acheter chez nous : Omegga lit ton compte Rithmic. Si ta prop firm fournit déjà les données du CME, tu n'as rien à ajouter.
+- Que montre la formule la moins chère ? Le footprint est parfois réservé aux formules du haut, ou vendu à part. Footprint, CVD, DOM, VWAP, profils et TPO, copieur et journal dès Basic, à 19,99 €.
+- Le delta est-il calculé trade par trade ? Un delta estimé depuis les bougies peut être faux là où ça compte. Demande d'où vient le calcul. Oui, sur chaque trade reçu de Rithmic, avec le côté qui a pris l'initiative.
+- Voit-on tout le carnet ? Pour une heatmap, il faut plus que les dix premiers niveaux. Oui, avec les données « Market by Order » de Rithmic. Heatmap et icebergs à partir de Pro.
+- Combien d’historique ? Sans historique, pas de profil de la semaine, pas de replay. 30 jours en Basic, 2 mois en Pro, et jusqu'à 6 mois à la minute en Max.
+- Ça tourne sur mon ordinateur ? Beaucoup demandent Windows. Sur Mac, il faut alors une machine virtuelle. Windows 10 et 11, et macOS 12 ou plus récent pour analyser.
+- Combien de temps pour le prendre en main ? Un logiciel puissant que tu n'ouvres pas ne sert à rien. Essaie-le avant de t'engager. Un mode Simple et un mode Expert, une installation en 30 minutes avec une vidéo, et 48 h gratuites sur les formules au mois.
+- Qui répond quand ça bloque ? Regarde où se fait l'aide, et si quelqu'un répond vraiment. L'équipe qui fait Omegga, par ticket sur notre Discord.
+
+Basic à 19,99 €, Pro à 39,99 €, Max à 59,99 €, par mois. À l'année, tu paies dix mois au lieu de douze. Pas de frais d'installation, et tout ce qui est écrit dans une formule est dedans.
+
+### Quel est le meilleur logiciel d’order flow ?
+Celui que tu ouvres tous les jours et que tu comprends. Un débutant a surtout besoin d'un footprint clair ; un scalpeur, d'un DOM rapide ; un trader de niveaux, de profils justes.
+
+### Un logiciel gratuit suffit pour commencer ?
+Pour apprendre à lire un graphique, oui. Pour le footprint et le carnet des futures du CME, il faut des données de marché, et elles viennent rarement sans rien payer.
+
+### Omegga donne des signaux ?
+Non. Il montre ce qui s'échange. La décision reste la tienne.
+
+### Et si je me trompe de formule ?
+Les formules au mois ont 48 h d'essai gratuit, et tu peux arrêter quand tu veux depuis ton compte Whop.
