@@ -13,7 +13,8 @@ Omegga s'adresse aux traders de futures, en particulier en prop firm, qui veulen
 - Heatmap du carnet et icebergs
 - Page Macro : Fed, taux, COT
 - Swing Flow
-- Replay et statistiques de trading
+- Scalping : bougies en ticks, footprint au tick, trades affichés un par un
+- Replay trade par trade (2 mois) et statistiques de trading
 - Cartes de partage de trades en image ou en GIF animé
 - Jusqu'à 6 mois d'historique
 
@@ -54,6 +55,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 - [Copieur de trades](https://omegga.app/copieur-de-trades.html) : Un compte que tu trades, les autres qui suivent.
 - [Journal de trading](https://omegga.app/journal-de-trading.html) : Tes trades notés tout seuls, avec la capture.
 - [Replay](https://omegga.app/replay.html) : Une séance passée, rejouée trade par trade.
+- [Scalping order flow](https://omegga.app/scalping-order-flow.html) : Des bougies en ticks, chaque trade affiché, un replay pour s’entraîner.
 - [Order flow sur Mac](https://omegga.app/order-flow-mac.html) : Footprint, DOM et CVD sur macOS, avec MotiveWave.
 - [Order flow avec Quantower](https://omegga.app/order-flow-quantower.html) : Un terminal complet sur la version gratuite.
 - [Omegga en prop firm](https://omegga.app/order-flow-prop-firm.html) : Limite du jour, verrou, copieur, stop obligatoire.
@@ -83,6 +85,7 @@ Omegga (also written Omegga Terminal or Omegga Order Flow) is an order flow term
 - [Trade copier](https://omegga.app/en/trade-copier.html): One account you trade, the others follow.
 - [Trading journal](https://omegga.app/en/trading-journal.html): Your trades logged for you, screenshot included.
 - [Market replay](https://omegga.app/en/market-replay.html): A past session, replayed trade by trade.
+- [Order flow scalping](https://omegga.app/en/scalping-software.html): Tick charts, every trade shown, a replay to practise.
 - [Order flow on Mac](https://omegga.app/en/order-flow-mac.html): Footprint, DOM and CVD on macOS, with MotiveWave.
 - [Order flow with Quantower](https://omegga.app/en/quantower-order-flow.html): A full terminal on top of the free version.
 - [Omegga for prop firms](https://omegga.app/en/order-flow-prop-firm.html): Daily limit, lock, copier, required stop.

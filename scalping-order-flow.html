@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scalping order flow sur NQ, ES et or, au tick · Omegga</title>
+<meta name="description" content="Omegga pour scalper les futures : bougies en ticks, footprint, DOM, chaque trade affiché en moins d&#x27;un dixième de seconde, séances contrôlées et replay trade par trade.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omegga">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Scalping order flow sur NQ, ES et or, au tick · Omegga">
+<meta property="og:description" content="Omegga pour scalper les futures : bougies en ticks, footprint, DOM, chaque trade affiché en moins d&#x27;un dixième de seconde, séances contrôlées et replay trade par trade.">
+<meta property="og:image" content="https://omegga.app/assets/apercu-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omegga.app/scalping-order-flow.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://omegga.app/scalping-order-flow.html">
+<link rel="alternate" hreflang="fr" href="https://omegga.app/scalping-order-flow.html">
+<link rel="alternate" hreflang="en" href="https://omegga.app/en/scalping-software.html">
+<link rel="alternate" hreflang="x-default" href="https://omegga.app/en/scalping-software.html">
+<link rel="icon" type="image/svg+xml" href="assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
+<link rel="apple-touch-icon" href="assets/omegga-180.png">
+<link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=33">
+<link rel="stylesheet" href="assets/verre.css?v=33">
+<link rel="stylesheet" href="assets/fonction.css?v=33">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/65SrXuRffw"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/"},{"@type":"ListItem","position":2,"name":"Fonctions","item":"https://omegga.app/fonctions.html"},{"@type":"ListItem","position":3,"name":"Scalping order flow","item":"https://omegga.app/scalping-order-flow.html"}]},{"@type":"WebPage","@id":"https://omegga.app/scalping-order-flow.html","url":"https://omegga.app/scalping-order-flow.html","name":"Scalping order flow sur NQ, ES et or, au tick · Omegga","description":"Omegga pour scalper les futures : bougies en ticks, footprint, DOM, chaque trade affiché en moins d'un dixième de seconde, séances contrôlées et replay trade par trade.","inLanguage":"fr","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Omegga est assez rapide pour scalper ?","acceptedAnswer":{"@type":"Answer","text":"Oui, pour un trader qui clique lui-même : un trade s'affiche en moins d'un dixième de seconde après son arrivée dans Quantower. Pour des robots à haute fréquence, non."}},{"@type":"Question","name":"Les données ont des trous ?","acceptedAnswer":{"@type":"Answer","text":"Omegga contrôle chaque séance terminée et retélécharge celles qui sont incomplètes. Si Quantower ne renvoie pas la partie manquante, le trou est signalé sur le graphique."}},{"@type":"Question","name":"Je peux tester mon scalping sur le passé ?","acceptedAnswer":{"@type":"Answer","text":"Oui, à la main, avec le Replay de la formule Max : trade par trade sur les deux derniers mois, puis à la minute jusqu'à 6 mois. Omegga ne fait pas de backtest automatique."}},{"@type":"Question","name":"NQ ou MNQ pour scalper ?","acceptedAnswer":{"@type":"Answer","text":"Omegga affiche les deux. Beaucoup lisent le NQ, plus parlant, et tradent le MNQ, dix fois plus petit."}}]}]}</script>
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="assets/flux.js?v=33" defer></script>
+<script src="assets/fx.js?v=33" defer></script>
+<script src="assets/fonction.js?v=33" defer></script>
+<script src="assets/verre.js?v=33" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<canvas class="flux" data-flux=".45" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, accueil"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C88D6"/><stop offset=".5" stop-color="#F4A6C8"/><stop offset="1" stop-color="#FBE6F0"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a class="lg" href="en/scalping-software.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
+    <a class="btn btn-buy btn-sm" href="./#formules">Essayer 48 h</a>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav aria-label="Menu du téléphone"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="telecharger.html">Télécharger</a><a class="lg" href="en/scalping-software.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav></details>
+  </div>
+</header>
+
+<main id="contenu" class="fo fo-fr fo-k-scalping">
+  <section class="fo-hero">
+    <div class="wrap fo-top">
+      <div class="fo-txt">
+        <h1 data-split>Le scalping,<br>trade par trade.</h1>
+        <p class="lede rv" style="--d:.25s">Quand une position dure quelques secondes, chaque trade compte. Omegga lit les trades du CME un par un et les affiche en moins d'un dixième de seconde après leur arrivée dans Quantower.</p>
+        <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="./#formules" data-magnet>Essayer 48 h gratuitement</a></div>
+        <p class="fo-prix rv" style="--d:.42s">Dans toutes les formules, dès 19,99&nbsp;€ par mois.</p>
+      </div>
+      <figure class="fig glass" data-fig><svg viewBox="0 0 520 462" role="img" aria-label="Un graphique du NQ en ticks, avec le délai affiché, le stop, la cible et les boutons acheter et vendre"><g data-z="ticks"><rect x="20" y="16" width="150" height="36" rx="18" fill="rgba(255,255,255,.06)"/><text x="95.0" y="39.5" font-size="15.5" fill="#F5E6EF" text-anchor="middle" font-weight="650">NQ · 200 ticks</text><g><line x1="40.0" y1="221.5" x2="40.0" y2="265.6" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="30.0" y="231.3" width="20.0" height="19.6" rx="2" fill="#F4A6C8"/><line x1="78.0" y1="226.4" x2="78.0" y2="275.5" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="68.0" y="231.3" width="20.0" height="34.4" rx="2" fill="#8E7BC4"/><line x1="116.0" y1="236.2" x2="116.0" y2="270.5" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="106.0" y="241.1" width="20.0" height="24.5" rx="2" fill="#F4A6C8"/><line x1="154.0" y1="196.9" x2="154.0" y2="246.0" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="144.0" y="201.8" width="20.0" height="39.3" rx="2" fill="#F4A6C8"/><line x1="192.0" y1="192.0" x2="192.0" y2="231.3" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="182.0" y="201.8" width="20.0" height="24.5" rx="2" fill="#8E7BC4"/><line x1="230.0" y1="211.6" x2="230.0" y2="250.9" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="220.0" y="216.5" width="20.0" height="9.8" rx="2" fill="#F4A6C8"/><line x1="268.0" y1="167.5" x2="268.0" y2="221.5" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="258.0" y="172.4" width="20.0" height="44.2" rx="2" fill="#F4A6C8"/><line x1="306.0" y1="162.5" x2="306.0" y2="201.8" stroke="#8E7BC4" stroke-width="1.6" stroke-linecap="round"/><rect x="296.0" y="172.4" width="20.0" height="19.6" rx="2" fill="#8E7BC4"/><line x1="344.0" y1="147.8" x2="344.0" y2="196.9" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="334.0" y="152.7" width="20.0" height="39.3" rx="2" fill="#F4A6C8"/><line x1="382.0" y1="123.3" x2="382.0" y2="167.5" stroke="#F4A6C8" stroke-width="1.6" stroke-linecap="round"/><rect x="372.0" y="133.1" width="20.0" height="19.6" rx="2" fill="#F4A6C8"/></g></g><g data-z="direct"><rect x="336" y="16" width="164" height="36" rx="18" fill="rgba(244,166,200,.12)"/><circle cx="358" cy="34" r="5" fill="#F4A6C8"/><text x="372.0" y="39.5" font-size="15.5" fill="#F5E6EF" text-anchor="start" font-weight="650">En direct · 9 ms</text></g><g data-z="stop"><line x1="344.0" y1="231.3" x2="500.0" y2="231.3" stroke="#FF7A8A" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round"/><text x="500.0" y="252.3" font-size="14.5" fill="#FF9AA6" text-anchor="end" font-weight="650">Stop, 24 ticks</text><line x1="344.0" y1="98.7" x2="500.0" y2="98.7" stroke="#F4A6C8" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round"/><text x="500.0" y="89.7" font-size="14.5" fill="#F4A6C8" text-anchor="end" font-weight="650">Cible, 28 ticks</text></g><g data-z="ticket"><rect x="20" y="326" width="232" height="56" rx="16" fill="rgba(142,123,196,.3)"/><text x="136.0" y="361.0" font-size="18" fill="#E3DAFB" text-anchor="middle" font-weight="700">Vendre 1</text><rect x="268" y="326" width="232" height="56" rx="16" fill="#F4A6C8"/><text x="384.0" y="361.0" font-size="18" fill="#160E14" text-anchor="middle" font-weight="700">Acheter 1</text></g><g data-z="controle"><rect x="20" y="398" width="480" height="48" rx="14" fill="rgba(255,255,255,.045)" stroke="rgba(245,230,239,.16)"/><path d="M42 422 l6 6 12 -13" fill="none" stroke="#F4A6C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="74.0" y="428.0" font-size="15.5" fill="rgba(245,230,239,.72)" text-anchor="start" font-weight="600">Séance contrôlée : aucun trade manquant</text></g></svg><figcaption>Un exemple, dessiné pour cette page.</figcaption></figure>
+    </div>
+    <div class="wrap"><h2 class="vh">Scalper avec Omegga</h2><ol class="fo-termes" style="--c:5" data-termes><li><button type="button" data-t="ticks" aria-pressed="false">Des bougies en ticks</button><p>De 50 à 2 000 trades par bougie, ou à partir de 15 secondes. Quand le marché accélère, les bougies aussi.</p></li><li><button type="button" data-t="direct" aria-pressed="false">Le délai, affiché</button><p>Omegga mesure sans arrêt le temps entre Quantower et ton écran, et te prévient s'il monte.</p></li><li><button type="button" data-t="stop" aria-pressed="false">Un stop avec chaque entrée</button><p>En ticks, en points ou en dollars. En réel, pas de stop, pas d’entrée.</p></li><li><button type="button" data-t="ticket" aria-pressed="false">Acheter ou vendre</button><p>Un bouton de chaque côté. En réel sous Windows, ou en démo pour t'entraîner.</p></li><li><button type="button" data-t="controle" aria-pressed="false">Une séance contrôlée</button><p>S'il manque des trades, Omegga retélécharge la séance. Si le trou reste, il te le montre.</p></li></ol></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-dans">
+    <div class="wrap">
+      <div class="head"><h2 id="t-dans" data-split>Tout sous<br>les yeux.</h2></div>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="assets/f-dom-fr-m.webp?v=33" width="1138" height="1038"><img src="assets/f-dom-fr.webp?v=33" width="2240" height="1260" loading="lazy" alt="Omegga : graphique du NQ avec gros trades et profil de volume, DOM à droite"></picture><figcaption>Une vraie capture d'Omegga, avec des données de démonstration.</figcaption></figure>
+      <ul class="fo-liste"><li><h3>Le footprint au tick</h3><p>Verrouille la vue <a href="footprint.html">footprint</a> avec une ligne par tick, et garde-la quand tu zoomes.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Le DOM à côté</h3><p>Les ordres en attente et ce qui vient de passer, <a href="dom.html">prix par prix</a>.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Les gros ordres</h3><p>Une bulle dès qu’un <a href="gros-trades.html">gros trade</a> passe, à la taille que tu choisis.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>Le verrou</h3><p>Une perte max du jour et un nombre de trades : <a href="order-flow-prop-firm.html">Omegga bloque</a> avant que ça dérape.</p><p class="tags"><span>Toutes les formules</span></p></li><li><h3>L'absorption</h3><p>Les prix qui <a href="absorption.html">encaissent sans céder</a>, marqués une fois confirmés.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Le Replay</h3><p><a href="replay.html">Rejoue une séance</a> trade par trade, sur les deux derniers mois, avec un compte démo à part.</p><p class="tags"><span class="max">Max</span></p></li></ul>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-plus">
+    <div class="wrap fo-appr"><h2 id="t-plus" data-split>Ce que<br>ça vaut.</h2><div class="rv"><p>Sur un PC, le 27 novembre 2026, Omegga dessinait un trade 6 millisecondes après l'avoir reçu (la moitié des trades sont plus rapides). Avant ça, Omegga Bridge les prend dans Quantower toutes les 40 millisecondes environ. Ce n'est pas du trading haute fréquence : tes ordres passent par Quantower et Rithmic, et ta connexion compte aussi. Et en scalping, les commissions pèsent vite lourd : compte-les avant de commencer.</p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-pc">
+    <div class="wrap fo-appr"><h2 id="t-pc" data-split>Sur PC<br>et sur Mac.</h2><div class="rv"><p>Sous Windows, tu analyses et tu trades dans Omegga. Sur Mac, tu as les mêmes graphiques et le même replay, et tes ordres passent par Tradesea.</p><p class="fo-inst"><a class="more" href="installation.html">Installer sur Windows<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="more" href="installation-mac.html">Installer sur Mac<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-bref">
+    <div class="wrap fo-appr fo-brefs"><h2 id="t-bref" data-split>En bref.</h2><dl class="fo-bref rv"><div><dt>Prix</dt><dd>19,99 € par mois, formule Basic. 48 h gratuites pour essayer.</dd></div><div><dt>Ordinateur</dt><dd>Windows 10 ou 11 avec Quantower gratuit, macOS 12 ou plus récent avec MotiveWave gratuit.</dd></div><div><dt>Données</dt><dd>Celles du CME, par ton propre compte Rithmic.</dd></div><div><dt>Marchés</dt><dd>Nasdaq (NQ, MNQ), S&amp;P 500 (ES, MES), or (GC, MGC).</dd></div><div><dt>Vérifié le</dt><dd>22 décembre 2026</dd></div></dl></div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-q">
+    <div class="wrap">
+      <div class="head"><h2 id="t-q" data-split>Questions<br>fréquentes.</h2></div>
+      <div class="faq rv"><details open><summary>Omegga est assez rapide pour scalper ?</summary><p>Oui, pour un trader qui clique lui-même : un trade s'affiche en moins d'un dixième de seconde après son arrivée dans Quantower. Pour des robots à haute fréquence, non.</p></details><details><summary>Les données ont des trous ?</summary><p>Omegga contrôle chaque séance terminée et retélécharge celles qui sont incomplètes. Si Quantower ne renvoie pas la partie manquante, le trou est signalé sur le graphique.</p></details><details><summary>Je peux tester mon scalping sur le passé ?</summary><p>Oui, à la main, avec le <a href="replay.html">Replay</a> de la formule Max : trade par trade sur les deux derniers mois, puis à la minute jusqu'à 6 mois. Omegga ne fait pas de backtest automatique.</p></details><details><summary>NQ ou MNQ pour scalper ?</summary><p>Omegga affiche les deux. Beaucoup lisent le NQ, plus parlant, et tradent le MNQ, dix fois plus petit.</p></details></div>
+    </div>
+  </section>
+
+  <section class="blk" id="autres" aria-labelledby="t-au">
+    <div class="wrap">
+      <h2 id="t-au" class="fo-h">À voir aussi</h2>
+      <ul class="fo-autres rv"><li><a href="dom.html">DOM<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="footprint.html">Footprint<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="gros-trades.html">Gros trades et sweeps<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="replay.html">Replay<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="heatmap.html">Heatmap et icebergs<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-flow-prop-firm.html">Omegga en prop firm<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="order-flow-quantower.html">Order flow avec Quantower<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li><li><a href="fonctions.html">Toutes les fonctions<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li></ul>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="t-end">
+    <svg class="omega draw" viewBox="10 11 44 40" aria-hidden="true"><path pathLength="1" d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00"/></svg>
+    <h2 class="big" id="t-end" data-split>Seconde<br>après seconde.</h2>
+    <p class="rv" style="--d:.25s">Au mois, tu as 48 heures pour essayer sans rien payer.</p>
+    <div class="cta rv" style="--d:.35s"><a class="btn btn-buy" href="./#formules" data-magnet>Choisir ma formule</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="sig">Une lecture, pas un signal.</p>
+    <p>Page écrite par l'équipe Omegga, mise à jour le 22 décembre 2026.</p>
+    <p>Omegga, aussi appelé Omegga Terminal ou Omegga Order Flow, est un outil d'analyse et d'exécution, pas un service de signaux ni un conseil en investissement. Le trading de contrats à terme comporte un risque élevé de perte, qui peut dépasser ta mise. Omegga n'est lié ni au CME, ni à Quantower, ni à MotiveWave, ni à Rithmic, ni à Lucid Trading.</p>
+    <nav aria-label="Liens"><a href="fonctions.html" aria-current="page">Fonctions</a><a href="./#formules">Formules</a><a href="boutique.html">Boutique</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="classement.html">Classement</a><a href="compte.html">Mon compte</a><a href="omegga-en-bref.html">Omegga en bref</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="partenaires.html">Devenir partenaire</a><a href="https://discord.gg/65SrXuRffw" rel="noopener">Contact (Discord)</a><a class="lg" href="en/scalping-software.html" hreflang="en" lang="en" title="Read this page in English">EN</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68f79ba4635f4ddaae99e9f8b3468d78"}'></script>
+</body>
+</html>

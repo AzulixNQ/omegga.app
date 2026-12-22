@@ -29,6 +29,15 @@ With Omegga, footprint charts are in the cheapest plan: €19.99 (about $21) a m
 ### Can I get footprint charts with free Quantower?
 Yes, with Omegga. Free Quantower holds the Rithmic connection, and Omegga displays footprint charts, DOM and CVD next to it, without Quantower’s paid add-ons. The heatmap starts with the Pro plan.
 
+### Is Omegga a Quantower add-on?
+No. Omegga has its own window, its own charts and its own calculations. Quantower stays open next to it, minimised: it holds the Rithmic connection, passes on trades and the order book, and sends your orders. On Mac, MotiveWave does that job for the data.
+
+### Do I have to pay for Quantower on top of Omegga?
+No. The free version is enough. In Quantower itself, footprint, volume profiles and VWAP need a paid licence. Omegga has its own from the Basic plan, at €19.99 (about $21) a month.
+
+### Is Omegga good for scalping?
+Yes. Omegga shows CME trades one by one, less than a tenth of a second after they reach Quantower, with tick charts and trade-by-trade replay over two months in Max. It is not a high-frequency trading tool. The measurements are here.
+
 ### Are Omegga and Omega the same?
 No. Omegga is spelled with two g’s. It is the order flow terminal published by Azulix at omegga.app, unrelated to products named Omega.
 
@@ -367,6 +376,38 @@ The exchange does not send past order books. It only exists for the times Omegga
 ### Which plan do I need?
 The Max plan.
 
+## Order flow scalping (https://omegga.app/en/scalping-software.html)
+
+When a position lasts a few seconds, every trade matters. Omegga reads CME trades one by one and shows them less than a tenth of a second after they reach Quantower.
+
+- Tick charts: From 50 to 2,000 trades per candle, or from 15 seconds. When the market speeds up, so do the candles.
+- The delay, on screen: Omegga keeps measuring the time between Quantower and your screen, and warns you if it rises.
+- A stop with every entry: In ticks, points or dollars. In live trading, no stop means no entry.
+- Buy or sell: One button each way. Live on Windows, or on the demo account to practise.
+- A checked session: If trades are missing, Omegga downloads the session again. If the gap remains, it shows you.
+- Footprint down to the tick (all plans): Lock the footprint view with one row per tick, and keep it while you zoom.
+- The DOM beside it (all plans): Waiting orders and what just traded, price by price.
+- Large orders (all plans): A bubble as soon as a big trade goes through, at the size you choose.
+- The lock (all plans): A maximum daily loss and a number of trades: Omegga stops you before it gets out of hand.
+- Absorption (Pro and Max): Prices that take the hits and hold, marked once confirmed.
+- Replay (Max): Replay a session trade by trade, over the last two months, with a separate demo account.
+
+On one PC, on November 27, 2026, Omegga drew a trade 6 milliseconds after receiving it (half of all trades are faster). Before that, Omegga Bridge picks them up from Quantower about every 40 milliseconds. This is not high-frequency trading: your orders go through Quantower and Rithmic, and your connection matters too. And when you scalp, commissions add up fast, so count them before you start.
+
+On Windows, you analyse and trade inside Omegga. On Mac, you get the same charts and the same replay, and your orders go through Tradesea.
+
+### Is Omegga fast enough for scalping?
+Yes, for a trader who clicks: a trade shows up less than a tenth of a second after it reaches Quantower. For high-frequency bots, no.
+
+### Are there gaps in the data?
+Omegga checks every finished session and downloads incomplete ones again. If Quantower cannot return the missing part, the gap is flagged on the chart.
+
+### Can I backtest a scalping setup?
+Yes, by hand, with Replay in the Max plan: trade by trade over the last two months, then by the minute up to 6 months. Omegga does not run automated backtests.
+
+### NQ or MNQ for scalping?
+Omegga shows both. Many read NQ, which says more, and trade MNQ, which is ten times smaller.
+
 ## Order flow on Mac (https://omegga.app/en/order-flow-mac.html)
 
 Most order flow software needs Windows. Omegga installs right on macOS, Apple silicon or Intel, and reads the market through MotiveWave Community, which is free.
@@ -516,6 +557,15 @@ Chez Omegga, le footprint est dans la formule la moins chère : 19,99 € par mo
 
 ### Peut-on avoir un footprint avec Quantower gratuit ?
 Oui, avec Omegga. Quantower gratuit garde la connexion Rithmic, et Omegga affiche le footprint, le DOM et le CVD à côté, sans les modules payants de Quantower. La heatmap commence à la formule Pro.
+
+### Omegga est une surcouche de Quantower ?
+Non. Omegga a sa propre fenêtre, ses propres graphiques et ses propres calculs. Quantower reste ouvert à côté, réduit : il garde la connexion Rithmic, envoie les trades et le carnet, et transmet tes ordres. Sur Mac, MotiveWave fait ce travail pour les données.
+
+### Faut-il payer Quantower en plus d'Omegga ?
+Non. La version gratuite suffit. Chez Quantower, le footprint, les profils de volume et la VWAP demandent une licence payante. Omegga a les siens dès la formule Basic, à 19,99 € par mois.
+
+### Omegga convient au scalping ?
+Oui. Omegga affiche les trades du CME un par un, en moins d'un dixième de seconde après leur arrivée dans Quantower, avec des bougies en ticks et un replay trade par trade sur deux mois en Max. Ce n'est pas un outil de trading haute fréquence. Les mesures sont ici.
 
 ### Omegga et Omega, c’est pareil ?
 Non. Omegga s'écrit avec deux g. C'est le terminal order flow publié par Azulix sur omegga.app, sans lien avec les produits qui s'appellent Omega.
@@ -854,6 +904,38 @@ La bourse ne renvoie pas le carnet passé. Il n'existe que pour les moments où 
 
 ### Dans quelle formule ?
 La formule Max.
+
+## Scalping order flow (https://omegga.app/scalping-order-flow.html)
+
+Quand une position dure quelques secondes, chaque trade compte. Omegga lit les trades du CME un par un et les affiche en moins d'un dixième de seconde après leur arrivée dans Quantower.
+
+- Des bougies en ticks: De 50 à 2 000 trades par bougie, ou à partir de 15 secondes. Quand le marché accélère, les bougies aussi.
+- Le délai, affiché: Omegga mesure sans arrêt le temps entre Quantower et ton écran, et te prévient s'il monte.
+- Un stop avec chaque entrée: En ticks, en points ou en dollars. En réel, pas de stop, pas d’entrée.
+- Acheter ou vendre: Un bouton de chaque côté. En réel sous Windows, ou en démo pour t'entraîner.
+- Une séance contrôlée: S'il manque des trades, Omegga retélécharge la séance. Si le trou reste, il te le montre.
+- Le footprint au tick (toutes les formules): Verrouille la vue footprint avec une ligne par tick, et garde-la quand tu zoomes.
+- Le DOM à côté (toutes les formules): Les ordres en attente et ce qui vient de passer, prix par prix.
+- Les gros ordres (toutes les formules): Une bulle dès qu’un gros trade passe, à la taille que tu choisis.
+- Le verrou (toutes les formules): Une perte max du jour et un nombre de trades : Omegga bloque avant que ça dérape.
+- L'absorption (Pro et Max): Les prix qui encaissent sans céder, marqués une fois confirmés.
+- Le Replay (Max): Rejoue une séance trade par trade, sur les deux derniers mois, avec un compte démo à part.
+
+Sur un PC, le 27 novembre 2026, Omegga dessinait un trade 6 millisecondes après l'avoir reçu (la moitié des trades sont plus rapides). Avant ça, Omegga Bridge les prend dans Quantower toutes les 40 millisecondes environ. Ce n'est pas du trading haute fréquence : tes ordres passent par Quantower et Rithmic, et ta connexion compte aussi. Et en scalping, les commissions pèsent vite lourd : compte-les avant de commencer.
+
+Sous Windows, tu analyses et tu trades dans Omegga. Sur Mac, tu as les mêmes graphiques et le même replay, et tes ordres passent par Tradesea.
+
+### Omegga est assez rapide pour scalper ?
+Oui, pour un trader qui clique lui-même : un trade s'affiche en moins d'un dixième de seconde après son arrivée dans Quantower. Pour des robots à haute fréquence, non.
+
+### Les données ont des trous ?
+Omegga contrôle chaque séance terminée et retélécharge celles qui sont incomplètes. Si Quantower ne renvoie pas la partie manquante, le trou est signalé sur le graphique.
+
+### Je peux tester mon scalping sur le passé ?
+Oui, à la main, avec le Replay de la formule Max : trade par trade sur les deux derniers mois, puis à la minute jusqu'à 6 mois. Omegga ne fait pas de backtest automatique.
+
+### NQ ou MNQ pour scalper ?
+Omegga affiche les deux. Beaucoup lisent le NQ, plus parlant, et tradent le MNQ, dix fois plus petit.
 
 ## Order flow sur Mac (https://omegga.app/order-flow-mac.html)
 
