@@ -17,6 +17,16 @@
 - Languages: English and French.
 - Publisher: Azulix, an independent French publisher. On sale since December 2026.
 
+- Footprint from €19.99: With DOM, CVD, VWAP, volume profile and TPO. €199 for a full year.
+- No server between you and the market: On Windows, your orders go from your PC to your Quantower, then to Rithmic. They never pass through an Omegga server, and neither does the market data.
+- Fast on screen: A trade shows up less than a tenth of a second after it reaches your PC, and Omegga displays that delay live. See the measurements.
+- Checked sessions: Omegga downloads incomplete sessions again. If a gap remains, it shows you instead of hiding it.
+- Nothing else to buy: No data feed to buy from us, no Quantower or MotiveWave licence: the free versions and your Rithmic account are enough.
+- Copier, journal and lock included: From the first plan. The journal fills itself in and the copier follows your own accounts.
+- A stop with every entry: In live trading, Omegga refuses an entry without a stop, and blocks new positions at your loss limit.
+- Two months to replay: Replay in the Max plan plays sessions back trade by trade, with a separate demo account.
+- On Mac, no virtual machine: Apple silicon or Intel, with the same charts as on PC. Orders go through Tradesea.
+
 ### Which order flow software works on Mac?
 Omegga installs directly on macOS 12 or later, Apple silicon or Intel, with no virtual machine. It shows footprint charts, DOM, CVD, VWAP and volume profile, using free MotiveWave Community to receive the Rithmic data.
 
@@ -37,6 +47,9 @@ No. The free version is enough. In Quantower itself, footprint, volume profiles 
 
 ### Is Omegga good for scalping?
 Yes. Omegga shows CME trades one by one, less than a tenth of a second after they reach Quantower, with tick charts and trade-by-trade replay over two months in Max. It is not a high-frequency trading tool. The measurements are here.
+
+### Do my orders go through Omegga's servers?
+No. On Windows, your orders go from your PC to your Quantower, then to Rithmic. There is no Omegga server on the way, so no detour. The remaining delay comes from your PC, your connection, Quantower and Rithmic.
 
 ### Are Omegga and Omega the same?
 No. Omegga is spelled with two g’s. It is the order flow terminal published by Azulix at omegga.app, unrelated to products named Omega.
@@ -392,7 +405,7 @@ When a position lasts a few seconds, every trade matters. Omegga reads CME trade
 - Absorption (Pro and Max): Prices that take the hits and hold, marked once confirmed.
 - Replay (Max): Replay a session trade by trade, over the last two months, with a separate demo account.
 
-On one PC, on November 27, 2026, Omegga drew a trade 6 milliseconds after receiving it (half of all trades are faster). Before that, Omegga Bridge picks them up from Quantower about every 40 milliseconds. This is not high-frequency trading: your orders go through Quantower and Rithmic, and your connection matters too. And when you scalp, commissions add up fast, so count them before you start.
+On one PC, on November 27, 2026, Omegga drew a trade 6 milliseconds after receiving it (half of all trades are faster). Before that, Omegga Bridge picks them up from Quantower about every 40 milliseconds. Your orders take no detour: they go from your PC to Quantower, then to Rithmic, without passing through an Omegga server. What delay remains depends on your PC and your connection. This is not high-frequency trading, which belongs to machines installed next to the exchange. And when you scalp, commissions add up fast, so count them before you start.
 
 On Windows, you analyse and trade inside Omegga. On Mac, you get the same charts and the same replay, and your orders go through Tradesea.
 
@@ -404,6 +417,9 @@ Omegga checks every finished session and downloads incomplete ones again. If Qua
 
 ### Can I backtest a scalping setup?
 Yes, by hand, with Replay in the Max plan: trade by trade over the last two months, then by the minute up to 6 months. Omegga does not run automated backtests.
+
+### Do my orders go through your servers?
+Never. On Windows, they leave your PC for your Quantower, then Rithmic. Omegga adds no server along the way.
 
 ### NQ or MNQ for scalping?
 Omegga shows both. Many read NQ, which says more, and trade MNQ, which is ten times smaller.
@@ -546,6 +562,16 @@ Monthly plans come with a free 48-hour trial, and you can stop any time from you
 - Langues: Français et anglais.
 - Éditeur: Azulix, éditeur indépendant français. En vente depuis décembre 2026.
 
+- Le footprint dès 19,99 €: Avec le DOM, le CVD, la VWAP, les profils de volume et le TPO. À l’année, 199 €.
+- Aucun serveur entre toi et le marché: Sous Windows, tes ordres vont de ton PC à ton Quantower, puis à Rithmic. Ils ne passent jamais par un serveur d’Omegga, et les données du marché non plus.
+- Rapide à l’écran: Un trade s’affiche moins d’un dixième de seconde après son arrivée sur ton PC, et Omegga te montre ce délai en direct. Les mesures.
+- Des séances contrôlées: Omegga retélécharge les séances incomplètes. Si un trou reste, il te le montre au lieu de le cacher.
+- Rien à racheter: Pas de flux de données à nous prendre, pas de licence Quantower ou MotiveWave : les versions gratuites et ton compte Rithmic suffisent.
+- Copieur, journal et verrou compris: Dès la première formule. Le journal se remplit tout seul et le copieur suit tes propres comptes.
+- Un stop avec chaque entrée: En réel, Omegga refuse une entrée sans stop, et bloque les nouvelles positions à ta limite de perte.
+- Deux mois à rejouer: Le Replay de la formule Max repasse les séances trade par trade, avec un compte démo à part.
+- Sur Mac, sans machine virtuelle: Puce Apple ou Intel, avec les mêmes graphiques que sur PC. Les ordres passent par Tradesea.
+
 ### Quel logiciel d'order flow marche sur Mac ?
 Omegga s'installe directement sur macOS 12 ou plus récent, puce Apple ou Intel, sans machine virtuelle. Il affiche le footprint, le DOM, le CVD, la VWAP et les profils de volume, avec MotiveWave Community, gratuit, pour recevoir les données Rithmic.
 
@@ -566,6 +592,9 @@ Non. La version gratuite suffit. Chez Quantower, le footprint, les profils de vo
 
 ### Omegga convient au scalping ?
 Oui. Omegga affiche les trades du CME un par un, en moins d'un dixième de seconde après leur arrivée dans Quantower, avec des bougies en ticks et un replay trade par trade sur deux mois en Max. Ce n'est pas un outil de trading haute fréquence. Les mesures sont ici.
+
+### Mes ordres passent par les serveurs d'Omegga ?
+Non. Sous Windows, tes ordres vont de ton PC à ton Quantower, puis à Rithmic. Il n'y a aucun serveur d'Omegga sur le trajet, donc aucun détour. Le délai qui reste est celui de ton PC, de ta connexion, de Quantower et de Rithmic.
 
 ### Omegga et Omega, c’est pareil ?
 Non. Omegga s'écrit avec deux g. C'est le terminal order flow publié par Azulix sur omegga.app, sans lien avec les produits qui s'appellent Omega.
@@ -921,7 +950,7 @@ Quand une position dure quelques secondes, chaque trade compte. Omegga lit les t
 - L'absorption (Pro et Max): Les prix qui encaissent sans céder, marqués une fois confirmés.
 - Le Replay (Max): Rejoue une séance trade par trade, sur les deux derniers mois, avec un compte démo à part.
 
-Sur un PC, le 27 novembre 2026, Omegga dessinait un trade 6 millisecondes après l'avoir reçu (la moitié des trades sont plus rapides). Avant ça, Omegga Bridge les prend dans Quantower toutes les 40 millisecondes environ. Ce n'est pas du trading haute fréquence : tes ordres passent par Quantower et Rithmic, et ta connexion compte aussi. Et en scalping, les commissions pèsent vite lourd : compte-les avant de commencer.
+Sur un PC, le 27 novembre 2026, Omegga dessinait un trade 6 millisecondes après l'avoir reçu (la moitié des trades sont plus rapides). Avant ça, Omegga Bridge les prend dans Quantower toutes les 40 millisecondes environ. Tes ordres, eux, ne font aucun détour : ils vont de ton PC à Quantower, puis à Rithmic, sans passer par un serveur d'Omegga. Le délai qui reste dépend de ton PC et de ta connexion. Ce n'est pas du trading haute fréquence, réservé aux machines installées à côté de la bourse. Et en scalping, les commissions pèsent vite lourd : compte-les avant de commencer.
 
 Sous Windows, tu analyses et tu trades dans Omegga. Sur Mac, tu as les mêmes graphiques et le même replay, et tes ordres passent par Tradesea.
 
@@ -933,6 +962,9 @@ Omegga contrôle chaque séance terminée et retélécharge celles qui sont inco
 
 ### Je peux tester mon scalping sur le passé ?
 Oui, à la main, avec le Replay de la formule Max : trade par trade sur les deux derniers mois, puis à la minute jusqu'à 6 mois. Omegga ne fait pas de backtest automatique.
+
+### Mes ordres passent par vos serveurs ?
+Non, jamais. Sous Windows, ils partent de ton PC vers ton Quantower, puis Rithmic. Omegga n'ajoute aucun serveur sur le trajet.
 
 ### NQ ou MNQ pour scalper ?
 Omegga affiche les deux. Beaucoup lisent le NQ, plus parlant, et tradent le MNQ, dix fois plus petit.
@@ -1059,3 +1091,51 @@ Non. Il montre ce qui s'échange. La décision reste la tienne.
 
 ### Et si je me trompe de formule ?
 Les formules au mois ont 48 h d'essai gratuit, et tu peux arrêter quand tu veux depuis ton compte Whop.
+
+## Omegga compared with ATAS, Bookmap, Quantower and Sierra Chart, prices checked December 22, 2026 (https://omegga.app/en/order-flow-software-compared.html)
+
+- Footprint on live futures, per month: Omegga €19.99, tax included (Basic); ATAS €69.95 before tax (Pro); Bookmap $99 (Global Plus); Quantower $35 (Volume Analysis, on the free version); Sierra Chart $46 (Package 11)
+- The same footprint, paid yearly: Omegga €199, tax included (Basic); ATAS €479.40 before tax (Pro); Bookmap $948 (Global Plus); Quantower $294 (Volume Analysis); Sierra Chart $358.80 (Package 11)
+- With the order book heatmap: Omegga €39.99, tax included (Pro); ATAS Included (Pro); Bookmap Included (Global Plus); Quantower $65 (with DOM Surface, or $70 all-in-one); Sierra Chart Included (Package 11)
+- On Mac: Omegga Yes, for analysis; ATAS Yes; Bookmap Yes; Quantower No, Windows; Sierra Chart No, Windows
+- Markets: Omegga NQ, ES and gold; ATAS Futures, stocks, crypto; Bookmap Futures, stocks, crypto; Quantower Futures, stocks, options, crypto; Sierra Chart Futures, stocks, forex, crypto
+- What ATAS does better: More markets, a much larger set of indicators, options tools and a lifetime licence.
+- What Bookmap does better: Heatmaps have been its speciality for years. It also covers stocks and crypto, with a lifetime licence.
+- What Quantower does better: Dozens of connections and almost every market. Some brokers include it for free. On Windows, Omegga actually relies on it.
+- What Sierra Chart does better: Almost unlimited settings and many more years behind it.
+
+### Who wrote this comparison?
+The Omegga team, so we are not neutral. That is why every price links to the publisher’s own page. Spotted a mistake? Write to support@omegga.app and we will fix it.
+
+### Is Omegga the cheapest?
+For footprint charts on live futures, yes among these five, monthly or yearly, at the prices shown on December 22, 2026. One exception: some brokers or prop firms include Quantower for free.
+
+### What about market data?
+They are separate everywhere, Omegga included. A Rithmic account can work with all five, and many prop firms provide one.
+
+### Is Omegga connected to these products?
+No. ATAS, Bookmap, Quantower and Sierra Chart are trademarks of their owners, named here for comparison. None of them endorses Omegga.
+
+## Omegga, ATAS, Bookmap, Quantower et Sierra Chart, prix relevés le 22 décembre 2026 (https://omegga.app/comparatif-order-flow.html)
+
+- Footprint sur les futures en direct, par mois: Omegga 19,99 € TTC (Basic); ATAS 69,95 € HT (Pro); Bookmap 99 $ (Global Plus); Quantower 35 $ (Volume Analysis, sur la version gratuite); Sierra Chart 46 $ (Package 11)
+- Le même footprint, payé à l’année: Omegga 199 € TTC (Basic); ATAS 479,40 € HT (Pro); Bookmap 948 $ (Global Plus); Quantower 294 $ (Volume Analysis); Sierra Chart 358,80 $ (Package 11)
+- Avec la heatmap du carnet: Omegga 39,99 € TTC (Pro); ATAS Comprise (Pro); Bookmap Comprise (Global Plus); Quantower 65 $ (avec DOM Surface, ou 70 $ tout compris); Sierra Chart Comprise (Package 11)
+- Sur Mac: Omegga Oui, pour l’analyse; ATAS Oui; Bookmap Oui; Quantower Non, Windows; Sierra Chart Non, Windows
+- Marchés: Omegga NQ, ES et or; ATAS Futures, actions, crypto; Bookmap Futures, actions, crypto; Quantower Futures, actions, options, crypto; Sierra Chart Futures, actions, Forex, crypto
+- Ce que ATAS fait mieux: Plus de marchés, un catalogue d'indicateurs bien plus large, des outils sur les options et une licence à vie.
+- Ce que Bookmap fait mieux: La heatmap est son métier depuis des années. Il couvre aussi les actions et la crypto, avec une licence à vie.
+- Ce que Quantower fait mieux: Des dizaines de connexions et presque tous les marchés. Certains courtiers l'offrent. Sous Windows, Omegga s'appuie d'ailleurs sur lui.
+- Ce que Sierra Chart fait mieux: Des réglages presque sans limite et beaucoup plus d’années de recul.
+
+### Qui a écrit ce comparatif ?
+L'équipe Omegga, donc on n'est pas neutres. C'est pour ça que chaque prix renvoie à la page de l'éditeur. Tu vois une erreur ? Écris à support@omegga.app et on corrige.
+
+### Omegga est le moins cher ?
+Pour un footprint sur les futures en direct, oui parmi ces cinq, au mois comme à l'année, aux prix affichés le 22 décembre 2026. Une exception : Quantower est parfois offert par un courtier ou une prop firm.
+
+### Et les données du marché ?
+Elles sont à part chez tout le monde, Omegga compris. Un compte Rithmic peut servir avec les cinq, et beaucoup de prop firms en donnent un.
+
+### Omegga est lié à ces logiciels ?
+Non. ATAS, Bookmap, Quantower et Sierra Chart sont des marques de leurs propriétaires, cités ici pour comparer. Aucun ne parraine Omegga.

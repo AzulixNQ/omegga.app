@@ -13,6 +13,7 @@ Omegga s'adresse aux traders de futures, en particulier en prop firm, qui veulen
 - Heatmap du carnet et icebergs
 - Page Macro : Fed, taux, COT
 - Swing Flow
+- Ordres envoyés du PC à Quantower puis Rithmic, sans serveur Omegga sur le trajet
 - Scalping : bougies en ticks, footprint au tick, trades affichés un par un
 - Replay trade par trade (2 mois) et statistiques de trading
 - Cartes de partage de trades en image ou en GIF animé
@@ -42,6 +43,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 
 ## Pages
 - [Omegga en bref](https://omegga.app/omegga-en-bref.html) : la fiche (prix, systèmes, données, limites)
+- [Comparatif](https://omegga.app/comparatif-order-flow.html) : Omegga, ATAS, Bookmap, Quantower et Sierra Chart, prix relevés chez chaque éditeur
 - [Tout le contenu en texte](https://omegga.app/llms-full.txt)
 - [Toutes les fonctions](https://omegga.app/fonctions.html)
 - [Footprint](https://omegga.app/footprint.html) : Qui achète et qui vend, à chaque prix de la bougie.
@@ -73,6 +75,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 ## In English
 Omegga (also written Omegga Terminal or Omegga Order Flow) is an order flow terminal for CME futures: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) and gold (GC, MGC). It runs on Windows with free Quantower and on Mac with free MotiveWave, on the trader's own Rithmic data. Plans: Basic €19.99, Pro €39.99, Max €59.99 a month, with a free 48-hour trial. It is not a signal service.
 - [About Omegga](https://omegga.app/en/about.html): fact sheet with price, platforms, data and limits
+- [Comparison](https://omegga.app/en/order-flow-software-compared.html): Omegga, ATAS, Bookmap, Quantower and Sierra Chart, with prices from each publisher
 - [Home](https://omegga.app/en/), [Features](https://omegga.app/en/features.html), [Pricing](https://omegga.app/en/pricing.html), [Install on Windows](https://omegga.app/en/install.html), [Install on Mac](https://omegga.app/en/install-mac.html), [FAQ](https://omegga.app/en/faq.html)
 - [Footprint charts](https://omegga.app/en/footprint-charts.html): Who buys and who sells, at every price of the candle.
 - [DOM](https://omegga.app/en/dom.html): Waiting orders, and what just traded.
