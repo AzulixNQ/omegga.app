@@ -19,7 +19,7 @@
       ['Open Omegga', 'Double-click the Omegga icon. Your key is already in the kit: it activates by itself.']];
     document.querySelectorAll('.dl-next .steps li').forEach(function (li, n) { if (!ST[n]) return; li.querySelector('b').textContent = ST[n][0]; li.querySelector('span').textContent = ST[n][1]; });
     var hp = $('.dl-help'); if (hp) { var dsc = hp.querySelector('a[href*="discord"]'); hp.textContent = ''; var add = function (x) { hp.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); }, lk = function (href, t) { var a = document.createElement('a'); a.href = href; a.textContent = t; return a; };
-      add('Everything is shown in the '); add(lk('installation.html', 'installation video')); add('. On a Mac, open the mac folder of the zip and follow the '); add(lk('installation-mac.html', 'Mac installation')); add('. Stuck? Open a ticket on our '); if (dsc) { dsc.textContent = 'Discord'; add(dsc); } else add('Discord'); add(' in #🥇｜ticket.'); }
+      add('Everything is shown in the '); add(lk('installation.html', 'installation video')); add('. On a Mac, open the mac folder of the zip and follow the '); add(lk('installation-mac.html', 'Mac installation')); add('. Stuck? Open a ticket on our '); if (dsc) { dsc.textContent = 'Discord'; add(dsc); } else add('Discord'); add(' in #🎫・ticket.'); }
     txt('.dl-none h2', 'No key yet?'); txt('.dl-none p', 'Try Omegga free for 48 hours on the monthly plans. Your key arrives right away.'); txt('.dl-none .btn', 'Try 48 h');
     txt('.dl-note', 'Your key only goes to Omegga’s licence server, to check your subscription and prepare your kit. The kit contains it to activate Omegga on your computer: do not share it.');
   }

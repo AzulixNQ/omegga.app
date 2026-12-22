@@ -88,4 +88,4 @@ Omegga (also written Omegga Terminal or Omegga Order Flow) is an order flow term
 
 ## Contact
 - E-mail : support@omegga.app
-- Discord (Noweiz HUB) : https://discord.gg/zVJuSdCjSG
+- Discord d'Omegga : https://discord.gg/65SrXuRffw
