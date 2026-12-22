@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var b = $('#cmp'), cv = $('canvas', b), l = $('.cmp-l', b), r = $('input', b), raf = 0, tient = false, K = .435;
-  var ORB = { debut: .46, fin: .56, alerte: true, nom: 'Range 9 h 30 – 9 h 45' }, o = { outil: 'range', graine: 44, opts: ORB, marche: 'NQ', sobre: true, grand: true, n: 130, haut: .18, bas: .12, part: 1 - K };
+  var b = $('#cmp'), cv = $('canvas', b), l = $('.cmp-l', b), r = $('input', b), raf = 0, tient = false, K = .3;
+  var ORB = { debut: .46, fin: .56, alerte: true, nom: 'Range 9 h 30 – 9 h 45' }, o = { outil: 'range', graine: 44, opts: ORB, marche: 'NQ', sobre: true, grand: true, n: 130, ech: true, haut: .06, bas: .02, part: 1 - K };
   function pose(k) { k = Math.max(.02, Math.min(.98, k)); o.part = 1 - k; l.style.left = k * 100 + '%'; r.value = k * 100; window.Apercu.dessine(cv, o); }
   function glisse() {
     cancelAnimationFrame(raf); if (still) return pose(K);
