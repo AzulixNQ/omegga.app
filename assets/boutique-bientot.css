@@ -2,7 +2,7 @@
    Mêmes règles que la vraie vitrine (/home/claude/boutique-site/proto/assets/boutique.css), d'où ce fichier est tiré. */
 :root { --alerte: #7FD8FF; --espace: #FFE14D; --viol: #C9B8FF; --bad: #FF8A8A; --panel: transparent; --marge: clamp(20px, 4vw, 72px); --vig: #0B0A0E; }
 body { background: #000; }
-.flux, body::before, body::after { display: none; }
+
 .bt-main { position: relative; z-index: 1; padding-bottom: 40px; min-height: 70vh; }
 .bt-main button, .bt-main input, .bt-main select, .bt-main textarea { font-family: inherit; }
 .bt-main [hidden] { display: none !important; }
