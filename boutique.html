@@ -25,14 +25,14 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
 <link rel="apple-touch-icon" href="assets/omegga-180.png">
 <link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=26d">
-<link rel="stylesheet" href="assets/boutique-bientot.css?v=26d">
+<link rel="stylesheet" href="assets/site.css?v=26e">
+<link rel="stylesheet" href="assets/boutique-bientot.css?v=26e">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/zVJuSdCjSG"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","inLanguage":"fr-FR","publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://omegga.app/"},{"@type":"ListItem","position":2,"name":"Boutique","item":"https://omegga.app/boutique.html"}]}]}</script>
 <script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
-<script src="assets/flux.js?v=26d" defer></script>
-<script src="assets/fx.js?v=26d" defer></script>
-<script src="assets/apercu.js?v=26d" defer></script>
-<script src="assets/boutique-bientot.js?v=26d" defer></script>
+<script src="assets/flux.js?v=26e" defer></script>
+<script src="assets/fx.js?v=26e" defer></script>
+<script src="assets/apercu.js?v=26e" defer></script>
+<script src="assets/boutique-bientot.js?v=26e" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -48,22 +48,22 @@
 </header>
 
 <main id="contenu" class="bt-main">
-  <section class="une"><div class="wrap une-g">
-    <div class="une-t">
-      <h1>La Boutique arrive.</h1>
-      <p>Des indicateurs, des alertes et des templates faits par la communauté, vérifiés par Omegga, qui s'ajoutent à ton graphique en un clic. On cherche ses premiers créateurs.</p>
-      <div class="v-cta"><a class="btn btn-buy" href="#vendre">Proposer mon outil</a></div>
-    </div>
-    <div>
-      <div class="verre scene">
+  <section class="une">
+    <div class="verre fen">
+      <div class="une-t">
+        <h1>La Boutique arrive.</h1>
+        <p>Des indicateurs, des alertes et des templates faits par la communauté, vérifiés par Omegga, qui s'ajoutent à ton graphique en un clic. On cherche ses premiers créateurs.</p>
+        <div class="v-cta"><a class="btn btn-buy" href="#vendre">Proposer mon outil</a></div>
+      </div>
+      <div class="scene">
         <div class="scene-h"><div class="menu-v v-choix" role="group" aria-label="Choisir un exemple"><button type="button" data-o="range" data-g="44" aria-pressed="true">Range d'ouverture</button><button type="button" data-o="bandes" data-g="73" aria-pressed="false">VWAP et bandes</button><button type="button" data-o="profil" data-g="88" aria-pressed="false">Profil de volume</button><button type="button" data-o="divergence" data-g="37" aria-pressed="false">Divergence de delta</button><button type="button" data-o="absorption" data-g="21" aria-pressed="false">Absorption</button></div></div>
         <div class="cmp" id="cmp"><canvas role="img" aria-label="Le même graphique sans puis avec un range d'ouverture"></canvas><input type="range" min="0" max="100" value="30" aria-label="Comparer le graphique sans et avec l'outil"><span class="cmp-l" style="left:30%"><b>Sans</b><i></i><b>Avec</b></span></div>
       </div>
-      <p class="bq-ex">Tire le trait pour comparer. Exemples sur une séance inventée, pas encore en vente.</p>
-    </div></div>
+    </div>
+    <p class="bq-ex">Tire le trait pour comparer. Exemples sur une séance inventée, pas encore en vente.</p>
   </section>
-  <div class="wrap">
-    <section class="bande ven" id="vendre">
+  <div class="plein">
+    <section class="bande ven verre" id="vendre">
       <div>
         <h2>Tu es développeur ? Vends ce que tu as construit.</h2>
         <p>Un indicateur, une alerte, un template d'espace de travail : tu l'écris dans Omegga, on le vérifie, et il est proposé à toute la communauté. Au mois, à l'année, à vie, ou gratuit.</p>
@@ -71,8 +71,10 @@
         <div class="v-cta"><a class="btn btn-buy" href="mailto:support@omegga.app?subject=Vendre%20dans%20la%20Boutique%20Omegga&body=Mon%20pseudo%20Omegga%20%3A%0ACe%20que%20fait%20mon%20outil%20%3A%0AIndicateur%2C%20alerte%20ou%20template%20%3A%0A%28joins%20une%20capture%20d%27%C3%A9cran%20si%20tu%20en%20as%20une%29%0A">Écrire à support@omegga.app</a><a class="nu" href="https://discord.gg/zVJuSdCjSG" rel="noopener">Ouvrir un ticket Discord</a></div>
         <p class="bq-pt">Sur Discord, c'est dans <strong class="tk">#🥇｜ticket</strong>, sur le serveur Noweiz HUB.</p>
       </div>
-      <div class="verre sim"><div class="sim-r"><strong id="sim-g"></strong><span id="sim-t"></span></div><label for="sim-p">Ton prix par mois <b id="sim-pv"></b></label><input type="range" id="sim-p" min="3" max="60" value="12"><label for="sim-a">Tes abonnés <b id="sim-av"></b></label><input type="range" id="sim-a" min="1" max="150" value="40"><div class="taux" id="sim-taux"><div data-t="10"><b>10 %</b>jusqu'à 500&nbsp;€</div><div data-t="8"><b>8 %</b>jusqu'à 2&nbsp;000&nbsp;€</div><div data-t="5"><b>5 %</b>au-delà</div></div><p class="bq-pr">Commission prévue, sur tes ventes TTC des 6 derniers mois. Un calcul, pas une promesse de revenu.</p></div>
+      <div class="sim"><div class="sim-r"><strong id="sim-g"></strong><span id="sim-t"></span></div><label for="sim-p">Ton prix par mois <b id="sim-pv"></b></label><input type="range" id="sim-p" min="3" max="60" value="12"><label for="sim-a">Tes abonnés <b id="sim-av"></b></label><input type="range" id="sim-a" min="1" max="150" value="40"><div class="taux" id="sim-taux"><div data-t="10"><b>10 %</b>jusqu'à 500&nbsp;€</div><div data-t="8"><b>8 %</b>jusqu'à 2&nbsp;000&nbsp;€</div><div data-t="5"><b>5 %</b>au-delà</div></div><p class="bq-pr">Commission prévue, sur tes ventes TTC des 6 derniers mois. Un calcul, pas une promesse de revenu.</p></div>
     </section>
+  </div>
+  <div class="wrap">
     <section class="bande ctl">
       <div><h2>De ton code à leur graphique</h2><p>Tu gardes ton code. Les membres reçoivent un outil qui marche, et qui ne peut rien faire d'autre que lire le marché, dessiner et prévenir.</p></div>
       <ul>

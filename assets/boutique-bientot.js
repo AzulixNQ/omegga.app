@@ -4,7 +4,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var b = $('#cmp'), cv = $('canvas', b), l = $('.cmp-l', b), r = $('input', b), raf = 0, tient = false, K = .3;
   var ORB = { debut: .46, fin: .56, alerte: true, nom: 'Range 9 h 30 – 9 h 45' }, o = { outil: 'range', graine: 44, opts: ORB, marche: 'NQ', sobre: true, grand: true, n: 130, ech: true, haut: .06, bas: .02, part: 1 - K };
-  function pose(k) { k = Math.max(.02, Math.min(.98, k)); o.part = 1 - k; l.style.left = k * 100 + '%'; r.value = k * 100; window.Apercu.dessine(cv, o); }
+  function pose(k) { k = Math.max(.02, Math.min(.98, k)); o.part = 1 - k; l.style.left = k * 100 + '%'; l.classList.toggle('g', k < .08); l.classList.toggle('d', k > .92); r.value = k * 100; window.Apercu.dessine(cv, o); }
   function glisse() {
     cancelAnimationFrame(raf); if (still) return pose(K);
     var t0 = performance.now(); (function f(t) { var k = Math.min(1, Math.max(0, (t - t0) / 1100)); pose(.98 + (K - .98) * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(f); })(t0);
@@ -29,4 +29,16 @@
     [].forEach.call(document.querySelectorAll('#sim-taux > div'), function (d) { d.classList.toggle('on', +d.dataset.t === t); });
   }
   $('#sim-p').addEventListener('input', calcul); $('#sim-a').addEventListener('input', calcul); calcul();
+})();
+/* Les fenêtres de verre : une lueur douce suit la souris, dans la fenêtre et le long de son bord. Rien ne tourne quand la souris ne bouge pas. */
+(function () {
+  'use strict';
+  var x = 0, y = 0, att = false, L = [];
+  function pose() {
+    att = false; L = document.querySelectorAll('.verre, .menu-v');
+    for (var i = 0; i < L.length; i++) { var e = L[i], q = e.getBoundingClientRect(), d = x > q.left && x < q.right && y > q.top && y < q.bottom; if (q.bottom < -400 || q.top > innerHeight + 400) continue; e.style.setProperty('--lx', (x - q.left).toFixed(0) + 'px'); e.style.setProperty('--ly', (y - q.top).toFixed(0) + 'px'); e.classList.toggle('lum', d); }
+  }
+  function bouge(e) { if (e.pointerType && e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; if (!att) { att = true; requestAnimationFrame(pose); } }
+  addEventListener('pointermove', bouge, { passive: true }); addEventListener('scroll', function () { if (x && !att) { att = true; requestAnimationFrame(pose); } }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', function () { x = y = -9999; pose(); });
 })();
