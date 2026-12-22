@@ -384,6 +384,12 @@ Most order flow software needs Windows. Omegga installs right on macOS, Apple si
 
 On Mac, Omegga sends no live orders and does not read your account: live trading, the trade copier, the risk guard and the journal of your live trades need Quantower, so Windows. One more thing: some prop firms only accept one connection at a time, while MotiveWave and Tradesea need two. Ask yours before you start.
 
+### Do I need Parallels or a Windows PC?
+Not for analysis. Omegga and MotiveWave both install directly on macOS, with no virtual machine and no VPS. You only need Windows to send live orders from Omegga itself.
+
+### Does it work with a Rithmic prop firm account?
+Yes: MotiveWave signs in with your Rithmic credentials, and Omegga reads the CME trades and order book. Ask your prop firm whether it allows two connections at once, because Tradesea uses one too.
+
 ### Do I need a recent Mac?
 macOS 12 or later, on Apple silicon (M1, M2 and up) or an Intel processor.
 
@@ -865,6 +871,12 @@ La plupart des logiciels d'order flow demandent Windows. Omegga s'installe direc
 - Le Replay (Max): Rejoue une séance trade par trade, sur ton Mac.
 
 Sur Mac, Omegga ne passe aucun ordre réel et ne lit pas ton compte : le trading réel, le copieur de trades, le garde-fou et le journal de tes vrais trades demandent Quantower, donc Windows. Autre point : certaines prop firms n'acceptent qu'une connexion à la fois, alors que MotiveWave et Tradesea en demandent deux. Pose la question à la tienne avant de commencer.
+
+### Il faut Parallels ou un PC Windows ?
+Non, pas pour analyser. Omegga et MotiveWave s'installent directement sur macOS, sans machine virtuelle ni VPS. Le PC Windows ne sert que pour passer tes ordres réels depuis Omegga.
+
+### Ça marche avec une prop firm sur Rithmic ?
+Oui : MotiveWave se connecte avec tes identifiants Rithmic, et Omegga lit les trades et le carnet du CME. Demande à ta prop firm si elle accepte deux connexions à la fois, car Tradesea en utilise une aussi.
 
 ### Il faut un Mac récent ?
 macOS 12 ou plus récent, sur une puce Apple (M1, M2 et suivantes) ou un processeur Intel.
