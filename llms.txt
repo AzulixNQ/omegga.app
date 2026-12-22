@@ -20,7 +20,7 @@ Omegga s'adresse aux traders de futures, en particulier en prop firm, qui veulen
 - Jusqu'à 6 mois d'historique
 
 ## Ce qu'il faut
-- Windows 10 ou 11 avec Quantower, ou un Mac (macOS 12 ou plus récent) avec MotiveWave (édition gratuite Community).
+- Windows 10 ou 11 avec Quantower, ou un Mac (macOS 12 ou plus récent) avec MotiveWave (version Standard ou au-dessus, payante, pour tout l'historique ; la gratuite, Community, ne donne le footprint, le delta et le CVD qu'en direct).
 - Un compte connecté par Rithmic avec les données du CME (compte de prop firm ou de courtier).
 - Google Chrome : Omegga s'ouvre dans sa propre fenêtre.
 
@@ -35,7 +35,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 - **Comment marche l'essai gratuit ?** Il existe sur les formules au mois. Tu mets ta carte, mais rien n'est prélevé pendant 48 h : tu as Omegga en entier, avec ta clé. Pour ne pas continuer, annule depuis ton compte Whop avant la fin des 48 h.
 - **Ça marche avec ma prop firm ?** Omegga marche avec tout compte connecté par Rithmic qui a les données du CME, comme les comptes de Lucid Trading. Avant de trader avec, vérifie les règles de ta prop firm sur les logiciels tiers.
 - **Quels marchés ?** Les futures du CME les plus tradés en order flow : le Nasdaq (NQ, MNQ), le S&P 500 (ES, MES) et l'or (GC, MGC), en graphique comme en trading. Le ticket propose toujours les deux contrats du marché du graphique actif. Les options et le gamma, eux, sont calculés pour le Nasdaq (QQQ ramené sur le NQ). En ce moment, ils sont en pause : on change de source de données.
-- **Et sur Mac ?** Oui, avec MotiveWave (l'édition gratuite suffit) à la place de Quantower. Sur Mac, Omegga sert à analyser : tes ordres, tu les passes dans Tradesea, connecté au même compte Rithmic. Le trading réel, les TP partiels et le copieur d'Omegga restent réservés à Windows. Tout est montré sur la page Omegga sur Mac.
+- **Et sur Mac ?** Oui, avec MotiveWave à la place de Quantower. Prends sa version Standard (payante) : la gratuite ne donne pas les trades passés, le footprint, le delta et le CVD n'y commencent qu'en direct. Sur Mac, Omegga sert à analyser : tes ordres, tu les passes dans Tradesea, connecté au même compte Rithmic. Le trading réel, les TP partiels et le copieur d'Omegga restent réservés à Windows. Tout est montré sur la page Omegga sur Mac.
 - **D'où vient l'historique, et jusqu'où ?** De ton propre compte Rithmic, par Quantower : 30 jours en Basic, 2 mois en Pro, et en Max 2 mois trade par trade puis jusqu'à 6 mois à la minute. Chaque séance complète est gardée sur ton PC, et Omegga vérifie qu'il ne manque rien : une séance incomplète est retéléchargée, et signalée sur le graphique si le trou reste.
 - **Où vont mes données ?** Tes données de marché restent sur ton PC : Omegga les lit dans ton Quantower. Tes trades (heures, prix, résultats, bougies autour de chaque trade) et tes notes partent dans ton compte omegga.app, pour ton journal et ton dashboard : visibles par toi seul, sauf si tu ouvres un lien de partage. Jamais ton numéro de compte. Tu peux couper cet envoi dans Omegga (Paramètres → Licence). Ta clé est vérifiée de temps en temps, avec une empreinte de ton PC, et Omegga marche aussi quelques jours sans internet.
 - **Je peux l'installer sur plusieurs PC ?** Une clé marche sur 1 PC. Pour changer de PC, libère l'ancien dans Paramètres, puis Licence, et entre ta clé sur le nouveau.
@@ -73,7 +73,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 - [Conditions de vente](https://omegga.app/conditions.html) et [mentions légales](https://omegga.app/mentions.html)
 
 ## In English
-Omegga (also written Omegga Terminal or Omegga Order Flow) is an order flow terminal for CME futures: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) and gold (GC, MGC). It runs on Windows with free Quantower and on Mac with free MotiveWave, on the trader's own Rithmic data. Plans: Basic €19.99, Pro €39.99, Max €59.99 a month, with a free 48-hour trial. It is not a signal service.
+Omegga (also written Omegga Terminal or Omegga Order Flow) is an order flow terminal for CME futures: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) and gold (GC, MGC). It runs on Windows with free Quantower and on Mac with MotiveWave (Standard edition or above for past trades), on the trader's own Rithmic data. Plans: Basic €19.99, Pro €39.99, Max €59.99 a month, with a free 48-hour trial. It is not a signal service.
 - [About Omegga](https://omegga.app/en/about.html): fact sheet with price, platforms, data and limits
 - [Comparison](https://omegga.app/en/order-flow-software-compared.html): Omegga, ATAS, Bookmap, Quantower and Sierra Chart, with prices from each publisher
 - [Home](https://omegga.app/en/), [Features](https://omegga.app/en/features.html), [Pricing](https://omegga.app/en/pricing.html), [Install on Windows](https://omegga.app/en/install.html), [Install on Mac](https://omegga.app/en/install-mac.html), [FAQ](https://omegga.app/en/faq.html)

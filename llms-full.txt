@@ -9,7 +9,7 @@
 - What it shows: Footprint charts, delta and CVD, big trades, DOM, order book heatmap, absorption, volume profile and TPO, VWAP. The heatmap and absorption start with the Pro plan.
 - What it adds: A trade copier, an automatic journal, a daily loss lock and, in Max, market replay.
 - Windows: Windows 10 or 11, with Quantower (free version). Analysis and live trading.
-- Mac: macOS 12 or later, Apple silicon or Intel, with MotiveWave (free edition). Analysis only, orders go through Tradesea.
+- Mac: macOS 12 or later, Apple silicon or Intel, with MotiveWave: Standard edition (paid) for the full history, the free one only gives footprint live. Analysis only, orders go through Tradesea.
 - Data: From your own Rithmic account, trade by trade, with the full order book. Omegga does not sell a data feed.
 - Price: Basic €19.99 (about $21), Pro €39.99 (about $43), Max €59.99 (about $64) a month. Yearly plans cost 10 months instead of 12.
 - Trial: 48 free hours on monthly plans.
@@ -21,14 +21,14 @@
 - No server between you and the market: On Windows, your orders go from your PC to your Quantower, then to Rithmic. They never pass through an Omegga server, and neither does the market data.
 - Fast on screen: A trade shows up less than a tenth of a second after it reaches your PC, and Omegga displays that delay live. See the measurements.
 - Checked sessions: Omegga downloads incomplete sessions again. If a gap remains, it shows you instead of hiding it.
-- Nothing else to buy: No data feed to buy from us, no Quantower or MotiveWave licence: the free versions and your Rithmic account are enough.
+- No data feed to buy: On Windows, free Quantower and your Rithmic account are enough. On Mac, footprint history needs MotiveWave Standard, which is paid.
 - Copier, journal and lock included: From the first plan. The journal fills itself in and the copier follows your own accounts.
 - A stop with every entry: In live trading, Omegga refuses an entry without a stop, and blocks new positions at your loss limit.
 - Two months to replay: Replay in the Max plan plays sessions back trade by trade, with a separate demo account.
 - On Mac, no virtual machine: Apple silicon or Intel, with the same charts as on PC. Orders go through Tradesea.
 
 ### Which order flow software works on Mac?
-Omegga installs directly on macOS 12 or later, Apple silicon or Intel, with no virtual machine. It shows footprint charts, DOM, CVD, VWAP and volume profile, using free MotiveWave Community to receive the Rithmic data.
+Omegga installs directly on macOS 12 or later, Apple silicon or Intel, with no virtual machine. It shows footprint charts, DOM, CVD, VWAP and volume profile. Rithmic data comes through MotiveWave: its Standard edition (paid) for the full history, its free edition for live data only.
 
 ### Which order flow software works with a Rithmic prop firm account?
 Omegga reads a prop firm account connected through Rithmic, such as Lucid Trading accounts. It tracks the daily loss, locks trading at the limit and copies trades between your own accounts. Always check your prop firm’s rules on third-party software.
@@ -426,10 +426,10 @@ Omegga shows both. Many read NQ, which says more, and trade MNQ, which is ten ti
 
 ## Order flow on Mac (https://omegga.app/en/order-flow-mac.html)
 
-Most order flow software needs Windows. Omegga installs right on macOS, Apple silicon or Intel, and reads the market through MotiveWave Community, which is free.
+Most order flow software needs Windows. Omegga installs right on macOS, Apple silicon or Intel, and reads the market through MotiveWave, connected to your Rithmic account.
 
 - Your Rithmic account: The one from your prop firm or broker, with CME data.
-- MotiveWave: It connects to Rithmic and receives the trades. The free edition is enough. You add the “Omegga Bridge” study to a chart.
+- MotiveWave: It connects to Rithmic and receives the trades. Get the Standard edition: the free one does not provide past trades. You add the “Omegga Bridge” study to a chart.
 - Omegga: It opens from your Dock, in its own window, with all your charts.
 - Tradesea: Your orders go through it, in your browser, on the same account.
 - Footprint and delta (all plans): Footprint, imbalances, delta and CVD, in the same detail as on Windows.
@@ -454,7 +454,7 @@ macOS 12 or later, on Apple silicon (M1, M2 and up) or an Intel processor.
 Quantower is Windows software. That is why Omegga goes through MotiveWave on Mac: no virtual machine needed.
 
 ### Do I have to pay for MotiveWave?
-The Community edition is free and is all Omegga needs.
+There is a free edition, Community, and it works with Omegga. But it does not provide past trades: footprint, delta and CVD only start live, when you open Omegga. For the full history you need the Standard edition or above, which is paid. MotiveWave offers a 14-day free trial.
 
 ### Is the price the same?
 Yes, plans are the same on Mac and Windows. One key works on one computer at a time.
@@ -554,7 +554,7 @@ Monthly plans come with a free 48-hour trial, and you can stop any time from you
 - Ce qu’il affiche: Footprint, delta et CVD, gros trades, DOM, heatmap du carnet, absorption, volume profile et TPO, VWAP. La heatmap et l’absorption commencent à la formule Pro.
 - Ce qu’il ajoute: Un copieur de trades, un journal automatique, un verrou sur la perte du jour et, en Max, un replay.
 - Windows: Windows 10 ou 11, avec Quantower (version gratuite). Analyse et trading réel.
-- Mac: macOS 12 ou plus récent, puce Apple ou Intel, avec MotiveWave (édition gratuite). Analyse seulement, les ordres passent par Tradesea.
+- Mac: macOS 12 ou plus récent, puce Apple ou Intel, avec MotiveWave : version Standard (payante) pour tout l’historique, la gratuite ne donne le footprint qu’en direct. Analyse seulement, les ordres passent par Tradesea.
 - Données: Celles de ton compte Rithmic, trade par trade, avec le carnet complet. Omegga ne vend pas de flux.
 - Prix: Basic 19,99 €, Pro 39,99 €, Max 59,99 € par mois. À l’année, 10 mois payés au lieu de 12.
 - Essai: 48 heures gratuites sur les formules au mois.
@@ -566,14 +566,14 @@ Monthly plans come with a free 48-hour trial, and you can stop any time from you
 - Aucun serveur entre toi et le marché: Sous Windows, tes ordres vont de ton PC à ton Quantower, puis à Rithmic. Ils ne passent jamais par un serveur d’Omegga, et les données du marché non plus.
 - Rapide à l’écran: Un trade s’affiche moins d’un dixième de seconde après son arrivée sur ton PC, et Omegga te montre ce délai en direct. Les mesures.
 - Des séances contrôlées: Omegga retélécharge les séances incomplètes. Si un trou reste, il te le montre au lieu de le cacher.
-- Rien à racheter: Pas de flux de données à nous prendre, pas de licence Quantower ou MotiveWave : les versions gratuites et ton compte Rithmic suffisent.
+- Pas de données à racheter: Sous Windows, la version gratuite de Quantower et ton compte Rithmic suffisent. Sur Mac, l’historique du footprint demande MotiveWave Standard, qui est payant.
 - Copieur, journal et verrou compris: Dès la première formule. Le journal se remplit tout seul et le copieur suit tes propres comptes.
 - Un stop avec chaque entrée: En réel, Omegga refuse une entrée sans stop, et bloque les nouvelles positions à ta limite de perte.
 - Deux mois à rejouer: Le Replay de la formule Max repasse les séances trade par trade, avec un compte démo à part.
 - Sur Mac, sans machine virtuelle: Puce Apple ou Intel, avec les mêmes graphiques que sur PC. Les ordres passent par Tradesea.
 
 ### Quel logiciel d'order flow marche sur Mac ?
-Omegga s'installe directement sur macOS 12 ou plus récent, puce Apple ou Intel, sans machine virtuelle. Il affiche le footprint, le DOM, le CVD, la VWAP et les profils de volume, avec MotiveWave Community, gratuit, pour recevoir les données Rithmic.
+Omegga s'installe directement sur macOS 12 ou plus récent, puce Apple ou Intel, sans machine virtuelle. Il affiche le footprint, le DOM, le CVD, la VWAP et les profils de volume. Les données Rithmic arrivent par MotiveWave : sa version Standard (payante) pour tout l'historique, sa version gratuite pour le direct seulement.
 
 ### Quel logiciel d'order flow pour un compte de prop firm Rithmic ?
 Omegga lit directement un compte de prop firm connecté par Rithmic, comme ceux de Lucid Trading. Il suit la perte du jour, verrouille le trading à la limite et copie les trades entre tes comptes. Vérifie toujours les règles de ta prop firm sur les logiciels tiers.
@@ -971,10 +971,10 @@ Omegga affiche les deux. Beaucoup lisent le NQ, plus parlant, et tradent le MNQ,
 
 ## Order flow sur Mac (https://omegga.app/order-flow-mac.html)
 
-La plupart des logiciels d'order flow demandent Windows. Omegga s'installe directement sur macOS, puce Apple ou Intel, et lit le marché grâce à MotiveWave Community, qui est gratuit.
+La plupart des logiciels d'order flow demandent Windows. Omegga s'installe directement sur macOS, puce Apple ou Intel, et lit le marché grâce à MotiveWave, connecté à ton compte Rithmic.
 
 - Ton compte Rithmic: Celui de ta prop firm ou de ton courtier, avec les données du CME.
-- MotiveWave: Il se connecte à Rithmic et reçoit les trades. L'édition gratuite suffit. Tu poses l'étude « Omegga Bridge » sur un graphique.
+- MotiveWave: Il se connecte à Rithmic et reçoit les trades. Prends la version Standard : la gratuite ne donne pas les trades passés. Tu poses l'étude « Omegga Bridge » sur un graphique.
 - Omegga: Il s'ouvre depuis ton Dock, dans sa propre fenêtre, avec tous tes graphiques.
 - Tradesea: Tes ordres passent par là, dans ton navigateur, sur le même compte.
 - Le footprint et le delta (toutes les formules): Footprint, déséquilibres, delta et CVD, au même niveau de détail que sous Windows.
@@ -999,7 +999,7 @@ macOS 12 ou plus récent, sur une puce Apple (M1, M2 et suivantes) ou un process
 Quantower est un logiciel Windows. C'est pour ça qu'Omegga passe par MotiveWave sur Mac : pas besoin de machine virtuelle.
 
 ### MotiveWave est payant ?
-L'édition Community est gratuite et suffit pour Omegga.
+Il existe une version gratuite, Community, et elle marche avec Omegga. Mais elle ne donne pas les trades passés : le footprint, le delta et le CVD n'y commencent qu'en direct, quand tu ouvres Omegga. Pour tout l'historique, il faut la version Standard ou au-dessus, qui est payante. MotiveWave propose 14 jours d'essai gratuit.
 
 ### Le prix est le même ?
 Oui, les formules sont les mêmes sur Mac et sur Windows. Une clé marche sur un ordinateur à la fois.
