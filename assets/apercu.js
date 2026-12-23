@@ -106,6 +106,17 @@
       x.fillStyle = rgba('#C9B8FF', .08); x.beginPath(); M.forEach((m, i) => { const y = g.Y(m[0] + m[1]); i ? x.lineTo(g.X(i), y) : x.moveTo(g.X(i), y); }); for (let i = g.n - 1; i >= 0; i--) x.lineTo(g.X(i), g.Y(M[i][0] - M[i][1])); x.fill(); tr(m => m[0] + m[1], rgba('#C9B8FF', .9), g.gr ? 1.6 : 1.2); tr(m => m[0] - m[1], rgba('#C9B8FF', .9), g.gr ? 1.6 : 1.2);
       x.lineWidth = g.gr ? 3 : 2.2; for (let i = 1; i < g.n; i++) { x.strokeStyle = M[i][0] >= M[i - 1][0] ? UP : '#9C88E8'; x.beginPath(); x.moveTo(g.X(i - 1), g.Y(M[i - 1][0])); x.lineTo(g.X(i), g.Y(M[i][0])); x.stroke(); }
     },
+    // les trois séances du jour : fond, haut, bas et taille de chacune
+    seances(x, g) {
+      const e = [0, .33, .64, 1].map(v => Math.round(g.n * v)); [['Asie', ICE], ['Londres', '#FFB066'], ['New York', '#C9B8FF']].forEach(([nom, col], k) => {
+        const L = g.S.slice(e[k], e[k + 1]), h = Math.max(...L.map(b => b.h)), l = Math.min(...L.map(b => b.l)), X0 = g.X(e[k]) - g.bw / 2, X1 = k === 2 ? g.x1 : g.X(e[k + 1] - 1) + g.bw / 2;
+        x.fillStyle = rgba(col, .11); x.fillRect(X0, g.Y(h), X1 - X0, g.Y(l) - g.Y(h)); ligne(x, g.Y(h), X0, X1, col, g.gr ? 2 : 1.5); ligne(x, g.Y(l), X0, X1, col, g.gr ? 2 : 1.5); if (g.gr) etiquette(x, g, nom + ' ' + Math.round(h - l) + ' pts', X0 + 4, g.Y(h) - g.fs * 2.1, col); });
+    },
+    // l'ouverture, le milieu du jour et celui de la veille
+    milieux(x, g) {
+      const z = Math.round(g.n * .3), mi = L => (Math.max(...L.map(b => b.h)) + Math.min(...L.map(b => b.l))) / 2, X0 = g.X(z) - g.bw / 2;
+      [['Ouverture', g.S[z].o, JAUNE, []], ['Milieu du jour', mi(g.S.slice(z)), '#C9B8FF', [7, 5]], ['Milieu de la veille', mi(g.S.slice(0, z)), ICE, [7, 5]]].forEach(([nom, p, col, tir], k) => { ligne(x, g.Y(p), X0, g.x1, col, g.gr ? (k ? 1.8 : 2.4) : (k ? 1.4 : 1.9), tir); if (g.gr) etiquette(x, g, nom + ' ' + prix(Math.round(p * 4) / 4), g.x1 - 6, g.Y(p) - g.fs * 1.9, col, !k, true); });
+    },
     theme(x, g) { bougies(x, g, ['#E9E4DA', '#5E6A86', '#0D1016']); },
     espace(x, g) {
       const w = g.x1 - g.x0, h = g.y1 - g.y0, R = rng(g.graine + 3), L = .27 * w, X = g.x1 - L, f = g.gr ? 12 : 7.5; x.fillStyle = '#0C0A10'; x.fillRect(X, g.y0, L, h); ligne(x, 0, 0, 0, '#000'); x.strokeStyle = 'rgba(255,255,255,.14)'; x.lineWidth = 1; x.strokeRect(X + .5, g.y0 + .5, L - 1, h * .62); x.strokeRect(X + .5, g.y0 + h * .62 + .5, L - 1, h * .38 - 1);
