@@ -2,7 +2,7 @@
    Rien de ce que rend le serveur n'est inséré comme HTML sans passer par esc(). */
 (function () {
   'use strict';
-  const API = (document.querySelector('[data-btq]') || document.body).dataset.btq + '/v1/boutique/';
+  const serveur = (document.querySelector('[data-btq]') || document.body).dataset.btq, API = serveur + '/v1/boutique/';
   const lis = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, ecris = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } };
   const q = new URLSearchParams(location.search).get('lang'), L = q === 'en' || q === 'fr' ? q : lis('omegga-lang') === 'en' ? 'en' : 'fr', EN = L === 'en'; if (q === 'en' || q === 'fr') ecris('omegga-lang', q);
   const typo = x => String(x).replace(/ (?=[»%€:;?!])/g, '\u00a0').replace(/« /g, '«\u00a0'), t = (fr, en) => EN ? en : typo(fr), $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -32,6 +32,7 @@
     formule: t('Cet outil demande une formule plus complète.', 'This tool needs a higher plan.'), pas_achete: t('Il faut d\'abord avoir cet outil.', 'You need to own this tool first.'), vendeur: t('C\'est réservé au vendeur de l\'outil, et il ne peut pas se noter lui-même.', 'Only the tool\'s seller can do this, and sellers can\'t rate themselves.'),
     inconnu: t('Cet outil n\'est plus en ligne.', 'This tool is no longer listed.'), avis_note: t('Choisis une note de 1 à 5.', 'Pick a rating from 1 to 5.'), avis_court: t('Écris au moins 10 caractères.', 'Write at least 10 characters.'), avis_lien: t('Pas de lien ni d\'adresse de site dans un avis.', 'No links or website addresses in a review.'), avis_insulte: t('Reste correct : cet avis ne peut pas être publié tel quel.', 'Keep it civil: this review can\'t be published as is.'),
     motif: t('Choisis un motif.', 'Pick a reason.'), texte_court: t('Explique le problème en une phrase au moins.', 'Describe the problem in at least one sentence.'), mail: t('Cette adresse mail n\'est pas valable.', 'This email address isn\'t valid.'), etat: t('Son état a changé entre-temps. Recharge la page.', 'Its status has changed. Reload the page.'),
+    pas_installe: t('Ajoute-le d\'abord : seuls ceux qui l\'ont peuvent le liker.', 'Add it first: only people who have it can like it.'), soi: t('Tu ne peux pas te suivre toi-même.', 'You can\'t follow yourself.'), trop_de_devs: t('Tu suis déjà 30 devs, le maximum.', 'You already follow 30 developers, the maximum.'), sans_compte: t('Il faut un compte Omegga pour recevoir les e-mails.', 'You need an Omegga account to get emails.'),
     trop_de_demandes: t('Trop de demandes d\'affilée : réessaie dans un moment.', 'Too many requests in a row: try again in a moment.'), reseau: t('Le serveur ne répond pas. Vérifie ta connexion et réessaie.', 'The server isn\'t responding. Check your connection and try again.')
   };
   class Refus extends Error { constructor(r, s) { super(ERR[r] || ERR.reseau); this.raison = r; this.statut = s; } }
@@ -67,5 +68,5 @@
     const f = () => { const P = +p.value, A = +a.value, m = P * A, x = taux(m * 6); $('#sim-pv').textContent = eur(P); $('#sim-av').textContent = A; $('#sim-g').innerHTML = eur(Math.round(m * (1 - x / 100))) + ' <small>' + t('par mois', 'a month') + '</small>'; $('#sim-t').textContent = t('pour toi sur ' + eur(m) + ' de ventes, une fois 6 mois passés à ce rythme. Commission : ' + x + ' %, avant les frais de paiement et tes impôts.', 'for you out of ' + eur(m) + ' in sales, after 6 months at that pace. Commission: ' + x + '%, before payment fees and your taxes.'); $$('#sim-taux > div').forEach(d => d.classList.toggle('on', +d.dataset.t === x)); };
     p.addEventListener('input', f); a.addEventListener('input', f); f();
   }
-  window.BTQ = { L, EN, t, $, $$, esc, eur, nb, note, jour, calme, lis, ecris, session, public_, poste, avecCompte, connexion, Refus, CATS, MARCHES, FORMULES, produit, court, peins, graphes, donnees, anime, dialogue, toast, taux, simulateur };
+  window.BTQ = { L, EN, serveur, t, $, $$, esc, eur, nb, note, jour, calme, lis, ecris, session, public_, poste, avecCompte, connexion, Refus, CATS, MARCHES, FORMULES, produit, court, peins, graphes, donnees, anime, dialogue, toast, taux, simulateur };
 })();

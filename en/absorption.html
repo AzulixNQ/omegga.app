@@ -24,15 +24,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/omegga-32.png">
 <link rel="apple-touch-icon" href="../assets/omegga-180.png">
 <link rel="preload" href="../assets/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=35">
-<link rel="stylesheet" href="../assets/verre.css?v=35">
-<link rel="stylesheet" href="../assets/fonction.css?v=35">
+<link rel="stylesheet" href="../assets/site.css?v=36">
+<link rel="stylesheet" href="../assets/verre.css?v=36">
+<link rel="stylesheet" href="../assets/fonction.css?v=36">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/65SrXuRffw","https://fr.trustpilot.com/review/omegga.app"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/en/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://omegga.app/en/features.html"},{"@type":"ListItem","position":3,"name":"Absorption","item":"https://omegga.app/en/absorption.html"}]},{"@type":"WebPage","@id":"https://omegga.app/en/absorption.html","url":"https://omegga.app/en/absorption.html","name":"Order Flow Absorption Indicator for Futures · Omegga Terminal","description":"Omegga spots absorption on NQ, ES and gold futures: an extreme price hit by heavy volume that holds, then leaves. The mark only appears once confirmed.","inLanguage":"en","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Absorption or iceberg, what is the difference?","acceptedAnswer":{"@type":"Answer","text":"An iceberg is one order that only shows a small part of itself. Absorption is an outcome: heavy volume hit an extreme price and it held, whatever was on the other side."}},{"@type":"Question","name":"Why does the mark come after the low?","acceptedAnswer":{"@type":"Answer","text":"Because it waits for price to confirm. A mark placed too early would be wrong every time the level breaks."}},{"@type":"Question","name":"Does it work on ES and gold?","acceptedAnswer":{"@type":"Answer","text":"Yes. The usual volume is worked out for each market."}},{"@type":"Question","name":"What about Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes, with MotiveWave: the calculation is the same."}}]}]}</script>
 <script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
-<script src="../assets/flux.js?v=35" defer></script>
-<script src="../assets/fx.js?v=35" defer></script>
-<script src="../assets/fonction.js?v=35" defer></script>
-<script src="../assets/verre.js?v=35" defer></script>
+<script src="../assets/flux.js?v=36" defer></script>
+<script src="../assets/fx.js?v=36" defer></script>
+<script src="../assets/fonction.js?v=36" defer></script>
+<script src="../assets/verre.js?v=36" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Skip to content</a>
@@ -64,7 +64,7 @@
   <section class="blk" aria-labelledby="t-dans">
     <div class="wrap">
       <div class="head"><h2 id="t-dans" data-split>Marked on<br>your chart.</h2></div>
-      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="../assets/f-absorption-en-m.webp?v=35" width="1138" height="1038"><img src="../assets/f-absorption-en.webp?v=35" width="2240" height="1260" loading="lazy" alt="Omegga: a confirmed absorption at an NQ low, on a 1-minute chart"></picture><figcaption>A real Omegga screenshot, with demo data.</figcaption></figure>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="../assets/f-absorption-en-m.webp?v=36" width="1138" height="1038"><img src="../assets/f-absorption-en.webp?v=36" width="2240" height="1260" loading="lazy" alt="Omegga: a confirmed absorption at an NQ low, on a 1-minute chart"></picture><figcaption>A real Omegga screenshot, with demo data.</figcaption></figure>
       <ul class="fo-liste"><li><h3>Confirmed, or nothing</h3><p>While volume is hitting, nothing says the level will hold. Omegga waits for price to move away before showing the mark.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Strong or not</h3><p>An extra outline when it comes at the end of a leg of at least 20 points on NQ.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Held or broken</h3><p>Its status updates afterwards: you see which ones held and which ones price eventually broke.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>Your settings</h3><p>Minimum volume, duration, confirmation distance, separate settings for highs and lows: all adjustable.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>An alert near your levels</h3><p>Omegga can alert you when an absorption is forming near a level, a VWAP or a line you drew.</p><p class="tags"><span class="pro">Pro</span></p></li><li><h3>CVD as support</h3><p>A tag tells you when <a href="cumulative-delta.html">CVD</a> makes a new extreme while price holds.</p><p class="tags"><span class="pro">Pro</span></p></li></ul>
     </div>
   </section>
