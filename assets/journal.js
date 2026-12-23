@@ -858,7 +858,7 @@
       if (!d || !d.ok) { root.appendChild(h('section', { class: 'jr-vide glass' }, h('h1', { class: 'jr-h1', text: d && d.raison === 'ferme' ? t.pub.ferme : t.pub.inconnu }), h('a', { class: 'btn btn-buy', href: '../', text: t.pub.omegga }))); return; }
       document.title = t.pub.titre(d.pseudo || 'Omegga') + ' · Omegga';
       var D = { jours: {}, comptes: {}, notes: { j: (d.notes && d.notes.j) || {}, t: {} }, reglages: { comptes: {} }, taille: null, pro: true, mois: d.mois };
-      Object.keys(d.jours || {}).forEach(function (j) { D.jours[j] = d.jours[j].map(function (x) { return { i: x.i, a: 'c', s: x.s, d: x.d, q: x.q || 1, e: x.e, x: x.x, t0: x.t0, t1: x.t1, p: d.dol ? x.p : x.pc, cp: [] }; }); });
+      Object.keys(d.jours || {}).forEach(function (j) { D.jours[j] = d.jours[j].map(function (x) { return { i: x.i, a: 'c', s: x.s, d: x.d, q: x.q || 1, e: x.e, x: x.x, t0: x.t0, t1: x.t1, p: d.dol ? x.p : x.pc || (x.g || 0) * 1e-6, cp: [] }; }); });
       var F = { compte: 'tous', demo: false }, Lx = liste(D, F), C = chiffres(Lx), unite = function (v) { return d.dol ? usd(v) : pc(v); };
       var ph = d.photo ? h('img', { class: 'jr-pub-ph', src: d.photo, alt: '' }) : h('span', { class: 'jr-pub-ph jr-pub-in', text: String(d.pseudo || '?').slice(0, 2).toUpperCase() });
       var titre = d.per === 'semaine' ? t.cetteSemaine : d.per === 'tout' ? t.depuisDebut : moisNom(d.mois) + ' ' + d.mois.slice(0, 4);
