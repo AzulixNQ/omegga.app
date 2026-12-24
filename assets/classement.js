@@ -35,13 +35,55 @@
     return a;
   }
   function fond(x) { if (!x.banniere || !/^[a-z0-9-]{2,30}$/.test(x.banniere)) return null; var im = el('img', 'bn-bg'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = 'assets/deco/b-' + x.banniere + '.webp'; im.onerror = function () { im.remove(); }; if (window.OmDeco) OmDeco.animer(im, x.banniere); return im; }
+  // 24/12 (Louis) : un membre cliqué ouvre sa fiche : ses trois périodes, ses chiffres de dev s'il a des outils dans la Boutique, et son profil public s'il l'a ouvert
+  var SRV = 'https://omegga.azulix.workers.dev/v1/', VUS = {}, dlg = null, qui = '', CAT = null, QUAND = { semaine: 'Cette semaine', mois: 'Ce mois-ci', tout: 'Depuis le début' };
+  function lire(p) { return fetch(API + p, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { VUS[p] = { at: Date.now(), d: d }; return d; }); }
+  function serveur(c) { return fetch(SRV + c).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function meme(a, b) { return String(a || '').replace(/^@/, '').toLowerCase() === String(b || '').replace(/^@/, '').toLowerCase(); }
+  function lienDe(p) { return String(p).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function fiche(x) {
+    if (!window.HTMLDialogElement) return;
+    if (!dlg) { dlg = el('dialog', 'pf'); document.body.appendChild(dlg); dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); dlg.addEventListener('close', function () { qui = ''; }); }
+    qui = x.pseudo; dlg.textContent = ''; dlg.setAttribute('aria-labelledby', 'pf-t');
+    var bg = fond(x), box = el('div', 'pf-in'); if (bg) { var f = el('div', 'pf-f'); f.appendChild(bg); dlg.appendChild(f); }
+    var fer = el('button', 'pf-x', '×'); fer.type = 'button'; fer.setAttribute('aria-label', 'Fermer'); fer.addEventListener('click', function () { dlg.close(); });
+    var tete = el('div', 'pf-h'), nm = el('div', 'pf-nm'), h = el('h2', '', x.pseudo), tg = fdr(x); h.id = 'pf-t'; tete.tabIndex = -1; tete.setAttribute('autofocus', ''); nm.appendChild(h); if (tg) nm.appendChild(tg); nm.appendChild(el('p', '', 'Sur un compte de ' + x.taille)); tete.appendChild(avatar(x, 84)); tete.appendChild(nm);
+    var t = el('table', 'pf-tb'), hr = el('tr'), th = el('thead'), tb = el('tbody'), lg = {};
+    [['Période', 'vh'], ['Place', ''], ['Gain', ''], ['P&L', 'hide-s'], ['Gagnants', ''], ['Trades', 'hide-s']].forEach(function (k) { var c = el('th', k[1] === 'vh' ? '' : k[1]); c.scope = 'col'; if (k[1] === 'vh') c.appendChild(el('span', 'vh', k[0])); else c.textContent = k[0]; hr.appendChild(c); });
+    th.appendChild(hr); t.appendChild(th); ORDER.forEach(function (p) { var r = lg[p] = el('tr'), c = el('th', '', QUAND[p]); c.scope = 'row'; r.appendChild(c); tb.appendChild(r); }); t.appendChild(tb);
+    var dev = el('div', 'pf-dev'), act = el('div', 'pf-a'), mot = el('p', 'pf-n'); dev.hidden = act.hidden = true;
+    [tete, t, dev, act, mot].forEach(function (e) { box.appendChild(e); }); dlg.appendChild(box); dlg.appendChild(fer);
+    function ligne(p, d) {
+      var r = lg[p], y = d && (d.liste || []).filter(function (z) { return z.pseudo === x.pseudo; })[0]; while (r.children.length > 1) r.lastChild.remove();
+      if (!y) { var v = el('td', 'pf-v', d === undefined ? '…' : d ? 'Pas classé, il faut 3 trades' : 'Pas de réponse'); v.colSpan = 5; r.appendChild(v); return; }
+      r.appendChild(el('td', '', y.rang + (y.rang === 1 ? 'er' : 'e'))); r.appendChild(el('td', 'pc ' + (y.pct >= 0 ? 'up' : 'dn'), pct(y.pct))); r.appendChild(el('td', 'hide-s', usd(y.pnl))); r.appendChild(el('td', '', win(y.win))); r.appendChild(el('td', 'hide-s', String(y.trades)));
+    }
+    ORDER.forEach(function (p) { var c = VUS[p]; if (c && Date.now() - c.at < 180000) { ligne(p, c.d); return; } ligne(p); lire(p).then(function (d) { if (qui === x.pseudo) ligne(p, d); }).catch(function () { if (qui === x.pseudo) ligne(p, null); }); });
+    if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+    function bouton(txt, href, cls) { var a = el('a', 'btn ' + cls, txt); a.href = href; act.appendChild(a); act.hidden = false; }
+    (CAT || (CAT = serveur('boutique/catalogue'))).then(function (c) {
+      var L = ((c && c.ouvert && c.produits) || []).filter(function (p) { return meme(p.vendeur, x.pseudo); }), s = function (k) { return L.reduce(function (a, p) { return a + (p[k] || 0); }, 0); };
+      if (!c) CAT = null; var l = lienDe(x.pseudo);
+      return Promise.all([L.length ? serveur('boutique/dev?v=' + encodeURIComponent(x.pseudo)) : null, L.length || l.length < 3 ? null : serveur('p/' + l)]).then(function (R) {
+        if (qui !== x.pseudo) return; var D = R[0] && R[0].dev, pub = D ? D.page : R[1] && R[1].ok && meme(R[1].pseudo, x.pseudo) ? l : '';
+        if (L.length) {
+          var dl = el('dl'); dev.appendChild(el('h3', '', 'Dans la Boutique'));
+          [[L.length, 'outil', 'outils'], [s('installs'), 'téléchargement', 'téléchargements'], [s('likes'), 'like', 'likes'], [s('favs'), 'favori', 'favoris']].concat(D ? [[D.abonnes, 'abonné', 'abonnés']] : []).forEach(function (k) { var d = el('div'); d.appendChild(el('dt', '', k[0] > 1 ? k[2] : k[1])); d.appendChild(el('dd', '', nf0.format(k[0]))); dl.appendChild(d); });
+          dev.appendChild(dl); dev.hidden = false; bouton('Voir ses outils', 'boutique.html#v-' + encodeURIComponent(L[0].vendeur.replace(/^@/, '')), 'btn-buy');
+        }
+        if (pub) bouton('Voir son profil complet', 'p/?' + pub, L.length ? 'btn-ghost' : 'btn-buy'); else mot.textContent = 'Son profil public est fermé : seuls ses résultats au classement s’affichent.';
+      });
+    });
+  }
+  function nomme(x, cls) { var b = el('button', cls + ' pf-o', x.pseudo); b.type = 'button'; b.title = 'Voir le profil de ' + x.pseudo; b.setAttribute('aria-haspopup', 'dialog'); return b; }
+  function ouvre(e, x) { e.classList.add('pf-c'); e.addEventListener('click', function () { if (!String(window.getSelection ? getSelection() : '')) fiche(x); }); return e; }
   function stat(dl, k, v) { var d = el('div'); d.appendChild(el('dt', '', k)); d.appendChild(el('dd', '', v)); dl.appendChild(d); }
 
   function card(x) {
     var li = el('li', 'pod-c glass glow p' + x.rang), bg = fond(x);
     if (bg) { li.classList.add('a-bn'); li.appendChild(bg); }
     li.appendChild(rank(x.rang));
-    var who = el('div', 'pod-who'), nm = el('div', 'pod-nm'), ps = el('b', 'pod-ps', x.pseudo); ps.title = x.pseudo; nm.appendChild(ps);
+    var who = el('div', 'pod-who'), nm = el('div', 'pod-nm'); nm.appendChild(nomme(x, 'pod-ps'));
     var t = fdr(x); if (t) nm.appendChild(t);
     who.appendChild(avatar(x, x.rang === 1 ? 58 : 48)); who.appendChild(nm); li.appendChild(who);
     var p = el('p', 'pod-pc ' + (x.pct >= 0 ? 'up' : 'dn')), n = el('span', '', pct(x.pct));
@@ -51,7 +93,7 @@
     var dl = el('dl', 'pod-st');
     stat(dl, 'P&L', usd(x.pnl)); stat(dl, 'Gagnants', win(x.win)); stat(dl, 'Trades', String(x.trades));
     li.appendChild(dl);
-    return li;
+    return ouvre(li, x);
   }
   function free(r, p, n) {
     var li = el('li', 'pod-c free p' + r);
@@ -104,10 +146,10 @@
       L.slice(3, 3 + nMore).forEach(function (x) {
         var li = el('li', 'pod-row');
         li.appendChild(el('span', 'rk', String(x.rang)));
-        li.appendChild(avatar(x, 30)); li.appendChild(el('b', 'ps', x.pseudo));
+        li.appendChild(avatar(x, 30)); li.appendChild(nomme(x, 'ps'));
         li.appendChild(el('span', 'pc ' + (x.pct >= 0 ? 'up' : 'dn'), pct(x.pct)));
         li.appendChild(el('span', 'tr', x.trades + ' trades'));
-        more.appendChild(li);
+        more.appendChild(ouvre(li, x));
       });
     }
     function renderTable(d) {
@@ -120,13 +162,13 @@
       L.slice(0, 200).forEach(function (x) {
         var r = el('tr', x.rang <= 3 ? 't' + x.rang : '');
         r.appendChild(el('td', 'rk', String(x.rang)));
-        var tdp = el('td', 'ps'), sp = el('span', 'ps-in'); sp.appendChild(avatar(x, 28)); sp.appendChild(el('span', 'ps-nm', x.pseudo)); tdp.appendChild(sp); r.appendChild(tdp);
+        var tdp = el('td', 'ps'), sp = el('span', 'ps-in'); sp.appendChild(avatar(x, 28)); sp.appendChild(nomme(x, 'ps-nm')); tdp.appendChild(sp); r.appendChild(tdp);
         r.appendChild(el('td', 'hide-s', x.taille));
         r.appendChild(el('td', 'pc ' + (x.pct >= 0 ? 'up' : 'dn'), pct(x.pct)));
         r.appendChild(el('td', 'hide-s ' + (x.pnl >= 0 ? 'up' : 'dn'), usd(x.pnl)));
         r.appendChild(el('td', '', win(x.win)));
         r.appendChild(el('td', 'hide-s', String(x.trades)));
-        tb.appendChild(r);
+        tb.appendChild(ouvre(r, x));
       });
       t.appendChild(tb); box.textContent = ''; box.appendChild(t);
     }
@@ -149,8 +191,7 @@
       else if (anim && pod && played) count(pod, 0, 700);
     }
     function get(p) {
-      return fetch(API + p, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (d) { cache[p] = { at: Date.now(), d: d }; return d; });
+      return lire(p).then(function (d) { cache[p] = { at: Date.now(), d: d }; return d; });
     }
     function pick() {
       var i = 0, best = null;
