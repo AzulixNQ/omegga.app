@@ -33,7 +33,8 @@
       pasClasse: function (n) { return n > 0 ? 'Pas encore classé : encore ' + n + ' trade' + (n > 1 ? 's' : '') : 'Pas encore classé'; }, gagnants: 'Gagnants', trades: 'Trades', voirClassement: 'Voir le classement',
       statsVide: 'Tes chiffres arrivent depuis Omegga dès que tu trades avec un compte réel.',
       photoAjouter: 'Ajouter une photo', photoChanger: 'Changer ma photo', photoRetirer: 'Retirer ma photo', photoEnvoi: 'Envoi de la photo…', photoOk: 'Photo enregistrée : elle apparaît au classement.', photoRetiree: 'Photo retirée.',
-      decoNote: 'Ta bannière et ton cadre se choisissent dans Omegga : Profil → Mes bannières, puis Mes cadres d’avatar.', fondateur: function (n) { return n === 0 ? 'Créateur d’Omegga' : 'Fondateur n°\u00A0' + n; },
+      decoNote: 'Ta bannière et ton cadre se choisissent dans Omegga : Profil → Mes bannières, puis Mes cadres d’avatar.',
+      dcBan: 'Changer ma bannière', dcCad: 'Changer mon cadre', dcBanT: 'Ta bannière', dcCadT: 'Ton cadre', dcBanS: 'Elle habille ta place au classement et tes cartes de partage.', dcCadS: 'Il entoure ta photo, ici, au classement et dans Omegga.', dcOk: 'Enregistré. Omegga le reprend tout seul, et le classement change dans les 2 minutes.', dcVerr: 'À débloquer avec tes trades', dcFermer: 'Fermer', dcNb: function (n, m) { return n + ' sur ' + m + ' débloqués'; }, dcCadre: function (n) { return 'Se débloque avec la bannière « ' + n + ' ».'; }, dcVide: 'Ouvre Omegga une fois avec la dernière mise à jour : ce que tu as débloqué apparaîtra ici, et tu pourras choisir depuis le site.', fondateur: function (n) { return n === 0 ? 'Créateur d’Omegga' : 'Fondateur n°\u00A0' + n; },
       monCompte: 'Mon compte', langue: 'Langue', changerMdp: 'Changer de mot de passe', ancien: 'Mot de passe actuel', mdpOk: 'Mot de passe changé.',
       supprimer: 'Supprimer mon compte', supprimerTxt: 'Ton compte est effacé (adresse, mot de passe, pseudo réservé). Tes clés et ton abonnement Whop ne changent pas.', supprimerOk: 'Ton compte est supprimé.',
       formules: { basic: 'Basic', pro: 'Pro', max: 'Max', beta: 'Bêta' },
@@ -45,6 +46,7 @@
         cle_inconnue: 'Cette clé n’existe pas. Recopie-la depuis Whop, sans espace avant ou après.', autre_produit: 'Cette clé ne correspond pas à Omegga.',
         deja_relie: 'Cette clé est déjà reliée à un compte. Connecte-toi, ou fais « Mot de passe oublié ».', email_requis: 'Indique ton adresse mail : on t’y envoie le lien.',
         mail_indisponible: 'L’envoi du mail ne marche pas pour l’instant. Réessaie dans quelques minutes, ou écris-nous sur le Discord.', whop_indisponible: 'Whop ne répond pas : réessaie dans quelques minutes.',
+        verrouille: 'Tu ne l’as pas encore débloqué.', deco_omegga: 'Ouvre Omegga une fois avec la dernière mise à jour, puis reviens ici.',
         image: 'Ce fichier n’est pas une image (JPEG, PNG ou WebP).', image_lourde: 'Cette image est trop lourde.', photo_bloquee: 'Ta photo a été retirée par l’équipe d’Omegga : tu ne peux plus en mettre. Écris-nous sur le Discord si c’est une erreur.',
         trop_de_liberations: 'Tu as déjà changé de PC 3 fois ces 30 derniers jours.', session: 'Ta session a expiré : reconnecte-toi.', reseau: 'Le serveur ne répond pas. Réessaie dans un moment.', erreur: 'Une erreur est survenue. Réessaie dans un moment.'
       },
@@ -71,7 +73,8 @@
       pasClasse: function (n) { return n > 0 ? 'Not ranked yet: ' + n + ' more trade' + (n > 1 ? 's' : '') : 'Not ranked yet'; }, gagnants: 'Winners', trades: 'Trades', voirClassement: 'See the leaderboard',
       statsVide: 'Your numbers come from Omegga as soon as you trade on a real account.',
       photoAjouter: 'Add a photo', photoChanger: 'Change my photo', photoRetirer: 'Remove my photo', photoEnvoi: 'Uploading the photo…', photoOk: 'Photo saved: it shows on the leaderboard.', photoRetiree: 'Photo removed.',
-      decoNote: 'Your banner and frame are chosen in Omegga: Profile → My banners, then My avatar frames.', fondateur: function (n) { return n === 0 ? 'Omegga’s creator' : 'Founder #' + n; },
+      decoNote: 'Your banner and frame are chosen in Omegga: Profile → My banners, then My avatar frames.',
+      dcBan: 'Change my banner', dcCad: 'Change my frame', dcBanT: 'Your banner', dcCadT: 'Your frame', dcBanS: 'It dresses your leaderboard spot and your share cards.', dcCadS: 'It surrounds your photo here, on the leaderboard and in Omegga.', dcOk: 'Saved. Omegga picks it up on its own, and the leaderboard changes within 2 minutes.', dcVerr: 'Unlock with your trades', dcFermer: 'Close', dcNb: function (n, m) { return n + ' of ' + m + ' unlocked'; }, dcCadre: function (n) { return 'Unlocks with the “' + n + '” banner.'; }, dcVide: 'Open Omegga once with the latest update: what you have unlocked will show here, and you will be able to choose from the site.', fondateur: function (n) { return n === 0 ? 'Omegga’s creator' : 'Founder #' + n; },
       monCompte: 'My account', langue: 'Language', changerMdp: 'Change password', ancien: 'Current password', mdpOk: 'Password changed.',
       supprimer: 'Delete my account', supprimerTxt: 'Your account is erased (address, password, reserved nickname). Your keys and your Whop subscription do not change.', supprimerOk: 'Your account is deleted.',
       formules: { basic: 'Basic', pro: 'Pro', max: 'Max', beta: 'Beta' },
@@ -83,6 +86,7 @@
         cle_inconnue: 'This key does not exist. Copy it again from Whop, without spaces.', autre_produit: 'This key is not an Omegga key.',
         deja_relie: 'This key is already linked to an account. Log in, or use “Forgot your password”.', email_requis: 'Enter your email address: we send the link there.',
         mail_indisponible: 'Sending emails does not work right now. Try again in a few minutes, or write to us on Discord.', whop_indisponible: 'Whop is not responding: try again in a few minutes.',
+        verrouille: 'You have not unlocked it yet.', deco_omegga: 'Open Omegga once with the latest update, then come back here.',
         image: 'This file is not an image (JPEG, PNG or WebP).', image_lourde: 'This image is too heavy.', photo_bloquee: 'Your photo was removed by the Omegga team: you can no longer add one. Write to us on Discord if this is a mistake.',
         trop_de_liberations: 'You already switched computers 3 times in the last 30 days.', session: 'Your session expired: log in again.', reseau: 'The server is not responding. Try again in a moment.', erreur: 'Something went wrong. Try again in a moment.'
       },
@@ -234,6 +238,34 @@
       im.src = url;
     });
   }
+  // 24/12 (Louis : « modifier nos cadres et cartes dans notre profil ») : choisir sa bannière ou son cadre parmi ce qu'Omegga a débloqué (serveur v18 : c.deco)
+  function choisirDeco(quoi) {
+    var N = window.OmDecoNoms, R = compte && compte.deco, en = L === 'en' ? 2 : 1, ban = quoi === 'b'; if (!N || !window.HTMLDialogElement) return;
+    var d = h('dialog', { class: 'dcx', 'aria-labelledby': 'dcx-t' }), m = msg(), change = false, occ = false; document.body.appendChild(d);
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); d.addEventListener('close', function () { d.remove(); if (change && vue === 'moi') vueMoi(); });
+    var tete = h('div', { class: 'dcx-h', tabindex: '-1', autofocus: 'autofocus' }, h('h2', { id: 'dcx-t', text: ban ? t.dcBanT : t.dcCadT }), h('p', { text: ban ? t.dcBanS : t.dcCadS }), m), fermer = h('button', { type: 'button', class: 'pf-x', 'aria-label': t.dcFermer, text: '×', onclick: function () { d.close(); } });
+    if (!R) { tete.appendChild(h('p', { class: 'dcx-v', text: t.dcVide })); d.appendChild(tete); d.appendChild(fermer); d.showModal(); return; }
+    var deb = function (x) { return R.all || R.d.indexOf(x) >= 0; }, nomB = function (id) { var y = N.b.filter(function (z) { return z[0] === id; })[0]; return y ? y[en] : id; };
+    var T = ban ? N.b.map(function (x) { return { id: x[0] === 'aurore' ? '' : x[0], nom: x[en], ok: !x[6] || deb(x[0]), sous: N.r[x[3]][en - 1], r: x[3], com: x[en + 3], img: x[0] === 'aurore' ? '' : 'b-' + x[0] }; })
+      : N.c.map(function (x) { return { id: x[0] === 'simple' ? '' : x[0], nom: x[en], ok: !x[3] || deb(x[3]), sous: '', com: x[3] ? t.dcCadre(nomB(x[3])) : '', img: 'c-' + x[0] }; });
+    var L1 = T.filter(function (x) { return x.ok; }), L2 = T.filter(function (x) { return !x.ok; });
+    function vig(x) {
+      var v = h('span', { class: 'dcx-i' + (x.img ? '' : ' au') }); if (ban) { if (x.img) v.appendChild(h('img', { alt: '', loading: 'lazy', decoding: 'async', src: 'assets/deco/' + x.img + '.webp' })); return v; }
+      var a = h('span', { class: 'av' }); a.style.setProperty('--av', '58px');
+      if (/^https:\/\/[a-z0-9.-]+\/v1\/photo\/[0-9a-f]{16}\.\d+$/.test(compte.photo || '')) a.appendChild(h('img', { class: 'av-ph', alt: '', src: compte.photo })); else { var i = h('span', { class: 'av-in', 'data-i': initiales(compte.pseudo) }); i.style.setProperty('--h', teinte(compte.pseudo)); a.appendChild(i); }
+      a.appendChild(h('img', { class: 'av-fr', alt: '', loading: 'lazy', decoding: 'async', src: 'assets/deco/' + x.img + '.webp' })); v.appendChild(a); return v;
+    }
+    var g = h('div', { class: 'dcx-g' + (ban ? '' : ' c'), role: 'group', 'aria-labelledby': 'dcx-t' });
+    L1.forEach(function (x) {
+      var b = h('button', { type: 'button', class: 'dcx-c', 'aria-pressed': (ban ? R.b : R.c) === x.id ? 'true' : 'false', 'data-id': x.id, onclick: function () {
+        if (occ || b.getAttribute('aria-pressed') === 'true') return; occ = true; var av = g.querySelector('[aria-pressed=true]'); if (av) av.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-pressed', 'true'); dire(m, '…', true);
+        api('deco', ban ? { banniere: x.id } : { cadre: x.id }).then(function (r) { occ = false; if (!r.ok) { b.setAttribute('aria-pressed', 'false'); if (av) av.setAttribute('aria-pressed', 'true'); dire(m, erreur(r)); return; } compte = r.compte; R = compte.deco || R; change = true; dire(m, t.dcOk, true); });
+      } }, vig(x), h('b', { text: x.nom }), x.sous ? h('small', { class: 'r-' + x.r, text: x.sous }) : null); g.appendChild(b);
+    });
+    var dans = h('div', { class: 'dcx-in' }, h('p', { class: 'dcx-n', text: t.dcNb(L1.length, T.length) }), g);
+    if (L2.length) { dans.appendChild(h('h3', { text: t.dcVerr })); dans.appendChild(h('ul', { class: 'dcx-g v' + (ban ? '' : ' c') }, L2.map(function (x) { return h('li', { class: 'dcx-c' }, vig(x), h('b', { text: x.nom }), h('small', { text: x.com })); }))); }
+    d.appendChild(tete); d.appendChild(dans); d.appendChild(fermer); d.showModal(); var s = g.querySelector('[aria-pressed=true]'); if (s) dans.scrollTop = Math.max(0, s.offsetTop - 120);
+  }
   function profil(c, info) {
     var mph = msg(), inp = h('input', { type: 'file', accept: 'image/*', class: 'vh', id: 'f-photo', tabindex: '-1' });
     inp.addEventListener('change', function () {
@@ -243,6 +275,7 @@
     });
     var actions = h('div', { class: 'cpt-act cpt-pf-act' },
       c.photoBloquee ? null : h('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: c.photo ? t.photoChanger : t.photoAjouter, onclick: function () { inp.click(); } }),
+      c.deco === undefined ? null : h('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: t.dcBan, onclick: function () { choisirDeco('b'); } }), c.deco === undefined ? null : h('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: t.dcCad, onclick: function () { choisirDeco('c'); } }),
       c.photo ? h('button', { type: 'button', class: 'cpt-lien', text: t.photoRetirer, onclick: function () { api('photo', { supprimer: true }).then(function (r) { if (!r.ok) { dire(mph, erreur(r)); return; } compte = r.compte; vueMoi(t.photoRetiree); }); } }) : null,
       h('button', { type: 'button', class: 'cpt-lien cpt-deco', text: t.deconnexion, onclick: function () { api('deconnexion').then(function () { garderSession(null); compte = null; if (window.OmeggaJournal) OmeggaJournal.oublier(); vueConnexion(); }); } }));
     var bn = c.banniere && /^[a-z0-9-]{2,30}$/.test(c.banniere) ? h('img', { class: 'bn-bg', alt: '', src: 'assets/deco/b-' + c.banniere + '.webp' }) : null;
@@ -254,7 +287,7 @@
           h('p', { class: 'cpt-mail', text: c.email }))),
       actions, inp, c.photoBloquee ? h('p', { class: 'cpt-msg ko', text: t.err.photo_bloquee }) : mph,
       info ? h('p', { class: 'cpt-info ok', text: info }) : null,
-      h('p', { class: 'cpt-pf-note', text: t.decoNote }));
+      c.deco === undefined ? h('p', { class: 'cpt-pf-note', text: t.decoNote }) : null);
   }
 
   // ---------- le tableau de bord ----------
