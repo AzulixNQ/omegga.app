@@ -7,7 +7,7 @@
 - What it is: Order flow software for trading CME futures, also called Omegga Terminal or Omegga Order Flow.
 - Markets: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) and gold (GC, MGC) futures.
 - What it shows: Footprint charts, delta and CVD, big trades, DOM, order book heatmap, absorption, volume profile and TPO, VWAP. The heatmap and absorption start with the Pro plan.
-- What it adds: A trade copier, an automatic journal, a daily loss lock and, in Max, market replay.
+- What it adds: A trade copier, an automatic journal, a daily loss lock and, from Pro, market replay.
 - What you can build: Your own indicators, alerts and strategies, written by your AI from your sentence, then tested on your history (Pro and Max).
 - Windows: Windows 10 or 11, with Quantower (free version). Analysis and live trading.
 - Mac: macOS 12 or later, Apple silicon or Intel, with MotiveWave: Standard edition (paid) for the full history, the free one only gives footprint live. Analysis only, orders go through Tradesea.
@@ -25,7 +25,7 @@
 - No data feed to buy: On Windows, free Quantower and your Rithmic account are enough. On Mac, footprint history needs MotiveWave Standard, which is paid.
 - Copier, journal and lock included: From the first plan. The journal fills itself in and the copier follows your own accounts.
 - A stop with every entry: In live trading, Omegga refuses an entry without a stop, and blocks new positions at your loss limit.
-- Two months to replay: Replay in the Max plan plays sessions back trade by trade, with a separate demo account.
+- Two months to replay: Replay, from the Pro plan, plays sessions back trade by trade, with a separate demo account.
 - Your tools, with your AI: You describe the tool, Claude writes it inside Omegga and tests it. No order ever comes from there.
 - On Mac, no virtual machine: Apple silicon or Intel, with the same charts as on PC. Orders go through Tradesea.
 
@@ -48,7 +48,7 @@ No. Omegga has its own window, its own charts and its own calculations. Quantowe
 No. The free version is enough. In Quantower itself, footprint, volume profiles and VWAP need a paid licence. Omegga has its own from the Basic plan, at €19.99 (about $21) a month.
 
 ### Is Omegga good for scalping?
-Yes. Omegga shows CME trades one by one, less than a tenth of a second after they reach Quantower, with tick charts and trade-by-trade replay over two months in Max. It is not a high-frequency trading tool. The measurements are here.
+Yes. Omegga shows CME trades one by one, less than a tenth of a second after they reach Quantower, with tick charts and trade-by-trade replay over two months from Pro. It is not a high-frequency trading tool. The measurements are here.
 
 ### Do my orders go through Omegga's servers?
 No. On Windows, your orders go from your PC to your Quantower, then to Rithmic. There is no Omegga server on the way, so no detour. The remaining delay comes from your PC, your connection, Quantower and Rithmic.
@@ -77,7 +77,7 @@ A footprint chart opens up the candle: at every price it shows the contracts sol
 - Delta and CVD underneath (all plans): The balance of each candle, then the cumulative delta, lined up under the chart.
 - Big trades as bubbles (all plans): Large market orders sit on the footprint at their price. You choose the size that counts.
 - Delta Clash and absorption (Pro and Max): Omegga marks the moments when price and delta disagree, and those when one side takes the hits without giving way.
-- Replay (Max): Replay a session trade by trade and watch every footprint candle fill up.
+- Replay (Pro and Max): Replay a session trade by trade and watch every footprint candle fill up.
 
 ### How is it different from a normal candle?
 A candle gives four prices: open, high, low and close. A footprint keeps everything traded in between, price by price, with the side that took the initiative.
@@ -413,18 +413,19 @@ Pick a candle and everything after it disappears. The market starts again at the
 - The playback bar: Play, pause, and the exact replay time. Drag to jump ahead or go back.
 - The speed: From half real time up to 300 times faster.
 - Your orders: They go to a demo account kept for replay, separate from the live one.
-- Trade by trade (Max): The footprint, delta and big trades build up as they would live, trade after trade.
-- Next candle (Max): Step one candle, one minute, five, fifteen or one hour ahead.
-- Stops and targets (Max): Right-click for a limit order, drag from your position to set stop and target.
-- The book too (Max): For the days your PC has recorded, the DOM and heatmap replay along with the rest.
-- Key moments (Max): Asia, London and New York are marked on the bar, so you go straight to the open.
+- Trade by trade (Pro and Max): The footprint, delta and big trades build up as they would live, trade after trade.
+- Next candle (Pro and Max): Step one candle, one minute, five, fifteen or one hour ahead.
+- Stops and targets (Pro and Max): Right-click for a limit order, drag from your position to set stop and target.
+- The book too (Pro and Max): For the days your PC has recorded, the DOM and heatmap replay along with the rest.
+- Its own journal (Pro and Max): Your replay trades are kept, even when you change the start time. Add notes, delete mistakes and compare your exits.
+- Key moments (Pro and Max): Asia, London and New York are marked on the bar, so you go straight to the open.
 
 Going back over a losing day without the pressure. Practising the same open ten times. Checking that a setup you think you see everywhere is really there. An hour of replay is worth days of waiting at the screen.
 
-Replay works on Windows and on Mac, using the history of your Rithmic account. It plays trade by trade over the last two months. Beyond that, history is kept by the minute.
+Replay works on Windows and on Mac, using the history of your Rithmic account. It plays trade by trade over the last two months. Beyond that, on the Max plan, history is kept by the minute.
 
 ### Does replay count in my statistics?
-No. It is separate from the journal, the trading lock and the live demo account.
+No. Your replay trades have their own account in the journal, apart from your real trades, the trading lock and the live demo account.
 
 ### Can I replay the night or London?
 Yes, the whole CME session, from open to close.
@@ -433,7 +434,7 @@ Yes, the whole CME session, from open to close.
 The exchange does not send past order books. It only exists for the times Omegga was open and recording.
 
 ### Which plan do I need?
-The Max plan.
+From the Pro plan.
 
 ## Order flow scalping (https://omegga.app/en/scalping-software.html)
 
@@ -449,7 +450,7 @@ When a position lasts a few seconds, every trade matters. Omegga reads CME trade
 - Large orders (all plans): A bubble as soon as a big trade goes through, at the size you choose.
 - The lock (all plans): A maximum daily loss and a number of trades: Omegga stops you before it gets out of hand.
 - Absorption (Pro and Max): Prices that take the hits and hold, marked once confirmed.
-- Replay (Max): Replay a session trade by trade, over the last two months, with a separate demo account.
+- Replay (Pro and Max): Replay a session trade by trade, over the last two months, with a separate demo account.
 
 On one PC, on November 27, 2026, Omegga drew a trade 6 milliseconds after receiving it (half of all trades are faster). Before that, Omegga Bridge picks them up from Quantower about every 40 milliseconds. Your orders take no detour: they go from your PC to Quantower, then to Rithmic, without passing through an Omegga server. What delay remains depends on your PC and your connection. This is not high-frequency trading, which belongs to machines installed next to the exchange. And when you scalp, commissions add up fast, so count them before you start.
 
@@ -462,7 +463,7 @@ Yes, for a trader who clicks: a trade shows up less than a tenth of a second aft
 Omegga checks every finished session and downloads incomplete ones again. If Quantower cannot return the missing part, the gap is flagged on the chart.
 
 ### Can I backtest a scalping setup?
-Yes, by hand, with Replay in the Max plan: trade by trade over the last two months, then by the minute up to 6 months. For a written strategy, the Creator replays it on its own, from the Pro plan.
+Yes, by hand, with Replay, from the Pro plan: trade by trade over the last two months, then by the minute up to 6 months in Max. For a written strategy, the Creator replays it on its own, also from Pro.
 
 ### Do my orders go through your servers?
 Never. On Windows, they leave your PC for your Quantower, then Rithmic. Omegga adds no server along the way.
@@ -483,7 +484,7 @@ Most order flow software needs Windows. Omegga installs right on macOS, Apple si
 - The order book (all plans): DOM to read in every plan, heatmap and icebergs from Pro.
 - Absorption and Delta Clash (Pro and Max): The same calculations, settings and alerts.
 - The demo account (all plans): To practise inside Omegga, on the chart or in the DOM.
-- Replay (Max): Replay a session trade by trade, on your Mac.
+- Replay (Pro and Max): Replay a session trade by trade, on your Mac.
 
 On Mac, Omegga sends no live orders and does not read your account: live trading, the trade copier, the risk guard and the journal of your live trades need Quantower, so Windows. One more thing: some prop firms only accept one connection at a time, while MotiveWave and Tradesea need two. Ask yours before you start.
 
@@ -598,7 +599,7 @@ Monthly plans come with a free 48-hour trial, and you can stop any time from you
 - Ce que c’est: Un logiciel d'order flow pour trader les futures du CME, aussi appelé Omegga Terminal ou Omegga Order Flow.
 - Marchés: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) et or (GC, MGC).
 - Ce qu’il affiche: Footprint, delta et CVD, gros trades, DOM, heatmap du carnet, absorption, volume profile et TPO, VWAP. La heatmap et l’absorption commencent à la formule Pro.
-- Ce qu’il ajoute: Un copieur de trades, un journal automatique, un verrou sur la perte du jour et, en Max, un replay.
+- Ce qu’il ajoute: Un copieur de trades, un journal automatique, un verrou sur la perte du jour et, dès Pro, un replay.
 - Ce que tu y crées: Tes indicateurs, alertes et stratégies, écrits par ton IA à partir de ta phrase, puis testés sur ton historique (Pro et Max).
 - Windows: Windows 10 ou 11, avec Quantower (version gratuite). Analyse et trading réel.
 - Mac: macOS 12 ou plus récent, puce Apple ou Intel, avec MotiveWave : version Standard (payante) pour tout l’historique, la gratuite ne donne le footprint qu’en direct. Analyse seulement, les ordres passent par Tradesea.
@@ -616,7 +617,7 @@ Monthly plans come with a free 48-hour trial, and you can stop any time from you
 - Pas de données à racheter: Sous Windows, la version gratuite de Quantower et ton compte Rithmic suffisent. Sur Mac, l’historique du footprint demande MotiveWave Standard, qui est payant.
 - Copieur, journal et verrou compris: Dès la première formule. Le journal se remplit tout seul et le copieur suit tes propres comptes.
 - Un stop avec chaque entrée: En réel, Omegga refuse une entrée sans stop, et bloque les nouvelles positions à ta limite de perte.
-- Deux mois à rejouer: Le Replay de la formule Max repasse les séances trade par trade, avec un compte démo à part.
+- Deux mois à rejouer: Le Replay, dès la formule Pro, repasse les séances trade par trade, avec un compte démo à part.
 - Tes outils, avec ton IA: Tu décris l’outil, Claude l’écrit dans Omegga et le teste. Aucun ordre ne part de là.
 - Sur Mac, sans machine virtuelle: Puce Apple ou Intel, avec les mêmes graphiques que sur PC. Les ordres passent par Tradesea.
 
@@ -639,7 +640,7 @@ Non. Omegga a sa propre fenêtre, ses propres graphiques et ses propres calculs.
 Non. La version gratuite suffit. Chez Quantower, le footprint, les profils de volume et la VWAP demandent une licence payante. Omegga a les siens dès la formule Basic, à 19,99 € par mois.
 
 ### Omegga convient au scalping ?
-Oui. Omegga affiche les trades du CME un par un, en moins d'un dixième de seconde après leur arrivée dans Quantower, avec des bougies en ticks et un replay trade par trade sur deux mois en Max. Ce n'est pas un outil de trading haute fréquence. Les mesures sont ici.
+Oui. Omegga affiche les trades du CME un par un, en moins d'un dixième de seconde après leur arrivée dans Quantower, avec des bougies en ticks et un replay trade par trade sur deux mois dès Pro. Ce n'est pas un outil de trading haute fréquence. Les mesures sont ici.
 
 ### Mes ordres passent par les serveurs d'Omegga ?
 Non. Sous Windows, tes ordres vont de ton PC à ton Quantower, puis à Rithmic. Il n'y a aucun serveur d'Omegga sur le trajet, donc aucun détour. Le délai qui reste est celui de ton PC, de ta connexion, de Quantower et de Rithmic.
@@ -668,7 +669,7 @@ Un footprint ouvre la bougie : à chaque prix, il affiche les contrats vendus à
 - Le delta et le CVD dessous (toutes les formules): Le bilan de chaque bougie, puis le delta cumulé, alignés sous le graphique.
 - Les gros trades en bulles (toutes les formules): Les gros ordres au marché se posent sur le footprint, à leur prix. Tu choisis à partir de quelle taille.
 - Delta Clash et absorption (Pro et Max): Omegga marque les moments où le prix et le delta se contredisent, et ceux où un côté encaisse sans céder.
-- Le Replay (Max): Rejoue une séance trade par trade, et regarde chaque bougie de footprint se remplir.
+- Le Replay (Pro et Max): Rejoue une séance trade par trade, et regarde chaque bougie de footprint se remplir.
 
 ### Quelle différence avec une bougie classique ?
 Une bougie donne quatre prix : l'ouverture, le plus haut, le plus bas et la clôture. Le footprint garde tout ce qui s'est échangé entre eux, prix par prix, avec le côté qui a pris l'initiative.
@@ -1004,18 +1005,19 @@ Choisis une bougie : tout ce qui vient après disparaît. Le marché repart à l
 - La barre de lecture: Lecture, pause, et l'heure exacte du replay. Glisse pour aller plus loin ou revenir.
 - La vitesse: De la moitié du temps réel à 300 fois plus vite.
 - Tes ordres: Ils partent sur un compte démo réservé au replay, sans toucher à celui du direct.
-- Trade par trade (Max): Le footprint, le delta et les gros trades se construisent comme en direct, trade après trade.
-- Bougie suivante (Max): Avance d’une bougie, d’une minute, de cinq, d’un quart d’heure ou d’une heure.
-- Stop et objectifs (Max): Clic droit pour un ordre limite, glisse depuis ta position pour poser le stop et la cible.
-- Le carnet aussi (Max): Pour les jours que ton PC a enregistrés, le DOM et la heatmap rejouent avec le reste.
-- Les moments clés (Max): Asie, Londres et New York sont marqués sur la barre : tu vas droit à l'ouverture.
+- Trade par trade (Pro et Max): Le footprint, le delta et les gros trades se construisent comme en direct, trade après trade.
+- Bougie suivante (Pro et Max): Avance d’une bougie, d’une minute, de cinq, d’un quart d’heure ou d’une heure.
+- Stop et objectifs (Pro et Max): Clic droit pour un ordre limite, glisse depuis ta position pour poser le stop et la cible.
+- Le carnet aussi (Pro et Max): Pour les jours que ton PC a enregistrés, le DOM et la heatmap rejouent avec le reste.
+- Son journal (Pro et Max): Tes trades du replay sont gardés, même si tu changes l'heure de départ. Tu les notes, tu supprimes les erreurs, et tu compares tes sorties.
+- Les moments clés (Pro et Max): Asie, Londres et New York sont marqués sur la barre : tu vas droit à l'ouverture.
 
 À revoir une journée où tu as perdu, sans la pression. À répéter dix fois la même ouverture. À vérifier qu'un setup que tu crois voir partout existe vraiment. Une heure de replay vaut plusieurs jours d'attente devant l'écran.
 
-Le Replay marche sous Windows et sur Mac, sur l'historique de ton compte Rithmic. Il se joue trade par trade sur les deux derniers mois. Au-delà, l'historique est à la minute.
+Le Replay marche sous Windows et sur Mac, sur l'historique de ton compte Rithmic. Il se joue trade par trade sur les deux derniers mois. Au-delà, avec la formule Max, l'historique est à la minute.
 
 ### Le replay compte dans mes statistiques ?
-Non. Il est à part du journal, du verrou et du compte démo du direct.
+Non. Tes trades du replay ont leur propre compte dans le journal, à part de tes vrais trades, du verrou et du compte démo du direct.
 
 ### Je peux rejouer la nuit ou Londres ?
 Oui, toute la séance du CME, de l'ouverture à la clôture.
@@ -1024,7 +1026,7 @@ Oui, toute la séance du CME, de l'ouverture à la clôture.
 La bourse ne renvoie pas le carnet passé. Il n'existe que pour les moments où Omegga était ouvert et l'enregistrait.
 
 ### Dans quelle formule ?
-La formule Max.
+À partir de la formule Pro.
 
 ## Scalping order flow (https://omegga.app/scalping-order-flow.html)
 
@@ -1040,7 +1042,7 @@ Quand une position dure quelques secondes, chaque trade compte. Omegga lit les t
 - Les gros ordres (toutes les formules): Une bulle dès qu’un gros trade passe, à la taille que tu choisis.
 - Le verrou (toutes les formules): Une perte max du jour et un nombre de trades : Omegga bloque avant que ça dérape.
 - L'absorption (Pro et Max): Les prix qui encaissent sans céder, marqués une fois confirmés.
-- Le Replay (Max): Rejoue une séance trade par trade, sur les deux derniers mois, avec un compte démo à part.
+- Le Replay (Pro et Max): Rejoue une séance trade par trade, sur les deux derniers mois, avec un compte démo à part.
 
 Sur un PC, le 27 novembre 2026, Omegga dessinait un trade 6 millisecondes après l'avoir reçu (la moitié des trades sont plus rapides). Avant ça, Omegga Bridge les prend dans Quantower toutes les 40 millisecondes environ. Tes ordres, eux, ne font aucun détour : ils vont de ton PC à Quantower, puis à Rithmic, sans passer par un serveur d'Omegga. Le délai qui reste dépend de ton PC et de ta connexion. Ce n'est pas du trading haute fréquence, réservé aux machines installées à côté de la bourse. Et en scalping, les commissions pèsent vite lourd : compte-les avant de commencer.
 
@@ -1053,7 +1055,7 @@ Oui, pour un trader qui clique lui-même : un trade s'affiche en moins d'un dixi
 Omegga contrôle chaque séance terminée et retélécharge celles qui sont incomplètes. Si Quantower ne renvoie pas la partie manquante, le trou est signalé sur le graphique.
 
 ### Je peux tester mon scalping sur le passé ?
-Oui, à la main, avec le Replay de la formule Max : trade par trade sur les deux derniers mois, puis à la minute jusqu'à 6 mois. Pour une stratégie écrite, le Créateur la rejoue tout seul, à partir de la formule Pro.
+Oui, à la main, avec le Replay, à partir de la formule Pro : trade par trade sur les deux derniers mois, puis à la minute jusqu'à 6 mois en Max. Pour une stratégie écrite, le Créateur la rejoue tout seul, dès Pro aussi.
 
 ### Mes ordres passent par vos serveurs ?
 Non, jamais. Sous Windows, ils partent de ton PC vers ton Quantower, puis Rithmic. Omegga n'ajoute aucun serveur sur le trajet.
@@ -1074,7 +1076,7 @@ La plupart des logiciels d'order flow demandent Windows. Omegga s'installe direc
 - Le carnet (toutes les formules): DOM en lecture dans toutes les formules, heatmap et icebergs à partir de Pro.
 - L'absorption et les Delta Clash (Pro et Max): Les mêmes calculs, les mêmes réglages, les mêmes alertes.
 - Le compte démo (toutes les formules): Pour t’entraîner dans Omegga, sur le graphique ou le DOM.
-- Le Replay (Max): Rejoue une séance trade par trade, sur ton Mac.
+- Le Replay (Pro et Max): Rejoue une séance trade par trade, sur ton Mac.
 
 Sur Mac, Omegga ne passe aucun ordre réel et ne lit pas ton compte : le trading réel, le copieur de trades, le garde-fou et le journal de tes vrais trades demandent Quantower, donc Windows. Autre point : certaines prop firms n'acceptent qu'une connexion à la fois, alors que MotiveWave et Tradesea en demandent deux. Pose la question à la tienne avant de commencer.
 

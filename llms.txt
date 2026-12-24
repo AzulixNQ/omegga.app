@@ -17,7 +17,8 @@ Omegga s'adresse aux traders de futures, en particulier en prop firm, qui veulen
 - Swing Flow
 - Ordres envoyés du PC à Quantower puis Rithmic, sans serveur Omegga sur le trajet
 - Scalping : bougies en ticks, footprint au tick, trades affichés un par un
-- Replay trade par trade (2 mois) et statistiques de trading
+- Replay trade par trade (2 mois) avec son journal, et statistiques de trading
+- Indicateurs classiques : moyennes mobiles, Bollinger, Keltner, Donchian, RSI, MACD, Stochastique, ATR, ADX, Ichimoku, SuperTrend
 - Cartes de partage de trades en image ou en GIF animé
 - Jusqu'à 6 mois d'historique
 
