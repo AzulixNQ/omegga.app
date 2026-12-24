@@ -35,6 +35,17 @@
       photoAjouter: 'Ajouter une photo', photoChanger: 'Changer ma photo', photoRetirer: 'Retirer ma photo', photoEnvoi: 'Envoi de la photo…', photoOk: 'Photo enregistrée : elle apparaît au classement.', photoRetiree: 'Photo retirée.',
       decoNote: 'Ta bannière et ton cadre se choisissent dans Omegga : Profil → Mes bannières, puis Mes cadres d’avatar.',
       dcBan: 'Changer ma bannière', dcCad: 'Changer mon cadre', dcBanT: 'Ta bannière', dcCadT: 'Ton cadre', dcBanS: 'Elle habille ta place au classement et tes cartes de partage.', dcCadS: 'Il entoure ta photo, ici, au classement et dans Omegga.', dcOk: 'Enregistré. Omegga le reprend tout seul, et le classement change dans les 2 minutes.', dcVerr: 'À débloquer avec tes trades', dcFermer: 'Fermer', dcNb: function (n, m) { return n + ' sur ' + m + ' débloqués'; }, dcCadre: function (n) { return 'Se débloque avec la bannière « ' + n + ' ».'; }, dcVide: 'Ouvre Omegga une fois avec la dernière mise à jour : ce que tu as débloqué apparaîtra ici, et tu pourras choisir depuis le site.', fondateur: function (n) { return n === 0 ? 'Créateur d’Omegga' : 'Fondateur n°\u00A0' + n; },
+      frB: 'Changer de formule', frT: 'Changer de formule', frCharge: 'Lecture de ton abonnement…', frMois: ' par mois', frAn: ' par an', frMoisC: '/mois', frAnC: '/an',
+      frTu: function (f, p) { return 'Tu as la formule ' + f + ', ' + p + '.'; }, frPro: function (d) { return 'Prochain paiement le ' + d + '.'; }, frEssaiFin: function (d) { return 'Ton essai gratuit finit le ' + d + '.'; }, frComparer: 'Comparer les formules',
+      frPlus: { pro: 'Tout Basic, plus Delta Clash, absorption, heatmap, LVN, Flow Zones, la page Macro et le Créateur.', max: 'Tout Pro, plus les options et le gamma, Swing Flow, le replay et Mes stats.' },
+      frMoins: { basic: 'L’order flow de base, le trading et le copieur. Tu n’auras plus Delta Clash, l’absorption, la heatmap ni le Créateur.', pro: 'Tout sauf les options et le gamma, Swing Flow, le replay et Mes stats.' },
+      frNow: 'Maintenant, je paie la différence', frLater: 'Au prochain paiement, rien à payer aujourd’hui', frDown: function (d) { return 'Passer à cette formule le ' + d; }, frTrial: 'Continuer mon essai avec cette formule',
+      frConf: function (f) { return 'Passer en ' + f; }, frAuj: 'Aujourd’hui', frEnsuite: 'Ensuite', frRien: 'Rien à payer', frEnviron: function (p) { return 'Environ ' + p; }, frDes: function (p, d) { return p + ', à partir du ' + d; },
+      frNote: function (m) { return 'C’est la différence de prix pour les jours qui restent, débitée sur ta carte enregistrée chez Whop. Le montant exact est calculé au moment du paiement, à quelques centimes près, et ne dépasse jamais ' + m + '.'; },
+      frRetr: 'En payant, tu demandes l’accès tout de suite et tu renonces au délai de rétractation de 14 jours pour ce complément.', frCle: 'Ta clé et tes réglages ne changent pas.', frGarde: function (f, d) { return 'Tu gardes ' + f + ' jusqu’au ' + d + '. Tu peux annuler ce changement avant.'; },
+      frPayer: function (f) { return 'Payer et passer en ' + f; }, frValider: 'Valider le changement', frRetour: 'Retour', frAttente: 'Paiement en cours chez Whop…', frOk: function (f) { return 'C’est fait : tu as la formule ' + f + '.'; }, frOkTxt: 'Ferme puis rouvre Quantower (ou MotiveWave) et Omegga pour l’avoir tout de suite. Sinon, elle arrive toute seule en moins de 6 heures.',
+      frPrevu: function (f, d) { return 'Tu passes en ' + f + ' le ' + d + '.'; }, frAnnuler: 'Annuler ce changement', frAnnule: 'Changement annulé : tu gardes ta formule.', frRefus: function (f) { return 'Ta banque n’a pas accepté le paiement. Rien n’a changé, tu as toujours ' + f + '. Tu peux réessayer, changer de carte avec « Gérer mon abonnement », ou choisir « au prochain paiement ».'; },
+      frLong: 'Le paiement prend plus de temps que prévu. Rien à refaire : reviens sur cette page dans quelques minutes.', frAutre: { 30: 'Passer à un abonnement à l’année demande un nouvel achat : ouvre un ticket sur le Discord.', 365: 'Passer à un abonnement au mois demande un nouvel achat à la fin de ton année.' }, frRienPossible: 'Ton prochain paiement est trop proche : reviens juste après.',
       monCompte: 'Mon compte', langue: 'Langue', changerMdp: 'Changer de mot de passe', ancien: 'Mot de passe actuel', mdpOk: 'Mot de passe changé.',
       supprimer: 'Supprimer mon compte', supprimerTxt: 'Ton compte est effacé (adresse, mot de passe, pseudo réservé). Tes clés et ton abonnement Whop ne changent pas.', supprimerOk: 'Ton compte est supprimé.',
       formules: { basic: 'Basic', pro: 'Pro', max: 'Max', beta: 'Bêta' },
@@ -48,6 +59,7 @@
         mail_indisponible: 'L’envoi du mail ne marche pas pour l’instant. Réessaie dans quelques minutes, ou écris-nous sur le Discord.', whop_indisponible: 'Whop ne répond pas : réessaie dans quelques minutes.',
         verrouille: 'Tu ne l’as pas encore débloqué.', deco_omegga: 'Ouvre Omegga une fois avec la dernière mise à jour, puis reviens ici.',
         image: 'Ce fichier n’est pas une image (JPEG, PNG ou WebP).', image_lourde: 'Cette image est trop lourde.', photo_bloquee: 'Ta photo a été retirée par l’équipe d’Omegga : tu ne peux plus en mettre. Écris-nous sur le Discord si c’est une erreur.',
+        arret: 'Ton abonnement est réglé pour s’arrêter. Reprends-le d’abord avec « Gérer mon abonnement ».', paiement_attente: 'Ton dernier paiement n’est pas passé. Règle-le d’abord avec « Gérer mon abonnement ».', abonnement_inactif: 'Cet abonnement est terminé.', en_cours: 'Un paiement est en cours : reviens dans quelques minutes.', pas_encore: 'Le changement de formule arrive bientôt. En attendant, ouvre un ticket sur le Discord.', formule_a_part: 'Cette clé a une formule à part : ouvre un ticket sur le Discord.', deja_prevu: 'Un changement est déjà prévu : annule-le d’abord.', montant_change: 'Le montant vient de changer : vérifie-le avant de valider.', changement_impossible: 'Ce changement n’est pas possible pour l’instant.', whop_refus: 'Whop a refusé ce changement. Rien n’a changé ; écris-nous sur le Discord.', trop_de_changements: 'Trop de changements aujourd’hui : réessaie demain.',
         trop_de_liberations: 'Tu as déjà changé de PC 3 fois ces 30 derniers jours.', session: 'Ta session a expiré : reconnecte-toi.', reseau: 'Le serveur ne répond pas. Réessaie dans un moment.', erreur: 'Une erreur est survenue. Réessaie dans un moment.'
       },
       prochaine: function (d) { return ' Prochain changement possible le ' + d + '.'; }
@@ -75,6 +87,17 @@
       photoAjouter: 'Add a photo', photoChanger: 'Change my photo', photoRetirer: 'Remove my photo', photoEnvoi: 'Uploading the photo…', photoOk: 'Photo saved: it shows on the leaderboard.', photoRetiree: 'Photo removed.',
       decoNote: 'Your banner and frame are chosen in Omegga: Profile → My banners, then My avatar frames.',
       dcBan: 'Change my banner', dcCad: 'Change my frame', dcBanT: 'Your banner', dcCadT: 'Your frame', dcBanS: 'It dresses your leaderboard spot and your share cards.', dcCadS: 'It surrounds your photo here, on the leaderboard and in Omegga.', dcOk: 'Saved. Omegga picks it up on its own, and the leaderboard changes within 2 minutes.', dcVerr: 'Unlock with your trades', dcFermer: 'Close', dcNb: function (n, m) { return n + ' of ' + m + ' unlocked'; }, dcCadre: function (n) { return 'Unlocks with the “' + n + '” banner.'; }, dcVide: 'Open Omegga once with the latest update: what you have unlocked will show here, and you will be able to choose from the site.', fondateur: function (n) { return n === 0 ? 'Omegga’s creator' : 'Founder #' + n; },
+      frB: 'Change plan', frT: 'Change plan', frCharge: 'Reading your subscription…', frMois: ' per month', frAn: ' per year', frMoisC: '/month', frAnC: '/year',
+      frTu: function (f, p) { return 'You are on the ' + f + ' plan, ' + p + '.'; }, frPro: function (d) { return 'Next payment on ' + d + '.'; }, frEssaiFin: function (d) { return 'Your free trial ends on ' + d + '.'; }, frComparer: 'Compare plans',
+      frPlus: { pro: 'Everything in Basic, plus Delta Clash, absorption, heatmap, LVN, Flow Zones, the Macro page and the Creator.', max: 'Everything in Pro, plus options and gamma, Swing Flow, replay and My stats.' },
+      frMoins: { basic: 'Core order flow, trading and the copier. You will no longer have Delta Clash, absorption, the heatmap or the Creator.', pro: 'Everything except options and gamma, Swing Flow, replay and My stats.' },
+      frNow: 'Now, I pay the difference', frLater: 'At the next payment, nothing to pay today', frDown: function (d) { return 'Move to this plan on ' + d; }, frTrial: 'Continue my trial on this plan',
+      frConf: function (f) { return 'Move to ' + f; }, frAuj: 'Today', frEnsuite: 'Then', frRien: 'Nothing to pay', frEnviron: function (p) { return 'About ' + p; }, frDes: function (p, d) { return p + ', from ' + d; },
+      frNote: function (m) { return 'This is the price difference for the days left, charged to the card you saved on Whop. The exact amount is worked out when you pay, within a few cents, and is never more than ' + m + '.'; },
+      frRetr: 'By paying, you ask for access right away and give up the 14-day withdrawal period for this upgrade.', frCle: 'Your key and your settings do not change.', frGarde: function (f, d) { return 'You keep ' + f + ' until ' + d + '. You can cancel this change before then.'; },
+      frPayer: function (f) { return 'Pay and move to ' + f; }, frValider: 'Confirm the change', frRetour: 'Back', frAttente: 'Payment in progress on Whop…', frOk: function (f) { return 'Done: you are on the ' + f + ' plan.'; }, frOkTxt: 'Close and reopen Quantower (or MotiveWave) and Omegga to get it right away. Otherwise it arrives on its own within 6 hours.',
+      frPrevu: function (f, d) { return 'You move to ' + f + ' on ' + d + '.'; }, frAnnuler: 'Cancel this change', frAnnule: 'Change cancelled: you keep your plan.', frRefus: function (f) { return 'Your bank did not accept the payment. Nothing changed, you still have ' + f + '. You can try again, change your card with “Manage my subscription”, or pick “at the next payment”.'; },
+      frLong: 'The payment is taking longer than expected. Nothing to redo: come back to this page in a few minutes.', frAutre: { 30: 'Moving to a yearly subscription needs a new purchase: open a ticket on our Discord.', 365: 'Moving to a monthly subscription needs a new purchase at the end of your year.' }, frRienPossible: 'Your next payment is too close: come back right after it.',
       monCompte: 'My account', langue: 'Language', changerMdp: 'Change password', ancien: 'Current password', mdpOk: 'Password changed.',
       supprimer: 'Delete my account', supprimerTxt: 'Your account is erased (address, password, reserved nickname). Your keys and your Whop subscription do not change.', supprimerOk: 'Your account is deleted.',
       formules: { basic: 'Basic', pro: 'Pro', max: 'Max', beta: 'Beta' },
@@ -88,6 +111,7 @@
         mail_indisponible: 'Sending emails does not work right now. Try again in a few minutes, or write to us on Discord.', whop_indisponible: 'Whop is not responding: try again in a few minutes.',
         verrouille: 'You have not unlocked it yet.', deco_omegga: 'Open Omegga once with the latest update, then come back here.',
         image: 'This file is not an image (JPEG, PNG or WebP).', image_lourde: 'This image is too heavy.', photo_bloquee: 'Your photo was removed by the Omegga team: you can no longer add one. Write to us on Discord if this is a mistake.',
+        arret: 'Your subscription is set to end. Resume it first with “Manage my subscription”.', paiement_attente: 'Your last payment did not go through. Settle it first with “Manage my subscription”.', abonnement_inactif: 'This subscription has ended.', en_cours: 'A payment is in progress: come back in a few minutes.', pas_encore: 'Changing plans is coming soon. Until then, open a ticket on our Discord.', formule_a_part: 'This key has a separate plan: open a ticket on our Discord.', deja_prevu: 'A change is already planned: cancel it first.', montant_change: 'The amount has just changed: check it before you confirm.', changement_impossible: 'This change is not possible right now.', whop_refus: 'Whop refused this change. Nothing changed; write to us on Discord.', trop_de_changements: 'Too many changes today: try again tomorrow.',
         trop_de_liberations: 'You already switched computers 3 times in the last 30 days.', session: 'Your session expired: log in again.', reseau: 'The server is not responding. Try again in a moment.', erreur: 'Something went wrong. Try again in a moment.'
       },
       prochaine: function (d) { return ' Next switch possible on ' + d + '.'; }
@@ -297,6 +321,46 @@
   function usd(v) { return v === null || v === undefined ? '—' : signe(v) + nf0.format(Math.abs(v)) + ' $'; }
   function masque(c) { return c.length > 10 ? c.slice(0, 4) + '••••••••' + c.slice(-4) : '••••••••'; }
 
+  // 24/12 (Louis : « que quelqu'un puisse payer la différence ou descendre… que ce soit eux qui choisissent ») : changer de formule, serveur v19.
+  // Rien n'est débité sans l'écran qui montre le montant et le bouton « Payer ».
+  var FORM = { basic: 'Basic', pro: 'Pro', max: 'Max' };
+  function eur(v) { return new Intl.NumberFormat(L === 'en' ? 'en-GB' : 'fr-FR', { style: 'currency', currency: 'EUR' }).format(v); }
+  function changerFormule(k) {
+    var change = false, occ = false, stop = false, E = null, m = msg(), d = h('dialog', { class: 'dcx frm', 'aria-labelledby': 'frm-t' }); document.body.appendChild(d);
+    var titre = h('h2', { id: 'frm-t', text: t.frT }), sous = h('p', { text: t.frCharge }), dans = h('div', { class: 'dcx-in' });
+    d.appendChild(h('div', { class: 'dcx-h', tabindex: '-1', autofocus: 'autofocus' }, titre, sous, m)); d.appendChild(dans); d.appendChild(h('button', { type: 'button', class: 'pf-x', 'aria-label': t.dcFermer, text: '×', onclick: function () { d.close(); } }));
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); d.addEventListener('close', function () { stop = true; d.remove(); if (change) api('moi').then(function (r) { if (r.ok) { compte = r.compte; if (vue === 'moi') vueMoi(); } }); }); d.showModal();
+    var par = function (p) { return eur(p) + (E.jours > 180 ? t.frAn : t.frMois); }, le = function () { return date(E.prochain); }, vide = function () { dans.textContent = ''; dans.scrollTop = 0; };
+    function demander(c, b) { if (occ) return null; occ = true; if (b) b.disabled = true; return api('formule', Object.assign({ cle: k.cle }, c)).then(function (r) { occ = false; if (b) b.disabled = false; if (r.etat) E = r.etat; return r; }); }
+    function accueil(txt, ok) {
+      vide(); titre.textContent = t.frT; dire(m, txt || '', ok); sous.textContent = E.formule ? t.frTu(FORM[E.formule], par(E.prix)) + ' ' + (E.essai ? t.frEssaiFin(le()) : t.frPro(le())) : '';
+      if (E.prevu) { dans.appendChild(h('div', { class: 'frm-pv' }, h('p', { text: t.frPrevu(FORM[E.prevu.formule], le()) }), h('p', { class: 'dcx-n', text: t.frDes(par(E.prevu.prix), le()) }), bouton(t.frAnnuler, { type: 'button', cls: 'btn-ghost', onclick: function (ev) { var p = demander({ action: 'annuler' }, ev.currentTarget); if (p) p.then(function (r) { if (!r.ok) { dire(m, erreur(r)); return; } accueil(t.frAnnule, true); }); } }))); return; }
+      if (E.bloque) { if (!txt) dire(m, t.err[E.bloque] || t.err.erreur); if (k.gerer && (E.bloque === 'arret' || E.bloque === 'paiement_attente')) dans.appendChild(h('a', { class: 'btn btn-ghost', href: k.gerer, target: '_blank', rel: 'noopener', text: t.gerer })); return; }
+      E.options.forEach(function (o) {
+        var b = []; if (E.essai) { if (o.maintenant) b.push(bouton(t.frTrial, { type: 'button', cls: 'btn-ghost', onclick: function () { confirmer(o, true); } })); }
+        else if (o.haut) { if (o.maintenant) b.push(bouton(t.frNow, { type: 'button', onclick: function () { confirmer(o, true); } })); if (o.plusTard) b.push(bouton(t.frLater, { type: 'button', cls: 'btn-ghost', onclick: function () { confirmer(o, false); } })); }
+        else if (o.plusTard) b.push(bouton(t.frDown(le()), { type: 'button', cls: 'btn-ghost', onclick: function () { confirmer(o, false); } }));
+        dans.appendChild(h('section', { class: 'frm-o' }, h('div', { class: 'frm-o-t' }, h('h3', { text: FORM[o.formule] }), h('span', { text: eur(o.prix) + (E.jours > 180 ? t.frAnC : t.frMoisC) })), h('p', { text: (o.haut ? t.frPlus : t.frMoins)[o.formule] }), b.length ? h('div', { class: 'frm-b' }, b) : h('p', { class: 'dcx-n', text: t.frRienPossible })));
+      });
+      dans.appendChild(h('p', { class: 'dcx-n frm-pied' }, h('a', { href: L === 'en' ? 'pricing.html' : 'formules.html', target: '_blank', text: t.frComparer }), ' ', t.frAutre[E.jours > 180 ? 365 : 30]));
+    }
+    function confirmer(o, tout) {
+      vide(); dire(m, ''); var f = FORM[o.formule], paye = tout && !E.essai; titre.textContent = t.frConf(f); sous.textContent = t.frCle;
+      dans.appendChild(h('dl', { class: 'frm-r' }, h('div', null, h('dt', { text: t.frAuj }), h('dd', { text: paye ? t.frEnviron(eur(o.montant)) : t.frRien })), h('div', null, h('dt', { text: t.frEnsuite }), h('dd', { text: t.frDes(par(o.prix), le()) }))));
+      if (paye) { dans.appendChild(h('p', { class: 'dcx-n', text: t.frNote(eur(o.plafond)) })); dans.appendChild(h('p', { class: 'dcx-n' }, t.frRetr + ' ', h('a', { href: 'conditions.html', target: '_blank', text: L === 'en' ? 'Terms of sale' : 'Conditions de vente' }))); } else if (!tout) dans.appendChild(h('p', { class: 'dcx-n', text: t.frGarde(FORM[E.formule], le()) }));
+      var go = bouton(paye ? t.frPayer(f) : t.frValider, { type: 'button', onclick: function () {
+        var avant = E.formule, p = demander({ action: 'changer', vers: o.id, quand: tout ? 'maintenant' : 'prochain', montant: paye ? o.montant : undefined }, go); if (!p) return; dire(m, paye ? t.frAttente : '…', true);
+        p.then(function (r) { if (!r.ok) { if (r.etat) accueil(erreur(r)); else dire(m, erreur(r)); return; } change = true; if (r.fait === 'en_cours') { go.disabled = true; suivre(o, avant, 0); } else if (tout) fini(f); else accueil(''); });
+      } });
+      dans.appendChild(h('div', { class: 'frm-b' }, go, bouton(t.frRetour, { type: 'button', cls: 'btn-ghost', onclick: function () { if (!occ) accueil(''); } })));
+    }
+    function suivre(o, avant, n) {   // le paiement se termine chez Whop : on relit l'abonnement toutes les 3 secondes, 90 secondes au plus
+      if (stop) return; vide(); dire(m, t.frAttente, true); if (n > 30) { dire(m, t.frLong, true); return; }
+      setTimeout(function () { if (stop) return; api('formule', { cle: k.cle }).then(function (r) { if (r.ok) { E = r; if (r.formule === o.formule) { fini(FORM[o.formule]); return; } if (r.bloque !== 'en_cours' && r.dernier && r.dernier.etat !== 'pending' && r.dernier.etat !== 'applied') { accueil(t.frRefus(FORM[avant])); return; } } suivre(o, avant, n + 1); }); }, n ? 3000 : 1500);
+    }
+    function fini(f) { vide(); titre.textContent = t.frOk(f); sous.textContent = t.frOkTxt; dire(m, ''); dans.appendChild(h('div', { class: 'frm-b' }, bouton(t.dcFermer, { type: 'button', cls: 'btn-ghost', onclick: function () { d.close(); } }))); }
+    api('formule', { cle: k.cle }).then(function (r) { if (!r.ok) { sous.textContent = ''; dire(m, erreur(r)); return; } E = r; accueil(''); });
+  }
   function blocCle(k) {
     var m = msg(), vis = false, val = h('code', { class: 'cpt-cle', text: masque(k.cle) });
     var bVoir = h('button', { type: 'button', class: 'cpt-mini', text: t.afficher, onclick: function () { vis = !vis; val.textContent = vis ? k.cle : masque(k.cle); bVoir.textContent = vis ? t.masquer : t.afficher; } });
@@ -310,6 +374,7 @@
     var actions = h('div', { class: 'cpt-act cpt-k-act' },
       k.actif ? h('a', { class: 'btn btn-buy', href: 'telecharger.html' + (L === 'en' ? '?lang=en' : '') + '#cle=' + encodeURIComponent(k.cle), text: t.telecharger }) : null,
       k.actif && k.pcs !== null ? bouton(t.changerPc, { type: 'button', cls: 'btn-ghost', onclick: function () { confirm.hidden = false; } }) : null,
+      k.actif && k.src === 'whop' && FORM[k.formule] && window.HTMLDialogElement ? bouton(t.frB, { type: 'button', cls: 'btn-ghost', onclick: function () { changerFormule(k); } }) : null,
       k.gerer ? h('a', { class: 'cpt-lien', href: k.gerer, target: '_blank', rel: 'noopener', text: t.gerer }) : null,
       h('button', { type: 'button', class: 'cpt-lien cpt-retirer', text: t.retirer, onclick: function () { if (!window.confirm(t.retirerTxt)) return; api('cle-retirer', { cle: k.cle }).then(function (r) { if (!r.ok) { dire(m, erreur(r)); return; } compte = r.compte; vueMoi(t.retiree); }); } }));
     return h('li', { class: 'cpt-k' }, tete, h('div', { class: 'cpt-k-cle' }, val, bVoir, bCop), infos, actions, confirm, m);
@@ -326,6 +391,7 @@
         h('dl', { class: 'cpt-s-dl' }, h('div', null, h('dt', { text: 'P&L' }), h('dd', { text: x.trades ? usd(x.pnl) : '—' })), h('div', null, h('dt', { text: t.gagnants }), h('dd', { text: x.trades && x.win !== null && x.win !== undefined ? Math.round(x.win * 100) + ' %' : '—' })), h('div', null, h('dt', { text: t.trades }), h('dd', { text: String(x.trades || 0) }))));
     })), h('a', { class: 'more', href: 'classement.html', text: t.voirClassement }));
   }
+  var dejaF = false;
   function vueMoi(info) {
     if (retour) { var ou = retour; retour = null; location.replace(ou); return; }   // 22/12 : venu de la Boutique pour se connecter
     vue = 'moi'; var c = compte;
@@ -354,6 +420,7 @@
     if (rt.k === 'cles') afficher([tete, carte(t.cles, h('div', null, cles, fk), 'cpt-wide')]);
     else if (rt.k === 'profil') { var rg = h('div', { class: 'jr-rg' }); if (J) J.vue('reglages', rg); afficher([tete, profil(c, info), h('div', { class: 'cpt-deux' }, carte(t.monPseudo, fp), carte(t.stats, blocStats(c.stats))), rg, reglages]); }
     else { var zone = h('div', { class: 'jr-zone' }); afficher([tete, zone]); if (J) J.vue(rt.k, zone, rt.arg); else zone.appendChild(profil(c, info)); }
+    if (q.get('formule') && !dejaF) { dejaF = true; var kf = c.cles.filter(function (x) { return x.actif && x.src === 'whop' && FORM[x.formule]; })[0]; if (kf && window.HTMLDialogElement) changerFormule(kf); }   // 24/12 : lien « Changer de formule » d'Omegga
   }
 
   // 10/12 : l'onglet ouvert (#dashboard, #journal, #cles, #profil, #jour=AAAA-MM-JJ, #partager)

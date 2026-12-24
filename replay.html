@@ -24,15 +24,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
 <link rel="apple-touch-icon" href="assets/omegga-180.png">
 <link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=44">
-<link rel="stylesheet" href="assets/verre.css?v=44">
-<link rel="stylesheet" href="assets/fonction.css?v=44">
+<link rel="stylesheet" href="assets/site.css?v=45">
+<link rel="stylesheet" href="assets/verre.css?v=45">
+<link rel="stylesheet" href="assets/fonction.css?v=45">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omegga.app/#organisation","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","logo":"https://omegga.app/assets/omegga-180.png","email":"support@omegga.app","description":"Omegga, le terminal d'analyse order flow des futures du CME (Nasdaq, S&P 500, or) pour Quantower et MotiveWave, sur les données Rithmic.","sameAs":["https://discord.gg/65SrXuRffw","https://fr.trustpilot.com/review/omegga.app"]},{"@type":"WebSite","@id":"https://omegga.app/#site","url":"https://omegga.app/","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"inLanguage":["fr-FR","en"],"publisher":{"@id":"https://omegga.app/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Omegga","item":"https://omegga.app/"},{"@type":"ListItem","position":2,"name":"Fonctions","item":"https://omegga.app/fonctions.html"},{"@type":"ListItem","position":3,"name":"Replay","item":"https://omegga.app/replay.html"}]},{"@type":"WebPage","@id":"https://omegga.app/replay.html","url":"https://omegga.app/replay.html","name":"Replay de marché : rejoue une séance de futures · Omegga","description":"Rejoue une séance du NQ, de l'ES ou de l'or trade par trade, avec footprint, profil et VWAP. La suite est cachée, et un compte démo à part te laisse t'entraîner.","inLanguage":"fr","about":{"@id":"https://omegga.app/#omegga"},"isPartOf":{"@id":"https://omegga.app/#site"},"dateModified":"2026-12-22","author":{"@id":"https://omegga.app/#organisation"}},{"@type":"SoftwareApplication","@id":"https://omegga.app/#omegga","name":"Omegga","alternateName":["Omegga Terminal","Omegga Order Flow","Omegga OrderFlow"],"url":"https://omegga.app/","applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"AggregateOffer","lowPrice":"19.99","highPrice":"59.99","priceCurrency":"EUR","offerCount":3}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Le replay compte dans mes statistiques ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il est à part du journal, du verrou et du compte démo du direct."}},{"@type":"Question","name":"Je peux rejouer la nuit ou Londres ?","acceptedAnswer":{"@type":"Answer","text":"Oui, toute la séance du CME, de l'ouverture à la clôture."}},{"@type":"Question","name":"Pourquoi le carnet manque certains jours ?","acceptedAnswer":{"@type":"Answer","text":"La bourse ne renvoie pas le carnet passé. Il n'existe que pour les moments où Omegga était ouvert et l'enregistrait."}},{"@type":"Question","name":"Dans quelle formule ?","acceptedAnswer":{"@type":"Answer","text":"La formule Max."}}]}]}</script>
 <script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
-<script src="assets/flux.js?v=44" defer></script>
-<script src="assets/fx.js?v=44" defer></script>
-<script src="assets/fonction.js?v=44" defer></script>
-<script src="assets/verre.js?v=44" defer></script>
+<script src="assets/flux.js?v=45" defer></script>
+<script src="assets/fx.js?v=45" defer></script>
+<script src="assets/fonction.js?v=45" defer></script>
+<script src="assets/verre.js?v=45" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -64,7 +64,7 @@
   <section class="blk" aria-labelledby="t-dans">
     <div class="wrap">
       <div class="head"><h2 id="t-dans" data-split>Le vrai marché,<br>au ralenti.</h2></div>
-      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="assets/f-replay-fr-m.webp?v=44" width="1138" height="1038"><img src="assets/f-replay-fr.webp?v=44" width="2240" height="1260" loading="lazy" alt="Omegga : replay d’une séance du NQ, avec la barre de lecture et le compte démo"></picture><figcaption>Une vraie capture d'Omegga, avec des données de démonstration.</figcaption></figure>
+      <figure class="fo-cap rv"><picture><source media="(max-width: 640px)" srcset="assets/f-replay-fr-m.webp?v=45" width="1138" height="1038"><img src="assets/f-replay-fr.webp?v=45" width="2240" height="1260" loading="lazy" alt="Omegga : replay d’une séance du NQ, avec la barre de lecture et le compte démo"></picture><figcaption>Une vraie capture d'Omegga, avec des données de démonstration.</figcaption></figure>
       <ul class="fo-liste"><li><h3>Trade par trade</h3><p>Le <a href="footprint.html">footprint</a>, le delta et les gros trades se construisent comme en direct, trade après trade.</p><p class="tags"><a class="max" href="formules.html#max">Max</a></p></li><li><h3>Bougie suivante</h3><p>Avance d’une bougie, d’une minute, de cinq, d’un quart d’heure ou d’une heure.</p><p class="tags"><a class="max" href="formules.html#max">Max</a></p></li><li><h3>Stop et objectifs</h3><p>Clic droit pour un ordre limite, glisse depuis ta position pour poser le stop et la cible.</p><p class="tags"><a class="max" href="formules.html#max">Max</a></p></li><li><h3>Le carnet aussi</h3><p>Pour les jours que ton PC a enregistrés, le DOM et la heatmap rejouent avec le reste.</p><p class="tags"><a class="max" href="formules.html#max">Max</a></p></li><li><h3>Les moments clés</h3><p>Asie, Londres et New York sont marqués sur la barre : tu vas droit à l'ouverture.</p><p class="tags"><a class="max" href="formules.html#max">Max</a></p></li></ul>
     </div>
   </section>

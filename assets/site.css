@@ -873,3 +873,12 @@ dialog.dcx { width: min(980px, calc(100vw - 24px)); height: min(820px, calc(100s
 .ia2 h2 { margin: 0; font-size: clamp(2.3rem, 4.3vw, 4rem); line-height: 1; letter-spacing: -.05em; font-weight: 730; } .ia2 .lede { margin-top: 26px; } .ia2 ul { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; color: var(--dim); line-height: 1.5; } .ia2 li b { color: var(--ink); font-weight: 640; } .ia2 .after { margin-top: 30px; text-align: left; }
 .ia2 figure { margin: 0; } .ia2 img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--hair2); } .ia2 figcaption { margin-top: 12px; color: var(--faint); font-size: 14px; }
 @media (max-width: 900px) { .ia2 { grid-template-columns: minmax(0, 1fr); } }
+/* 24/12 : changer de formule (Mon compte, Mes clés) */
+dialog.dcx.frm { width: min(620px, calc(100vw - 24px)); height: fit-content; max-height: calc(100svh - 24px); }
+.frm .dcx-h .cpt-msg { margin-top: 10px; } .frm .dcx-h .cpt-msg:empty { display: none; } .frm .dcx-h .cpt-msg.ok::before { content: none; } .frm .dcx-in:empty { display: none; }
+.frm-o { padding: 20px 0 22px; border-top: 1px solid var(--hair); } .frm-o:first-child { border-top: 0; padding-top: 4px; } .frm-o-t { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.dcx-in .frm-o h3 { margin: 0; font-size: 1.35rem; font-weight: 700; } .frm-o-t span { font-size: 1.1rem; font-weight: 640; font-variant-numeric: tabular-nums; } .frm-o > p { margin: 6px 0 14px; color: var(--dim); font-size: 15px; line-height: 1.5; }
+.frm-b { display: flex; flex-wrap: wrap; gap: 10px; } .frm-b .btn { white-space: normal; text-align: center; line-height: 1.25; }
+.frm-r { margin: 0 0 16px; } .frm-r > div { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--hair); } .frm-r dt { color: var(--dim); } .frm-r dd { margin: 0; text-align: right; font-weight: 660; font-size: 1.08rem; font-variant-numeric: tabular-nums; }
+.frm-pied { margin: 4px 0 0; padding-top: 18px; border-top: 1px solid var(--hair); } .frm-pied a { margin-right: 8px; } .frm-pv > p:first-child { margin: 0 0 6px; font-size: 1.15rem; font-weight: 640; } .frm .dcx-n a { color: var(--ink); }
+@media (max-width: 640px) { .frm-b { flex-direction: column; } .frm-b .btn { width: 100%; } }
