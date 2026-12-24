@@ -6,6 +6,8 @@ Omegga s'adresse aux traders de futures, en particulier en prop firm, qui veulen
 
 ## Ce que fait Omegga
 - Footprint, delta, CVD, gros trades et Heavy Prints
+- Créateur : indicateurs, alertes et stratégies écrits par ton IA (Claude, ChatGPT) à partir de ta phrase
+- Backtest de tes stratégies sur ton historique, frais compris
 - VWAP, profils de volume, TPO et single prints
 - Carnet d'ordres et DOM
 - Trading démo et réel, garde-fou, copieur de trades
@@ -18,6 +20,9 @@ Omegga s'adresse aux traders de futures, en particulier en prop firm, qui veulen
 - Replay trade par trade (2 mois) et statistiques de trading
 - Cartes de partage de trades en image ou en GIF animé
 - Jusqu'à 6 mois d'historique
+
+## Créer ses outils avec l'IA, et les backtester
+À partir de la formule Pro, le Créateur d'Omegga se branche une fois à l'IA de l'utilisateur, avec son propre abonnement. Claude marche avec toutes ses offres, même la gratuite, dans le navigateur. L'utilisateur décrit un indicateur, une alerte ou une stratégie avec ses mots ; l'IA l'écrit dans Omegga, l'essaie et corrige ses erreurs. Une stratégie est ensuite rejouée sur l'historique du compte (2 mois en Pro, 6 mois en Max), frais et glissement compris, avec les dernières séances gardées à part pour repérer une stratégie trop réglée sur le passé. L'IA ne peut pas passer d'ordre et ne voit ni les comptes ni les prix. Page : https://omegga.app/creer-indicateur-ia.html
 
 ## Ce qu'il faut
 - Windows 10 ou 11 avec Quantower, ou un Mac (macOS 12 ou plus récent) avec MotiveWave (version Standard ou au-dessus, payante, pour tout l'historique ; la gratuite, Community, ne donne le footprint, le delta et le CVD qu'en direct).
@@ -37,7 +42,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 - **Quels marchés ?** Les futures du CME les plus tradés en order flow : le Nasdaq (NQ, MNQ), le S&P 500 (ES, MES) et l'or (GC, MGC), en graphique comme en trading. Le ticket propose toujours les deux contrats du marché du graphique actif. Les options et le gamma, eux, sont calculés pour le Nasdaq (QQQ ramené sur le NQ). En ce moment, ils sont en pause : on change de source de données.
 - **Et sur Mac ?** Oui, avec MotiveWave à la place de Quantower. Prends sa version Standard (payante) : la gratuite ne donne pas les trades passés, le footprint, le delta et le CVD n'y commencent qu'en direct. Sur Mac, Omegga sert à analyser : tes ordres, tu les passes dans Tradesea, connecté au même compte Rithmic. Le trading réel, les TP partiels et le copieur d'Omegga restent réservés à Windows. Tout est montré sur la page Omegga sur Mac.
 - **D'où vient l'historique, et jusqu'où ?** De ton propre compte Rithmic, par Quantower : 30 jours en Basic, 2 mois en Pro, et en Max 2 mois trade par trade puis jusqu'à 6 mois à la minute. Chaque séance complète est gardée sur ton PC, et Omegga vérifie qu'il ne manque rien : une séance incomplète est retéléchargée, et signalée sur le graphique si le trou reste.
-- **Où vont mes données ?** Tes données de marché restent sur ton PC : Omegga les lit dans ton Quantower. Tes trades (heures, prix, résultats, bougies autour de chaque trade) et tes notes partent dans ton compte omegga.app, pour ton journal et ton dashboard : visibles par toi seul, sauf si tu ouvres un lien de partage. Jamais ton numéro de compte. Tu peux couper cet envoi dans Omegga (Paramètres → Licence). Ta clé est vérifiée de temps en temps, avec une empreinte de ton PC, et Omegga marche aussi quelques jours sans internet.
+- **Où vont mes données ?** Tes données de marché restent sur ton PC : Omegga les lit dans ton Quantower. Tes trades (heures, prix, résultats, bougies autour de chaque trade) et tes notes partent dans ton compte omegga.app, pour ton journal et ton dashboard : visibles par toi seul, sauf si tu ouvres un lien de partage. Jamais ton numéro de compte. Tu peux couper cet envoi dans Omegga (Paramètres → Licence). Si tu branches ton IA dans le Créateur, elle reçoit tes demandes, le code de tes outils et le résumé de leurs backtests, jamais tes comptes ni les prix. Ta clé est vérifiée de temps en temps, avec une empreinte de ton PC, et Omegga marche aussi quelques jours sans internet.
 - **Je peux l'installer sur plusieurs PC ?** Une clé marche sur 1 PC. Pour changer de PC, libère l'ancien dans Paramètres, puis Licence, et entre ta clé sur le nouveau.
 - **Comment j'arrête mon abonnement ?** Depuis ton compte Whop, quand tu veux. Il ne se renouvelle plus, et Omegga marche jusqu'à la fin de la période déjà payée.
 
@@ -54,6 +59,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 - [Heatmap et icebergs](https://omegga.app/heatmap.html) : Les ordres en attente, gardés dans le temps.
 - [Volume profile et TPO](https://omegga.app/volume-profile.html) : Où le marché a passé du temps, et du volume.
 - [VWAP](https://omegga.app/vwap.html) : Le prix moyen payé, avec ses écarts-types.
+- [Créer ses outils avec l’IA](https://omegga.app/creer-indicateur-ia.html) : Décris un indicateur ou une stratégie, ton IA l’écrit et le teste.
 - [Copieur de trades](https://omegga.app/copieur-de-trades.html) : Un compte que tu trades, les autres qui suivent.
 - [Journal de trading](https://omegga.app/journal-de-trading.html) : Tes trades notés tout seuls, avec la capture.
 - [Replay](https://omegga.app/replay.html) : Une séance passée, rejouée trade par trade.
@@ -73,7 +79,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 - [Conditions de vente](https://omegga.app/conditions.html) et [mentions légales](https://omegga.app/mentions.html)
 
 ## In English
-Omegga (also written Omegga Terminal or Omegga Order Flow) is an order flow terminal for CME futures: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) and gold (GC, MGC). It runs on Windows with free Quantower and on Mac with MotiveWave (Standard edition or above for past trades), on the trader's own Rithmic data. Plans: Basic €19.99, Pro €39.99, Max €59.99 a month, with a free 48-hour trial. It is not a signal service.
+Omegga (also written Omegga Terminal or Omegga Order Flow) is an order flow terminal for CME futures: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) and gold (GC, MGC). It runs on Windows with free Quantower and on Mac with MotiveWave (Standard edition or above for past trades), on the trader's own Rithmic data. Plans: Basic €19.99, Pro €39.99, Max €59.99 a month, with a free 48-hour trial. It is not a signal service. From the Pro plan, the Creator connects to the user's own AI (Claude on every plan, in the browser): describe an indicator, alert or strategy in plain words, the AI writes it inside Omegga, fixes its errors and backtests strategies on the user's own history, fees included. The AI cannot place orders. Details: https://omegga.app/en/ai-indicator-builder.html
 - [About Omegga](https://omegga.app/en/about.html): fact sheet with price, platforms, data and limits
 - [Comparison](https://omegga.app/en/order-flow-software-compared.html): Omegga, ATAS, Bookmap, Quantower and Sierra Chart, with prices from each publisher
 - [Home](https://omegga.app/en/), [Features](https://omegga.app/en/features.html), [Pricing](https://omegga.app/en/pricing.html), [Install on Windows](https://omegga.app/en/install.html), [Install on Mac](https://omegga.app/en/install-mac.html), [FAQ](https://omegga.app/en/faq.html)
@@ -85,6 +91,7 @@ Omegga (also written Omegga Terminal or Omegga Order Flow) is an order flow term
 - [Heatmap and icebergs](https://omegga.app/en/order-book-heatmap.html): Waiting orders, kept over time.
 - [Volume profile and TPO](https://omegga.app/en/volume-profile.html): Where the market spent time, and volume.
 - [VWAP](https://omegga.app/en/vwap.html): The average price paid, with its deviation bands.
+- [Build tools with AI](https://omegga.app/en/ai-indicator-builder.html): Describe an indicator or a strategy, your AI writes and tests it.
 - [Trade copier](https://omegga.app/en/trade-copier.html): One account you trade, the others follow.
 - [Trading journal](https://omegga.app/en/trading-journal.html): Your trades logged for you, screenshot included.
 - [Market replay](https://omegga.app/en/market-replay.html): A past session, replayed trade by trade.

@@ -8,6 +8,7 @@
 - Markets: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) and gold (GC, MGC) futures.
 - What it shows: Footprint charts, delta and CVD, big trades, DOM, order book heatmap, absorption, volume profile and TPO, VWAP. The heatmap and absorption start with the Pro plan.
 - What it adds: A trade copier, an automatic journal, a daily loss lock and, in Max, market replay.
+- What you can build: Your own indicators, alerts and strategies, written by your AI from your sentence, then tested on your history (Pro and Max).
 - Windows: Windows 10 or 11, with Quantower (free version). Analysis and live trading.
 - Mac: macOS 12 or later, Apple silicon or Intel, with MotiveWave: Standard edition (paid) for the full history, the free one only gives footprint live. Analysis only, orders go through Tradesea.
 - Data: From your own Rithmic account, trade by trade, with the full order book. Omegga does not sell a data feed.
@@ -25,6 +26,7 @@
 - Copier, journal and lock included: From the first plan. The journal fills itself in and the copier follows your own accounts.
 - A stop with every entry: In live trading, Omegga refuses an entry without a stop, and blocks new positions at your loss limit.
 - Two months to replay: Replay in the Max plan plays sessions back trade by trade, with a separate demo account.
+- Your tools, with your AI: You describe the tool, Claude writes it inside Omegga and tests it. No order ever comes from there.
 - On Mac, no virtual machine: Apple silicon or Intel, with the same charts as on PC. Orders go through Tradesea.
 
 ### Which order flow software works on Mac?
@@ -52,7 +54,10 @@ Yes. Omegga shows CME trades one by one, less than a tenth of a second after the
 No. On Windows, your orders go from your PC to your Quantower, then to Rithmic. There is no Omegga server on the way, so no detour. The remaining delay comes from your PC, your connection, Quantower and Rithmic.
 
 ### Are Omegga and Omega the same?
-No. Omegga is spelled with two g’s. It is the order flow terminal published by Azulix at omegga.app, unrelated to products named Omega.
+No. Omegga, with two g’s, is published by Azulix, in France. It has no connection with OmegaPro, or with products named Omega.
+
+### Can I build an indicator with Claude in Omegga?
+Yes, from the Pro plan. You connect Claude once, describe the indicator, alert or strategy, and it writes it right inside Omegga. A strategy can then be tested on your history, fees included. The AI cannot place orders.
 
 ### Does Omegga give trading signals?
 No. It is a reading and execution tool. It shows who buys, who sells and at what price. The decisions stay yours.
@@ -296,6 +301,47 @@ Yes, with the same calculation as on minute charts.
 ### Which plan do I need?
 All of them, starting with Basic.
 
+## Build tools with AI (https://omegga.app/en/ai-indicator-builder.html)
+
+You describe what you want in your own words. The AI you already use, for example Claude, writes the tool right inside Omegga, tries it and fixes its own errors. Nothing to code, and nothing else to install.
+
+- Your sentence: An indicator, an alert or a strategy. No technical vocabulary needed.
+- The AI writes it: It reads Omegga’s guide, then writes the tool. An error? It gets the message and fixes it.
+- Your chart: The tool shows up right away. You adjust its values with sliders.
+- The backtest: A strategy is replayed on your history, fees included.
+- The hidden part: The AI never sees the latest sessions. If the strategy loses there, it is over-fitted to the past.
+- Indicators and alerts (Pro and Max): Using candles, volume, delta, footprint, VWAP and sessions.
+- A dashboard (Pro and Max): Total, win rate, worst drawdown, day by day, hour by hour, buys and sells, and your AI’s opinion.
+- Before and after (Pro and Max): Changed a rule? Both versions are compared over the same period.
+- No cheating (Pro and Max): A strategy that reads a candle before it exists is refused. That is the mistake behind most backtests that look too good.
+- No orders (Pro and Max): A tool made by an AI cannot buy or sell. It never sees your accounts or the prices.
+- The code, if you want it (Pro and Max): Everything is JavaScript you can open and edit. You can also submit your tool to the Store.
+
+A strategy that won yesterday can lose tomorrow. Omegga counts fees and one tick of slippage, and takes the stop when stop and target are hit in the same minute. With fewer than 30 trades, it tells you that is too few to draw a conclusion. Many ideas lose once tested: better to find out here than on your account.
+
+The Creator is part of Omegga, on Windows and on Mac. You connect your AI once, with your own subscription. It works while Omegga is open.
+
+### How do I create a trading indicator without coding?
+In Omegga, you write what you want to see, for example “colour the candles where volume is 3 times the average”. Your AI writes the indicator, Omegga tries it on your chart, and the AI fixes any error.
+
+### Can Claude backtest my strategy?
+Yes. It writes the strategy, runs the backtest in Omegga and tells you what works and what does not. The calculation runs on your computer, with the history of your Rithmic account.
+
+### Which AI does it work with?
+Claude, on every plan, even the free one. ChatGPT needs a Business, Enterprise or Edu plan to create a tool. Gemini currently limits these connections to some accounts in the US. According to their help pages, December 24, 2026.
+
+### Do I pay extra for the AI?
+Omegga does not charge for the AI. You use your own Claude or ChatGPT account, with its own limits.
+
+### Can the AI trade for me?
+No. It builds tools and tests ideas. No tool made by an AI can place an order in Omegga.
+
+### How far back can I test?
+Up to 2 months in Pro and 6 months in Max, depending on the history your Rithmic account provides.
+
+### Where does my data go?
+Your AI gets your request, the code of your tools, their errors and the backtest summary. It goes through an Omegga server that keeps nothing. Your accounts, orders and prices stay on your PC.
+
 ## Trade copier (https://omegga.app/en/trade-copier.html)
 
 You trade your main account as usual. Omegga’s copier brings your other accounts to the same position, with the same stop and the same targets.
@@ -416,7 +462,7 @@ Yes, for a trader who clicks: a trade shows up less than a tenth of a second aft
 Omegga checks every finished session and downloads incomplete ones again. If Quantower cannot return the missing part, the gap is flagged on the chart.
 
 ### Can I backtest a scalping setup?
-Yes, by hand, with Replay in the Max plan: trade by trade over the last two months, then by the minute up to 6 months. Omegga does not run automated backtests.
+Yes, by hand, with Replay in the Max plan: trade by trade over the last two months, then by the minute up to 6 months. For a written strategy, the Creator replays it on its own, from the Pro plan.
 
 ### Do my orders go through your servers?
 Never. On Windows, they leave your PC for your Quantower, then Rithmic. Omegga adds no server along the way.
@@ -553,6 +599,7 @@ Monthly plans come with a free 48-hour trial, and you can stop any time from you
 - Marchés: Nasdaq (NQ, MNQ), S&P 500 (ES, MES) et or (GC, MGC).
 - Ce qu’il affiche: Footprint, delta et CVD, gros trades, DOM, heatmap du carnet, absorption, volume profile et TPO, VWAP. La heatmap et l’absorption commencent à la formule Pro.
 - Ce qu’il ajoute: Un copieur de trades, un journal automatique, un verrou sur la perte du jour et, en Max, un replay.
+- Ce que tu y crées: Tes indicateurs, alertes et stratégies, écrits par ton IA à partir de ta phrase, puis testés sur ton historique (Pro et Max).
 - Windows: Windows 10 ou 11, avec Quantower (version gratuite). Analyse et trading réel.
 - Mac: macOS 12 ou plus récent, puce Apple ou Intel, avec MotiveWave : version Standard (payante) pour tout l’historique, la gratuite ne donne le footprint qu’en direct. Analyse seulement, les ordres passent par Tradesea.
 - Données: Celles de ton compte Rithmic, trade par trade, avec le carnet complet. Omegga ne vend pas de flux.
@@ -570,6 +617,7 @@ Monthly plans come with a free 48-hour trial, and you can stop any time from you
 - Copieur, journal et verrou compris: Dès la première formule. Le journal se remplit tout seul et le copieur suit tes propres comptes.
 - Un stop avec chaque entrée: En réel, Omegga refuse une entrée sans stop, et bloque les nouvelles positions à ta limite de perte.
 - Deux mois à rejouer: Le Replay de la formule Max repasse les séances trade par trade, avec un compte démo à part.
+- Tes outils, avec ton IA: Tu décris l’outil, Claude l’écrit dans Omegga et le teste. Aucun ordre ne part de là.
 - Sur Mac, sans machine virtuelle: Puce Apple ou Intel, avec les mêmes graphiques que sur PC. Les ordres passent par Tradesea.
 
 ### Quel logiciel d'order flow marche sur Mac ?
@@ -597,7 +645,10 @@ Oui. Omegga affiche les trades du CME un par un, en moins d'un dixième de secon
 Non. Sous Windows, tes ordres vont de ton PC à ton Quantower, puis à Rithmic. Il n'y a aucun serveur d'Omegga sur le trajet, donc aucun détour. Le délai qui reste est celui de ton PC, de ta connexion, de Quantower et de Rithmic.
 
 ### Omegga et Omega, c’est pareil ?
-Non. Omegga s'écrit avec deux g. C'est le terminal order flow publié par Azulix sur omegga.app, sans lien avec les produits qui s'appellent Omega.
+Non. Omegga, avec deux g, est édité par Azulix, en France. Aucun lien avec OmegaPro, ni avec les produits qui s'appellent Omega.
+
+### Peut-on créer un indicateur avec Claude dans Omegga ?
+Oui, à partir de la formule Pro. Tu branches Claude une fois, tu décris l'indicateur, l'alerte ou la stratégie, et il l'écrit directement dans Omegga. Une stratégie peut ensuite être testée sur ton historique, frais compris. L'IA ne peut pas passer d'ordre.
 
 ### Omegga donne des signaux de trading ?
 Non. C'est un outil de lecture et d'exécution. Il montre qui achète, qui vend et à quel prix. Les décisions restent les tiennes.
@@ -841,6 +892,47 @@ Oui, avec le même calcul que sur les bougies en minutes.
 ### Dans quelle formule ?
 Dans toutes, dès Basic.
 
+## Créer ses outils avec l’IA (https://omegga.app/creer-indicateur-ia.html)
+
+Tu décris ce que tu veux avec tes mots. L'IA que tu utilises déjà, par exemple Claude, écrit l'outil directement dans Omegga, l'essaie et corrige ses erreurs. Tu n'as rien à coder, et rien d'autre à installer.
+
+- Ta phrase: Un indicateur, une alerte ou une stratégie. Pas besoin de vocabulaire technique.
+- L’IA l’écrit: Elle lit le mode d'emploi d'Omegga, puis écrit l'outil. Une erreur ? Elle la reçoit et la corrige.
+- Ton graphique: L'outil s'affiche tout de suite. Tu règles ses valeurs avec des curseurs.
+- Le backtest: Une stratégie est rejouée sur ton historique, frais compris.
+- La partie cachée: L'IA ne voit pas les dernières séances. Si la stratégie perd là, elle est trop réglée sur le passé.
+- Indicateurs et alertes (Pro et Max): Avec les bougies, le volume, le delta, le footprint, la VWAP et les séances.
+- Un tableau de bord (Pro et Max): Gain, réussite, pire creux, jour par jour, heure par heure, achats et ventes, et l'avis de ton IA.
+- Avant et après (Pro et Max): Tu changes une règle ? Les deux versions se comparent sur la même période.
+- Pas de triche (Pro et Max): Une stratégie qui lit une bougie pas encore arrivée est refusée. C'est l'erreur qui rend un backtest trop beau.
+- Aucun ordre (Pro et Max): Un outil créé par une IA ne peut pas acheter ni vendre. Elle ne voit ni tes comptes, ni les prix.
+- Le code, si tu veux (Pro et Max): Tout est en JavaScript, ouvert et modifiable. Tu peux aussi proposer ton outil dans la Boutique.
+
+Une stratégie qui gagnait hier peut perdre demain. Omegga compte les frais et un tick de glissement, et prend le stop quand stop et objectif sont touchés dans la même minute. Avec moins de 30 trades, il t'écrit que c'est trop peu pour conclure. Beaucoup d'idées perdent une fois testées : mieux vaut l'apprendre ici que sur ton compte.
+
+Le Créateur est dans Omegga, sous Windows et sur Mac. Tu branches ton IA une seule fois, avec ton propre abonnement. Elle travaille quand Omegga est ouvert.
+
+### Comment créer un indicateur de trading sans savoir coder ?
+Dans Omegga, tu écris ce que tu veux voir, par exemple « colorie les bougies où le volume fait 3 fois la moyenne ». Ton IA écrit l'indicateur, Omegga l'essaie sur ton graphique, et l'IA corrige s'il y a une erreur.
+
+### Claude peut backtester ma stratégie ?
+Oui. Il l'écrit, lance le backtest dans Omegga et te dit ce qui marche ou pas. Le calcul se fait sur ton PC, avec l'historique de ton compte Rithmic.
+
+### Avec quelle IA ça marche ?
+Claude, avec toutes ses offres, même la gratuite. ChatGPT demande une offre Business, Enterprise ou Edu pour créer un outil. Gemini réserve pour l'instant ces connexions à certains comptes aux États-Unis. D'après leurs aides, le 24 décembre 2026.
+
+### Il faut payer l’IA en plus ?
+Omegga ne facture pas l'IA. Tu utilises ton compte Claude ou ChatGPT, avec ses propres limites.
+
+### L’IA peut trader à ma place ?
+Non. Elle crée des outils et teste des idées. Aucun outil fait par une IA ne peut passer d'ordre dans Omegga.
+
+### Sur combien de temps je peux tester ?
+Jusqu'à 2 mois en Pro et 6 mois en Max, selon l'historique que ton compte Rithmic donne.
+
+### Mes données partent où ?
+Ton IA reçoit ta demande, le code de tes outils, leurs erreurs et le résumé des backtests. Ça passe par un serveur d'Omegga qui ne garde rien. Tes comptes, tes ordres et les prix restent sur ton PC.
+
 ## Copieur de trades (https://omegga.app/copieur-de-trades.html)
 
 Tu trades sur ton compte principal comme d'habitude. Le copieur d'Omegga met tes autres comptes à la même position, avec le même stop et les mêmes objectifs.
@@ -961,7 +1053,7 @@ Oui, pour un trader qui clique lui-même : un trade s'affiche en moins d'un dixi
 Omegga contrôle chaque séance terminée et retélécharge celles qui sont incomplètes. Si Quantower ne renvoie pas la partie manquante, le trou est signalé sur le graphique.
 
 ### Je peux tester mon scalping sur le passé ?
-Oui, à la main, avec le Replay de la formule Max : trade par trade sur les deux derniers mois, puis à la minute jusqu'à 6 mois. Omegga ne fait pas de backtest automatique.
+Oui, à la main, avec le Replay de la formule Max : trade par trade sur les deux derniers mois, puis à la minute jusqu'à 6 mois. Pour une stratégie écrite, le Créateur la rejoue tout seul, à partir de la formule Pro.
 
 ### Mes ordres passent par vos serveurs ?
 Non, jamais. Sous Windows, ils partent de ton PC vers ton Quantower, puis Rithmic. Omegga n'ajoute aucun serveur sur le trajet.

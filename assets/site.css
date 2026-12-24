@@ -235,7 +235,7 @@ a:hover { text-decoration-color: var(--acc); }
 .faq details:first-of-type { border-top: 1px solid var(--hair); }
 .faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; cursor: pointer; font-weight: 620; font-size: 1.12rem; letter-spacing: -.01em; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: none; color: var(--acc); font-weight: 400; font-size: 1.5em; line-height: .8; transition: transform .3s var(--out); }
+.faq summary::after { content: "+"; flex: none; align-self: flex-start; color: var(--acc); font-weight: 400; font-size: 1.5em; line-height: .8; transition: transform .3s var(--out); }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin: 0 0 24px; color: var(--dim); max-width: 46rem; }
 .faq h2 { margin: 56px 0 14px; font-size: 1.05rem; color: var(--acc); font-weight: 650; }
@@ -867,3 +867,9 @@ dialog.dcx { width: min(980px, calc(100vw - 24px)); height: min(820px, calc(100s
 .dcx-g.c .dcx-i { aspect-ratio: 1; display: grid; place-items: center; } .dcx-i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; } button.dcx-c:hover .dcx-i::after { box-shadow: inset 0 0 0 2px rgba(244, 166, 200, .55); } button.dcx-c[aria-pressed=true] .dcx-i::after { box-shadow: inset 0 0 0 3px var(--acc); } button.dcx-c[aria-pressed=true] b { color: var(--acc); }
 .dcx-g.v .dcx-i > * { opacity: .34; filter: grayscale(.8); } .dcx-g.v b { color: var(--dim); }
 @media (max-width: 640px) { .dcx-h { padding: 24px 62px 14px 20px; } .dcx-in { padding: 16px 20px 28px; } .dcx-g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } .dcx-g.c { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; } .dcx-g.c .av { --av: 46px !important; } .cpt-pf-act .btn { flex: 1 1 auto; padding: 0 13px; white-space: nowrap; } }
+
+/* 24/12 (V44) : l'accueil, « Tes outils, écrits par ton IA » */
+.ia2 { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 40px 64px; align-items: center; }
+.ia2 h2 { margin: 0; font-size: clamp(2.3rem, 4.3vw, 4rem); line-height: 1; letter-spacing: -.05em; font-weight: 730; } .ia2 .lede { margin-top: 26px; } .ia2 ul { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; color: var(--dim); line-height: 1.5; } .ia2 li b { color: var(--ink); font-weight: 640; } .ia2 .after { margin-top: 30px; text-align: left; }
+.ia2 figure { margin: 0; } .ia2 img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--hair2); } .ia2 figcaption { margin-top: 12px; color: var(--faint); font-size: 14px; }
+@media (max-width: 900px) { .ia2 { grid-template-columns: minmax(0, 1fr); } }
