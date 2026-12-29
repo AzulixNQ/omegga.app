@@ -6,7 +6,7 @@ Omegga s'adresse aux traders de futures, en particulier en prop firm, qui veulen
 
 ## Ce que fait Omegga
 - Footprint, delta, CVD, gros trades et Heavy Prints
-- Créateur : indicateurs, alertes et stratégies écrits par ton IA (Claude, ChatGPT) à partir de ta phrase
+- Créateur : indicateurs, alertes et stratégies écrits par Claude à partir de ta phrase
 - Backtest de tes stratégies sur ton historique, frais compris
 - VWAP, profils de volume, TPO et single prints
 - Carnet d'ordres et DOM

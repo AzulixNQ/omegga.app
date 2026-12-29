@@ -328,10 +328,10 @@ In Omegga, you write what you want to see, for example “colour the candles whe
 Yes. It writes the strategy, runs the backtest in Omegga and tells you what works and what does not. The calculation runs on your computer, with the history of your Rithmic account.
 
 ### Which AI does it work with?
-Claude, on every plan, even the free one. ChatGPT needs a Business, Enterprise or Edu plan to create a tool. Gemini currently limits these connections to some accounts in the US. According to their help pages, December 24, 2026.
+Claude, on every plan, even the free one. It is the only AI Omegga supports for now.
 
 ### Do I pay extra for the AI?
-Omegga does not charge for the AI. You use your own Claude or ChatGPT account, with its own limits.
+Omegga does not charge for the AI. You use your own Claude account, with its own limits.
 
 ### Can the AI trade for me?
 No. It builds tools and tests ideas. No tool made by an AI can place an order in Omegga.
@@ -920,10 +920,10 @@ Dans Omegga, tu écris ce que tu veux voir, par exemple « colorie les bougies o
 Oui. Il l'écrit, lance le backtest dans Omegga et te dit ce qui marche ou pas. Le calcul se fait sur ton PC, avec l'historique de ton compte Rithmic.
 
 ### Avec quelle IA ça marche ?
-Claude, avec toutes ses offres, même la gratuite. ChatGPT demande une offre Business, Enterprise ou Edu pour créer un outil. Gemini réserve pour l'instant ces connexions à certains comptes aux États-Unis. D'après leurs aides, le 24 décembre 2026.
+Claude, avec toutes ses offres, même la gratuite. C'est la seule IA qu'Omegga prend en charge pour l'instant.
 
 ### Il faut payer l’IA en plus ?
-Omegga ne facture pas l'IA. Tu utilises ton compte Claude ou ChatGPT, avec ses propres limites.
+Omegga ne facture pas l'IA. Tu utilises ton compte Claude, avec ses propres limites.
 
 ### L’IA peut trader à ma place ?
 Non. Elle crée des outils et teste des idées. Aucun outil fait par une IA ne peut passer d'ordre dans Omegga.
