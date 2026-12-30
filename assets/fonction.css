@@ -102,3 +102,6 @@
   .fo-tab th, .fo-tab td { padding-left: 8px !important; padding-right: 8px !important; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .fpb *, .fig [data-z], .fo-termes button, .fo-autres a { transition: none; } }
+/* 30/12 : options avec Vexity (le code de l'offre, les étapes numérotées) */
+.fo-appr p.fo-code { margin: 0 0 18px; } .fo-code b { display: inline-block; padding: 14px 22px; border: 1px dashed rgba(244, 166, 200, .7); border-radius: 14px; color: var(--ink); font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 720; letter-spacing: .04em; line-height: 1; user-select: all; } .fo-appr p.fo-note { margin: 0; font-size: 15px; }
+.fo-etapes { counter-reset: e; } .fo-etapes li { counter-increment: e; } .fo-etapes h3::before { content: counter(e) ". "; color: var(--acc); }

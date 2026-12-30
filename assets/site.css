@@ -884,3 +884,4 @@ dialog.dcx.frm { width: min(620px, calc(100vw - 24px)); height: fit-content; max
 .frm-r { margin: 0 0 16px; } .frm-r > div { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--hair); } .frm-r dt { color: var(--dim); } .frm-r dd { margin: 0; text-align: right; font-weight: 660; font-size: 1.08rem; font-variant-numeric: tabular-nums; }
 .frm-pied { margin: 4px 0 0; padding-top: 18px; border-top: 1px solid var(--hair); } .frm-pied a { margin-right: 8px; } .frm-pv > p:first-child { margin: 0 0 6px; font-size: 1.15rem; font-weight: 640; } .frm .dcx-n a { color: var(--ink); }
 @media (max-width: 640px) { .frm-b { flex-direction: column; } .frm-b .btn { width: 100%; } }
+.ia2 .vx-c { padding: 2px 8px; border: 1px dashed rgba(244, 166, 200, .7); border-radius: 7px; letter-spacing: .04em; white-space: nowrap; }

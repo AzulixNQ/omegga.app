@@ -1,6 +1,6 @@
 # Omegga (Omegga Terminal, Omegga Order Flow): full text
 
-> Order flow software for CME futures on Windows and Mac. Site: https://omegga.app/ (French), https://omegga.app/en/ (English). Updated 2026-12-22.
+> Order flow software for CME futures on Windows and Mac. Site: https://omegga.app/ (French), https://omegga.app/en/ (English). Updated 2026-12-30.
 
 ## Fact sheet (https://omegga.app/en/about.html)
 
@@ -300,6 +300,44 @@ Yes, with the same calculation as on minute charts.
 
 ### Which plan do I need?
 All of them, starting with Basic.
+
+## Options with Vexity (https://omegga.app/en/options-vexity.html)
+
+Connect your Vexity Pro subscription to Omegga. QQQ and SPY options levels appear on your NQ and ES charts, with what is being bought and sold at each strike. In Omegga Pro and Max, once your trial is over. You also need your own Vexity Pro subscription.
+
+- The walls: The strikes where calls and puts weigh the most. Many traders watch them as ceilings and floors.
+- The gamma flip: Above it, market makers' hedging tends to slow price down. Below it, hedging tends to speed it up.
+- Max pain: The price where options buyers would lose the most at expiry.
+- The expected move: The range that options prices imply by the close.
+- Flow by strike: Calls and puts bought, minus those sold, since the open.
+- Next to your order flow: The levels show on the charts and TPO you already use, beside your footprint, your CVD and your VWAP.
+- NQ and ES: QQQ is converted to the NQ price, SPY to the ES price. It works with MNQ and MES too.
+- Today, or all: Today's expiry alone, or every expiry together. One click to switch.
+- An alert on touch: A sound and a message when price reaches a wall, the flip or max pain.
+- Refreshed for you: Every 15 seconds during the US session. The time of the last read is shown.
+- Nothing to work out: Add “Levels” and “Flow by strike” from the panel, and remove them the same way.
+- Price: Omegga Pro at €39.99 a month, plus Vexity Pro at $59 a month, paid to Vexity (price checked on December 30, 2026).
+- Computer: Windows 10 or 11 with free Quantower. Not on Mac yet.
+- Data: Vexity's, with your subscription. Everything else comes from your Rithmic account.
+- Markets: Nasdaq (NQ, MNQ) with QQQ, S&P 500 (ES, MES) with SPY.
+- Checked on: December 30, 2026
+
+Code OMEGGA: 15% off the first month of Vexity, given by Vexity in exchange for our promotion.
+
+### Do I pay for Vexity on top of Omegga?
+Yes. Vexity is a separate service with its own subscription. You need Vexity Pro, the plan that gives you an API key.
+
+### Does it work during the 48-hour trial?
+No. The agreement with Vexity is for paying Omegga customers. You connect your key as soon as your subscription starts.
+
+### Vexity already has a Quantower plugin, why go through Omegga?
+Its plugin shows its data inside Quantower. Omegga puts it on the chart where you already read your footprint, your CVD and your TPO, with an alert on touch.
+
+### Are Omegga and Vexity the same company?
+No. Vexity is independent and sells its own service. We share an offer for our customers.
+
+### What about Mac?
+Not yet. For now, Vexity only connects with Quantower, on Windows.
 
 ## Build tools with AI (https://omegga.app/en/ai-indicator-builder.html)
 
@@ -892,6 +930,44 @@ Oui, avec le même calcul que sur les bougies en minutes.
 
 ### Dans quelle formule ?
 Dans toutes, dès Basic.
+
+## Options avec Vexity (https://omegga.app/options-vexity.html)
+
+Branche ton abonnement Vexity Pro dans Omegga. Les niveaux des options du QQQ et du SPY se posent sur tes graphiques NQ et ES, avec ce qui s'achète et se vend à chaque strike. Dans les formules Pro et Max d'Omegga, une fois l'essai fini. Il te faut aussi ton propre abonnement Vexity Pro.
+
+- Les murs: Les strikes où les calls et les puts pèsent le plus. Beaucoup de traders les surveillent comme des plafonds et des planchers.
+- Le flip gamma: Au-dessus, les couvertures des teneurs de marché freinent plutôt le prix. En dessous, elles l'accélèrent plutôt.
+- Le max pain: Le prix où les acheteurs d'options perdraient le plus à l'échéance.
+- Le mouvement attendu: L'amplitude que le prix des options prévoit d'ici la clôture.
+- Le flux par strike: Les calls et les puts achetés, moins ceux vendus, depuis l'ouverture.
+- Avec ton order flow: Les niveaux s'affichent sur les graphiques et le TPO que tu as déjà, à côté de ton footprint, de ton CVD et de ta VWAP.
+- NQ et ES: Le QQQ est ramené au prix du NQ, le SPY au prix de l'ES. Ça marche aussi avec le MNQ et le MES.
+- Du jour, ou toutes: L'échéance du jour seule, ou toutes les échéances ensemble. Tu changes d'un clic.
+- Une alerte au toucher: Un son et un message quand le prix arrive sur un mur, le flip ou le max pain.
+- Relu tout seul: Toutes les 15 secondes pendant la séance américaine. L'heure de la dernière lecture est affichée.
+- Rien à calculer: Tu ajoutes « Niveaux » et « Flux par strike » depuis le panneau, et tu les enlèves pareil.
+- Prix: Omegga Pro à 39,99 € par mois, plus Vexity Pro à 59 $ par mois, payé à Vexity (prix relevé le 30 décembre 2026).
+- Ordinateur: Windows 10 ou 11 avec Quantower gratuit. Pas encore sur Mac.
+- Données: Celles de Vexity, avec ton abonnement. Le reste vient de ton compte Rithmic.
+- Marchés: Nasdaq (NQ, MNQ) avec le QQQ, S&P 500 (ES, MES) avec le SPY.
+- Vérifié le: 30 décembre 2026
+
+Code OMEGGA : 15 % de moins sur le premier mois de Vexity, code donné par Vexity en échange de notre promotion.
+
+### Il faut payer Vexity en plus d'Omegga ?
+Oui. Vexity est un service à part, avec son propre abonnement. Il faut Vexity Pro, la formule qui donne une clé API.
+
+### Ça marche pendant l'essai de 48 h ?
+Non. L'accord avec Vexity est réservé aux clients abonnés d'Omegga. Tu branches ta clé dès que ton abonnement commence.
+
+### Vexity a déjà un plugin pour Quantower, pourquoi passer par Omegga ?
+Son plugin affiche ses données dans Quantower. Omegga les met sur le graphique où tu lis déjà ton footprint, ton CVD et ton TPO, avec une alerte au toucher.
+
+### Omegga et Vexity, c'est la même entreprise ?
+Non. Vexity est indépendant et vend son propre service. Nous partageons une offre pour nos clients.
+
+### Et sur Mac ?
+Pas encore. Pour l'instant, Vexity se branche seulement avec Quantower, sur Windows.
 
 ## Créer ses outils avec l’IA (https://omegga.app/creer-indicateur-ia.html)
 

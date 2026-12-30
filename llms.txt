@@ -14,6 +14,7 @@ Omegga s'adresse aux traders de futures, en particulier en prop firm, qui veulen
 - Delta Clash et absorption
 - Heatmap du carnet et icebergs
 - Page Macro : Fed, taux, COT
+- Options avec Vexity (Pro et Max, avec le propre abonnement Vexity Pro du trader) : murs des calls et des puts, flip gamma, max pain, mouvement attendu et flux par strike sur NQ et ES. Offre partenaire : code OMEGGA, 15 % de moins sur le premier mois de Vexity
 - Swing Flow
 - Ordres envoyés du PC à Quantower puis Rithmic, sans serveur Omegga sur le trajet
 - Scalping : bougies en ticks, footprint au tick, trades affichés un par un
@@ -40,7 +41,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 ## Questions fréquentes
 - **Comment marche l'essai gratuit ?** Il existe sur les formules au mois. Tu mets ta carte, mais rien n'est prélevé pendant 48 h : tu as Omegga en entier, avec ta clé. Pour ne pas continuer, annule depuis ton compte Whop avant la fin des 48 h.
 - **Ça marche avec ma prop firm ?** Omegga marche avec tout compte connecté par Rithmic qui a les données du CME, comme les comptes de Lucid Trading. Avant de trader avec, vérifie les règles de ta prop firm sur les logiciels tiers.
-- **Quels marchés ?** Les futures du CME les plus tradés en order flow : le Nasdaq (NQ, MNQ), le S&P 500 (ES, MES) et l'or (GC, MGC), en graphique comme en trading. Le ticket propose toujours les deux contrats du marché du graphique actif. Les options et le gamma, eux, sont calculés pour le Nasdaq (QQQ ramené sur le NQ). En ce moment, ils sont en pause : on change de source de données.
+- **Quels marchés ?** Les futures du CME les plus tradés en order flow : le Nasdaq (NQ, MNQ), le S&P 500 (ES, MES) et l'or (GC, MGC), en graphique comme en trading. Le ticket propose toujours les deux contrats du marché du graphique actif. Pour les options, tu branches ton propre abonnement Vexity Pro : le QQQ s'affiche sur le NQ, le SPY sur l'ES.
 - **Et sur Mac ?** Oui, avec MotiveWave à la place de Quantower. Prends sa version Standard (payante) : la gratuite ne donne pas les trades passés, le footprint, le delta et le CVD n'y commencent qu'en direct. Sur Mac, Omegga sert à analyser : tes ordres, tu les passes dans Tradesea, connecté au même compte Rithmic. Le trading réel, les TP partiels et le copieur d'Omegga restent réservés à Windows. Tout est montré sur la page Omegga sur Mac.
 - **D'où vient l'historique, et jusqu'où ?** De ton propre compte Rithmic, par Quantower : 30 jours en Basic, 2 mois en Pro, et en Max 2 mois trade par trade puis jusqu'à 6 mois à la minute. Chaque séance complète est gardée sur ton PC, et Omegga vérifie qu'il ne manque rien : une séance incomplète est retéléchargée, et signalée sur le graphique si le trou reste.
 - **Où vont mes données ?** Tes données de marché restent sur ton PC : Omegga les lit dans ton Quantower. Tes trades (heures, prix, résultats, bougies autour de chaque trade) et tes notes partent dans ton compte omegga.app, pour ton journal et ton dashboard : visibles par toi seul, sauf si tu ouvres un lien de partage. Jamais ton numéro de compte. Tu peux couper cet envoi dans Omegga (Paramètres → Licence). Si tu branches ton IA dans le Créateur, elle reçoit tes demandes, le code de tes outils et le résumé de leurs backtests, jamais tes comptes ni les prix. Ta clé est vérifiée de temps en temps, avec une empreinte de ton PC, et Omegga marche aussi quelques jours sans internet.
@@ -61,6 +62,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 - [Heatmap et icebergs](https://omegga.app/heatmap.html) : Les ordres en attente, gardés dans le temps.
 - [Volume profile et TPO](https://omegga.app/volume-profile.html) : Où le marché a passé du temps, et du volume.
 - [VWAP](https://omegga.app/vwap.html) : Le prix moyen payé, avec ses écarts-types.
+- [Options avec Vexity](https://omegga.app/options-vexity.html) : Les murs, le flip, le max pain et le flux par strike, avec ton abonnement Vexity Pro.
 - [Créer ses outils avec l’IA](https://omegga.app/creer-indicateur-ia.html) : Décris un indicateur ou une stratégie, ton IA l’écrit et le teste.
 - [Copieur de trades](https://omegga.app/copieur-de-trades.html) : Un compte que tu trades, les autres qui suivent.
 - [Journal de trading](https://omegga.app/journal-de-trading.html) : Tes trades notés tout seuls, avec la capture.
@@ -93,6 +95,7 @@ Omegga (also written Omegga Terminal or Omegga Order Flow) is an order flow term
 - [Heatmap and icebergs](https://omegga.app/en/order-book-heatmap.html): Waiting orders, kept over time.
 - [Volume profile and TPO](https://omegga.app/en/volume-profile.html): Where the market spent time, and volume.
 - [VWAP](https://omegga.app/en/vwap.html): The average price paid, with its deviation bands.
+- [Options with Vexity](https://omegga.app/en/options-vexity.html): The walls, the flip, max pain and flow by strike, with your own Vexity Pro subscription.
 - [Build tools with AI](https://omegga.app/en/ai-indicator-builder.html): Describe an indicator or a strategy, your AI writes and tests it.
 - [Trade copier](https://omegga.app/en/trade-copier.html): One account you trade, the others follow.
 - [Trading journal](https://omegga.app/en/trading-journal.html): Your trades logged for you, screenshot included.
