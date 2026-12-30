@@ -309,6 +309,7 @@ Connect your Vexity Pro subscription to Omegga. QQQ and SPY options levels appea
 - The gamma flip: Above it, market makers' hedging tends to slow price down. Below it, hedging tends to speed it up.
 - Max pain: The price where options buyers would lose the most at expiry.
 - The expected move: The range that options prices imply by the close, with today's implied volatility.
+- Five panels: Gamma (levels and Gamma Zones), Options (gamma, delta, vanna and charm by strike), Interval Map (each strike minute by minute), Greeks maps (hour by hour until the close), Implied vol (surface, smile, term structure). Net Drift shows in a pane under the chart.
 - Flow by strike: Calls and puts bought, minus those sold, since the open.
 - Next to your order flow: The levels show on the charts and TPO you already use, beside your footprint, your CVD and your VWAP.
 - NQ and ES: QQQ is converted to the NQ price, SPY to the ES price. It works with MNQ and MES too.
@@ -942,6 +943,7 @@ Branche ton abonnement Vexity Pro dans Omegga. Les niveaux des options du QQQ et
 - Le flip gamma: Au-dessus, les couvertures des teneurs de marché freinent plutôt le prix. En dessous, elles l'accélèrent plutôt.
 - Le max pain: Le prix où les acheteurs d'options perdraient le plus à l'échéance.
 - Le mouvement attendu: L'amplitude que le prix des options prévoit d'ici la clôture, avec la vol implicite du jour.
+- Cinq panneaux : Gamma (niveaux et Gamma Zones), Options (gamma, delta, vanna et charm par strike), Interval Map (chaque strike minute par minute), Cartes des grecs (heure par heure jusqu'à la clôture), Vol implicite (surface, smile, vol par échéance). Le Net Drift s'affiche sous le graphique.
 - Le flux par strike: Les calls et les puts achetés, moins ceux vendus, depuis l'ouverture.
 - Avec ton order flow: Les niveaux s'affichent sur les graphiques et le TPO que tu as déjà, à côté de ton footprint, de ton CVD et de ta VWAP.
 - NQ et ES: Le QQQ est ramené au prix du NQ, le SPY au prix de l'ES. Ça marche aussi avec le MNQ et le MES.

@@ -14,7 +14,7 @@ Omegga s'adresse aux traders de futures, en particulier en prop firm, qui veulen
 - Delta Clash et absorption
 - Heatmap du carnet et icebergs
 - Page Macro : Fed, taux, COT
-- Options avec Vexity (Pro et Max, avec le propre abonnement Vexity Pro du trader) : murs des calls et des puts, flip gamma, max pain, mouvement attendu et flux par strike sur NQ et ES. Offre partenaire : code OMEGGA, 15 % de moins sur le premier mois de Vexity
+- Options avec Vexity (Pro et Max, avec le propre abonnement Vexity Pro du trader) : murs, flip gamma, max pain, flux par strike, Gamma Zones, Net Drift, Interval Map, cartes des grecs et vol implicite sur NQ et ES. Offre partenaire : code OMEGGA, 15 % de moins sur le premier mois de Vexity
 - Swing Flow
 - Ordres envoyés du PC à Quantower puis Rithmic, sans serveur Omegga sur le trajet
 - Scalping : bougies en ticks, footprint au tick, trades affichés un par un
@@ -62,7 +62,7 @@ Paiement et licence sur Whop ; la clé de licence arrive tout de suite. Les abon
 - [Heatmap et icebergs](https://omegga.app/heatmap.html) : Les ordres en attente, gardés dans le temps.
 - [Volume profile et TPO](https://omegga.app/volume-profile.html) : Où le marché a passé du temps, et du volume.
 - [VWAP](https://omegga.app/vwap.html) : Le prix moyen payé, avec ses écarts-types.
-- [Options avec Vexity](https://omegga.app/options-vexity.html) : Les murs, le flip, le max pain et le flux par strike, avec ton abonnement Vexity Pro.
+- [Options avec Vexity](https://omegga.app/options-vexity.html) : Gamma, murs, flux par strike, Net Drift, cartes des grecs et vol implicite, avec ton abonnement Vexity Pro.
 - [Créer ses outils avec l’IA](https://omegga.app/creer-indicateur-ia.html) : Décris un indicateur ou une stratégie, ton IA l’écrit et le teste.
 - [Copieur de trades](https://omegga.app/copieur-de-trades.html) : Un compte que tu trades, les autres qui suivent.
 - [Journal de trading](https://omegga.app/journal-de-trading.html) : Tes trades notés tout seuls, avec la capture.
@@ -95,7 +95,7 @@ Omegga (also written Omegga Terminal or Omegga Order Flow) is an order flow term
 - [Heatmap and icebergs](https://omegga.app/en/order-book-heatmap.html): Waiting orders, kept over time.
 - [Volume profile and TPO](https://omegga.app/en/volume-profile.html): Where the market spent time, and volume.
 - [VWAP](https://omegga.app/en/vwap.html): The average price paid, with its deviation bands.
-- [Options with Vexity](https://omegga.app/en/options-vexity.html): The walls, the flip, max pain and flow by strike, with your own Vexity Pro subscription.
+- [Options with Vexity](https://omegga.app/en/options-vexity.html): Gamma, walls, flow by strike, Net Drift, Greeks maps and implied vol, with your own Vexity Pro subscription.
 - [Build tools with AI](https://omegga.app/en/ai-indicator-builder.html): Describe an indicator or a strategy, your AI writes and tests it.
 - [Trade copier](https://omegga.app/en/trade-copier.html): One account you trade, the others follow.
 - [Trading journal](https://omegga.app/en/trading-journal.html): Your trades logged for you, screenshot included.
