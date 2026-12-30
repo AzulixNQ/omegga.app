@@ -603,7 +603,8 @@ canvas.cv-carte.on { opacity: 1; }
 .jr-pg .jr-seg { flex-wrap: nowrap; align-self: flex-start; } .jr-pg .jr-seg button { padding: 0 11px; white-space: nowrap; }
 .jr-dpc2 { display: none; }
 .jr-tr-m { text-align: right; white-space: nowrap; }
-.jr-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; padding: 26px 30px; border-radius: 22px; }
+.jr-kpi { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 20px 28px; padding: 26px 30px; border-radius: 22px; }   /* 30/12 : chaque colonne prend la largeur de son chiffre, un gros P&L ne passe plus sur le winrate */
+@media (max-width: 860px) { .jr-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .jr-kpi > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .jr-big { font-size: clamp(2rem, 3.6vw, 2.7rem); font-weight: 720; letter-spacing: -.035em; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .jr-big.up, .up { color: var(--acc); } .jr-big.dn, .dn { color: #B3A4E6; }
@@ -787,8 +788,9 @@ canvas.cv-carte.on { opacity: 1; }
   .jr-cpt { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .jr-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 20px; gap: 16px; }
-  .jr-big { font-size: 1.7rem; }
+  .jr-kpi { padding: 20px; gap: 18px 14px; }
+  .jr-kpi:not(.pub) { grid-template-columns: repeat(3, auto); } .jr-kpi:not(.pub) > div:first-child { grid-column: 1 / -1; }
+  .jr-big { font-size: 1.7rem; } .jr-kpi:not(.pub) .jr-big { font-size: 1.55rem; } .jr-kpi:not(.pub) > div:first-child .jr-big { font-size: 2.1rem; }
   .jr-cal { padding: 12px 10px 14px; }
   .jr-stats, .jr-det, .jr-j-d, .jr-pg { padding: 18px 16px; }
   .jr-onglets a { padding: 0 10px; font-size: 14px; }

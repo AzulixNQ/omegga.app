@@ -864,7 +864,7 @@
       var titre = d.per === 'semaine' ? t.cetteSemaine : d.per === 'tout' ? t.depuisDebut : moisNom(d.mois) + ' ' + d.mois.slice(0, 4);
       root.appendChild(h('section', { class: 'jr-tete' }, h('div', { class: 'jr-tete-g' }, h('div', { class: 'jr-pub-id' }, ph, h('span', { class: 'jr-lab', text: d.pseudo || '' })), h('h1', { class: 'jr-h1', text: titre })),
         h('div', { class: 'jr-tete-d' }, h('span', { class: 'jr-big ' + (C.tot >= 0 ? 'up' : 'dn'), text: C.n ? unite(C.tot) : '—' }), h('span', { class: 'jr-lab', text: d.dol ? '' : t.masques }))));
-      root.appendChild(h('section', { class: 'jr-kpi glass glow' },
+      root.appendChild(h('section', { class: 'jr-kpi pub glass glow' },
         h('div', null, h('span', { class: 'jr-big', text: C.win === null ? '—' : Math.round(C.win * 100) + ' %' }), h('span', { class: 'jr-lab', text: t.winrate })),
         h('div', null, h('span', { class: 'jr-big', text: String(C.n) }), h('span', { class: 'jr-lab', text: 'Trades' })),
         h('div', null, h('span', { class: 'jr-big', text: C.pf === null ? '—' : C.pf === Infinity ? '∞' : nb(C.pf, 2) }), h('span', { class: 'jr-lab', text: t.pf })),
