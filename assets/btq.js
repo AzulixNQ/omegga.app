@@ -64,9 +64,9 @@
   const taux = v => v < 500 ? 10 : v < 2000 ? 8 : 5;
   // le calcul de la commission : prix × abonnés, au palier des 6 derniers mois
   function simulateur() {
-    const p = $('#sim-p'), a = $('#sim-a'); if (!p || !a) return;
-    const f = () => { const P = +p.value, A = +a.value, m = P * A, x = taux(m * 6); $('#sim-pv').textContent = eur(P); $('#sim-av').textContent = A; $('#sim-g').innerHTML = eur(Math.round(m * (1 - x / 100))) + ' <small>' + t('par mois', 'a month') + '</small>'; $('#sim-t').textContent = t('pour toi sur ' + eur(m) + ' de ventes, une fois 6 mois passés à ce rythme. Commission : ' + x + ' %, avant les frais de paiement et tes impôts.', 'for you out of ' + eur(m) + ' in sales, after 6 months at that pace. Commission: ' + x + '%, before payment fees and your taxes.'); $$('#sim-taux > div').forEach(d => d.classList.toggle('on', +d.dataset.t === x)); };
-    p.addEventListener('input', f); a.addEventListener('input', f); f();
+    const p = $('#sim-p'), a = $('#sim-a'), mx = $('#sim-m'); if (!p || !a) return;
+    const f = () => { const P = +p.value, A = +a.value, m = P * A, x = mx && mx.checked ? 5 : taux(m * 6); $('#sim-pv').textContent = eur(P); $('#sim-av').textContent = A; $('#sim-g').innerHTML = eur(Math.round(m * (1 - x / 100))) + ' <small>' + t('par mois', 'a month') + '</small>'; $('#sim-t').textContent = t('pour toi sur ' + eur(m) + ' de ventes' + (mx && mx.checked ? '' : ', une fois 6 mois passés à ce rythme') + '. Commission : ' + x + ' %, avant les frais de paiement et tes impôts.', 'for you out of ' + eur(m) + ' in sales' + (mx && mx.checked ? '' : ', after 6 months at that pace') + '. Commission: ' + x + '%, before payment fees and your taxes.'); $$('#sim-taux > div').forEach(d => d.classList.toggle('on', +d.dataset.t === x)); };
+    p.addEventListener('input', f); a.addEventListener('input', f); if (mx) mx.addEventListener('change', f); f();
   }
   window.BTQ = { L, EN, serveur, t, $, $$, esc, eur, nb, note, jour, calme, lis, ecris, session, public_, poste, avecCompte, connexion, Refus, CATS, MARCHES, FORMULES, produit, court, peins, graphes, donnees, anime, dialogue, toast, taux, simulateur };
 })();

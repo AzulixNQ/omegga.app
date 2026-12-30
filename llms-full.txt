@@ -423,6 +423,9 @@ The hard part of a trading journal is keeping it up. Omegga records every trade 
 - The note: One sentence is enough. It pays off when you review your week.
 - The calendar (all plans): Each day with its result. One click opens it, trade by trade.
 - Real statistics (all plans): Win rate, profit factor, average win, average loss, streaks, duration, fees.
+- A score out of 100 (all plans): Five axes: win rate, wins and losses, consistency, discipline, risk.
+- The coach (all plans): After every trade, Omegga checks 27 habits (hours, days, re-entering too fast after a loss, entering without confirmation, size) and ranks what they earn or cost. With too few trades, it says it is too early to tell.
+- All your accounts (all plans): Balance, result and what is left before the floor, account by account.
 - Your mistakes, counted (all plans): Entered too early, moved the stop, one trade too many: tick them, and the journal shows what costs you most.
 - On the website too (all plans): Your journal follows you in your omegga.app account, on your phone. Only you can see it, unless you share a link.
 - Your data, yours to export (all plans): As CSV for a spreadsheet, or as Markdown with the screenshots for your notes.
@@ -1053,6 +1056,9 @@ Le plus dur dans un journal de trading, c'est de le tenir. Omegga enregistre cha
 - La note: Une phrase suffit. Elle te servira au moment de relire ta semaine.
 - Le calendrier (toutes les formules): Chaque jour avec son résultat. Un clic l'ouvre, trade par trade.
 - Les vraies statistiques (toutes les formules): Taux de réussite, profit factor, gain moyen, perte moyenne, séries, durée, frais.
+- Un score sur 100 (toutes les formules): Cinq axes : gagnants, gain et perte, régularité, discipline, risque.
+- Le coach (toutes les formules): Après chaque trade, Omegga vérifie 27 habitudes (heures, jours, rentrée trop rapide après une perte, entrée sans confirmation, taille) et classe ce qu'elles rapportent ou coûtent. Avec trop peu de trades, il dit que c'est trop tôt.
+- Tous tes comptes (toutes les formules): Solde, résultat et ce qu'il reste avant le plancher, compte par compte.
 - Tes erreurs, comptées (toutes les formules): Entrée trop tôt, stop déplacé, trade de trop : tu coches, et le journal te montre ce qui te coûte le plus.
 - Sur le site aussi (toutes les formules): Ton journal te suit dans ton compte omegga.app, sur ton téléphone. Toi seul le vois, sauf si tu partages un lien.
 - Tes données, exportables (toutes les formules): En CSV pour un tableur, ou en Markdown avec les captures pour tes notes.

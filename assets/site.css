@@ -890,3 +890,5 @@ dialog.dcx.frm { width: min(620px, calc(100vw - 24px)); height: fit-content; max
 .plan.phare > * { z-index: 2; } .plan.phare h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .plan .plus { padding: 6px 12px; border-radius: 999px; background: #F4A6C8; color: #1B0F17; font-size: 13px; font-weight: 680; letter-spacing: -.01em; white-space: nowrap; }
 .plan.phare li b { font-weight: 660; } .plan.phare li span { display: block; margin-top: 1px; color: var(--dim); font-size: 14.5px; line-height: 1.4; } .plan.phare ul { gap: 14px; }
 @media (max-width: 960px) { .plan.phare { margin: 0; padding: 30px 28px; } }
+/* 30/12 : le replay et le journal sur l'accueil, une image à droite puis une à gauche */
+@media (min-width: 901px) { .ia2.inv { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); } .ia2.inv > div { order: 2; } }
